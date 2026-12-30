@@ -11,10 +11,6 @@
 	border-radius: 0 0 var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
 }
 
-/* Ссылку «#» на себя дописывает ко всем заголовкам страницы проза движка; в образце её место —
- * только в прозе самого образца, и только одна. */
-.demo .anchor:not(.demo .prose .anchor:first-of-type) { display: none; }
-
 /* Образец «окно»: страница в рамке занимает её целиком. */
 .demo:has(> .demo__window) { padding: 0; overflow: hidden; }
 .demo__window { display: block; width: 100%; height: 640px; border: 0; }
