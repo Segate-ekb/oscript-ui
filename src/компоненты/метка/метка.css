@@ -29,6 +29,13 @@
 	color: var(--_fg);
 	background: var(--_bg);
 }
+/* Метка-ссылка: фон со слоем состояния — общий для нажимаемого; цель нажатия выше метки. */
+.tag--link {
+	overflow: visible;
+	text-decoration: none;
+	background: color-mix(in srgb, var(--_fg) var(--_layer), var(--_bg));
+}
+.tag--link::after { content: ""; position: absolute; inset: min(0px, (var(--tag-height) - 32px) / 2) 0; }
 .tag__icon { width: var(--tag-icon); height: var(--tag-icon); margin-inline-start: -2px; }
 
 .tag--neutral {
