@@ -46,6 +46,13 @@
 	--_fg: var(--nav-on-selected);
 }
 
+/* Опасное место — удаление, сброс: те же состояния в ролях error. */
+.nav__link--danger {
+	--nav-selected: var(--md-sys-color-error-container);
+	--nav-on-selected: var(--md-sys-color-on-error-container);
+	--_fg: var(--md-sys-color-error);
+}
+
 .nav__icon { display: inline-flex; flex: none; }
 .nav__trailing { display: inline-flex; flex: none; margin-left: auto; }
 
@@ -142,6 +149,8 @@
 }
 .nav--rail [aria-current="page"] .nav__label,
 .nav--bar [aria-current="page"] .nav__label { color: var(--md-sys-color-secondary); }
+.nav--rail .nav__link--danger .nav__label,
+.nav--bar .nav__link--danger .nav__label { color: var(--md-sys-color-error); }
 
 /* Счётчик — на правом верхнем углу значка. */
 .nav--rail .nav__badge,
@@ -212,6 +221,7 @@
 	border-radius: var(--md-sys-shape-corner-extra-small);
 	background: none;
 }
+.nav--text .nav__link--danger { --nav-selected: transparent; --nav-on-selected: var(--md-sys-color-error); }
 .nav--text .nav__link::after {
 	content: "";
 	position: absolute;
