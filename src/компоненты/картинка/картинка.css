@@ -11,6 +11,9 @@
 .image--ratio { object-fit: cover; }
 .image--ratio:not([width]) { width: 100%; }
 
+/* Обёртка другого формата невидима для раскладки: картинка в ней стоит так же, как без неё. */
+.picture { display: contents; }
+
 .image--small { border-radius: var(--md-sys-shape-corner-small); }
 .image--medium { border-radius: var(--md-sys-shape-corner-medium); }
 .image--large { border-radius: var(--md-sys-shape-corner-large); }
@@ -25,7 +28,7 @@
 	min-width: 0;
 	margin: 0;
 }
-.figure > .image { align-self: flex-start; }
+.figure .image { align-self: flex-start; }
 .figure__caption {
 	font: var(--md-sys-typescale-body-small);
 	letter-spacing: var(--md-sys-typescale-body-small-tracking);
