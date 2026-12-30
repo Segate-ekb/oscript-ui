@@ -1,4 +1,5 @@
-/* Блок кода: кнопка «Копировать» (data-code-copy) кладёт текст блока в буфер обмена. */
+/* Блок кода и копируемое значение: кнопка «Копировать» (data-code-copy) кладёт их текст
+   в буфер обмена. */
 (function () {
 	'use strict';
 
@@ -29,7 +30,7 @@
 		if (!button) {
 			return;
 		}
-		var code = button.closest('.code-block').querySelector('pre > code');
+		var code = button.closest('.code-block, .copyable').querySelector('code');
 		var copied = navigator.clipboard
 			? navigator.clipboard.writeText(code.textContent)
 			: copyBySelection(code);

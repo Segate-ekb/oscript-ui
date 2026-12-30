@@ -1,5 +1,6 @@
-/* Код в тексте, блок кода и цвета подсветки. Так же выглядят code и pre внутри прозы.
+/* Код в тексте, блок кода, копируемое значение и цвета подсветки. Так же выглядят code и pre внутри прозы.
  *   .code-block { --code-bg: #1e1e1e; --code-shape: 0; }
+ *   .copyable { --copyable-color: transparent; --copyable-shape: 0; --copyable-button-size: 28px; }
  *   .tok-keyword { color: #c586c0; } */
 
 .code,
@@ -107,6 +108,60 @@
 	.code-block__copy[data-copied] { opacity: 1; }
 }
 @media (scripting: none) { .code-block__copy { display: none; } }
+
+/* Копируемое значение: в строке текста — как код в тексте, на подложке — строкой во всю ширину. */
+.copyable {
+	--copyable-color: var(--md-sys-color-surface-container);
+	--copyable-shape: var(--md-sys-shape-corner-small);
+	--copyable-button-size: 32px;
+
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+	max-width: 100%;
+	vertical-align: middle;
+}
+.copyable__text { min-width: 0; white-space: pre-wrap; }
+.copyable--filled {
+	display: flex;
+	gap: 8px;
+	width: 100%;
+	padding: 6px 8px 6px 16px;
+	border-radius: var(--copyable-shape);
+	background: var(--copyable-color);
+}
+.copyable--filled > .copyable__text {
+	flex: 1;
+	padding: 0;
+	font: .8125rem/1.25rem var(--md-ref-typeface-mono);
+	background: none;
+}
+
+.copyable__copy {
+	--_fg: var(--md-sys-color-on-surface-variant);
+
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--copyable-button-size);
+	height: var(--copyable-button-size);
+	padding: 0;
+	overflow: visible;
+	border: 0;
+	border-radius: var(--md-sys-shape-corner-full);
+}
+/* Строку текста кнопка не раздвигает. */
+.copyable--text > .copyable__copy { margin-block: calc((1.25em - var(--copyable-button-size)) / 2); }
+/* Цель нажатия шире кнопки, но не выше: строкой ниже может стоять такая же. */
+.copyable__copy::after { content: ""; position: absolute; inset: 0 min(0px, (var(--copyable-button-size) - 48px) / 2); }
+.copyable__copy-icon, .copyable__copied-icon { width: 18px; height: 18px; }
+.copyable__copied-icon { display: none; }
+.copyable__copy[data-copied] { --_fg: var(--md-sys-color-success); }
+.copyable__copy[data-copied] > .copyable__copy-icon { display: none; }
+.copyable__copy[data-copied] > .copyable__copied-icon { display: block; }
+@media (scripting: none) { .copyable__copy { display: none; } }
 
 /* Подсветка: классы ставит КитПодсветка. */
 .tok-comment { color: var(--md-sys-color-on-surface-variant); font-style: italic; }
