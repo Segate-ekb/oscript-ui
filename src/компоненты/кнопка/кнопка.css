@@ -1,22 +1,36 @@
 /* Кнопка. Material 3: высота 40, форма — пилюля, подпись label-large, значок 18.
- * Свои переменные кнопки приложение меняет правилом:
- *   .btn { --btn-height: 36px; --btn-shape: var(--md-sys-shape-corner-small); } */
+ * Свои переменные кнопки приложение меняет правилом — у всех кнопок (.btn), у одного вида
+ * (.btn--outlined) или у своего класса:
+ *   .btn { --btn-height: 36px; --btn-shape: var(--md-sys-shape-corner-small);
+ *          --btn-padding: 16px; --btn-gap: 6px; --btn-icon: 16px; }
+ *   .btn--outlined { --btn-color: transparent; --btn-text-color: var(--md-sys-color-on-surface);
+ *                    --btn-border-color: var(--md-sys-color-outline-variant); }
+ *   .btn--filled { --btn-border-width: 1px; }
+ * --btn-padding — поля слева и справа: одно число либо два, «слева справа». */
 
 .btn {
 	--btn-height: 40px;
 	--btn-shape: var(--md-sys-shape-corner-full);
-	--_bg: var(--md-sys-color-primary);
-	--_fg: var(--md-sys-color-on-primary);
+	--btn-padding: 24px;
+	--btn-gap: 8px;
+	--btn-icon: 18px;
+	--btn-color: var(--md-sys-color-primary);
+	--btn-text-color: var(--md-sys-color-on-primary);
+	--btn-border-color: var(--md-sys-color-outline);
+	--btn-border-width: 0px;
+	--_bg: var(--btn-color);
+	--_fg: var(--btn-text-color);
 	--_bg-disabled: var(--kit-color-disabled-container);
 
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 8px;
+	gap: var(--btn-gap);
 	min-width: 48px;
 	height: var(--btn-height);
-	padding: 0 24px;
-	border: 0;
+	padding-block: 0;
+	padding-inline: var(--btn-padding);
+	border: var(--btn-border-width) solid var(--btn-border-color);
 	border-radius: var(--btn-shape);
 	font: var(--md-sys-typescale-label-large);
 	letter-spacing: var(--md-sys-typescale-label-large-tracking);
@@ -25,41 +39,42 @@
 	vertical-align: middle;
 }
 
-.btn--icon { padding-left: 16px; }
+.btn:disabled,
+.btn[aria-disabled="true"] { border-color: var(--kit-color-disabled-container); }
+
+.btn--icon { --btn-padding: 16px 24px; }
 .btn--wide { display: flex; width: 100%; }
 
-.btn__icon { flex: none; width: 18px; height: 18px; }
+.btn__icon { flex: none; width: var(--btn-icon); height: var(--btn-icon); }
 /* Подпись, которой тесно, обрезается многоточием, а не ломает кнопку. */
 .btn__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 .btn--filled:hover { box-shadow: var(--md-sys-elevation-level1); }
 
 .btn--tonal {
-	--_bg: var(--md-sys-color-secondary-container);
-	--_fg: var(--md-sys-color-on-secondary-container);
+	--btn-color: var(--md-sys-color-secondary-container);
+	--btn-text-color: var(--md-sys-color-on-secondary-container);
 }
 .btn--tonal:hover { box-shadow: var(--md-sys-elevation-level1); }
 
 .btn--elevated {
-	--_bg: var(--md-sys-color-surface-container-low);
-	--_fg: var(--md-sys-color-primary);
+	--btn-color: var(--md-sys-color-surface-container-low);
+	--btn-text-color: var(--md-sys-color-primary);
 	box-shadow: var(--md-sys-elevation-level1);
 }
 .btn--elevated:hover { box-shadow: var(--md-sys-elevation-level2); }
 
 .btn--outlined {
-	--_bg: transparent;
-	--_fg: var(--md-sys-color-primary);
+	--btn-color: transparent;
+	--btn-text-color: var(--md-sys-color-primary);
+	--btn-border-width: 1px;
 	--_bg-disabled: transparent;
-	border: 1px solid var(--md-sys-color-outline);
 }
-.btn--outlined:disabled,
-.btn--outlined[aria-disabled="true"] { border-color: var(--kit-color-disabled-container); }
 
 .btn--text {
-	--_bg: transparent;
-	--_fg: var(--md-sys-color-primary);
+	--btn-color: transparent;
+	--btn-text-color: var(--md-sys-color-primary);
+	--btn-padding: 12px;
 	--_bg-disabled: transparent;
-	padding: 0 12px;
 }
-.btn--text.btn--icon { padding-right: 16px; }
+.btn--text.btn--icon { --btn-padding: 12px 16px; }

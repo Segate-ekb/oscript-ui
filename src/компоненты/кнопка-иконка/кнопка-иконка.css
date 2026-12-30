@@ -1,13 +1,18 @@
 /* Кнопка-иконка. Material 3: контейнер 40, значок 24, форма — круг, цель нажатия 48.
- * Свои переменные:
- *   .icon-btn { --icon-btn-size: 36px; --icon-btn-shape: var(--md-sys-shape-corner-medium); } */
+ * Свои переменные — у всех кнопок, у одного вида или у своего класса:
+ *   .icon-btn { --icon-btn-size: 36px; --icon-btn-icon: 20px;
+ *               --icon-btn-shape: var(--md-sys-shape-corner-medium); }
+ *   .icon-btn--outlined { --icon-btn-color: transparent; --icon-btn-icon-color: var(--md-sys-color-primary);
+ *                         --icon-btn-border-color: var(--md-sys-color-primary); } */
 
 .icon-btn {
 	--icon-btn-size: 40px;
 	--icon-btn-icon: 24px;
 	--icon-btn-shape: var(--md-sys-shape-corner-full);
-	--_bg: transparent;
-	--_fg: var(--md-sys-color-on-surface-variant);
+	--icon-btn-color: transparent;
+	--icon-btn-icon-color: var(--md-sys-color-on-surface-variant);
+	--_bg: var(--icon-btn-color);
+	--_fg: var(--icon-btn-icon-color);
 
 	display: inline-flex;
 	flex: none;
@@ -38,34 +43,36 @@
 .icon-btn:not([aria-pressed="true"]) .icon-btn__icon--on,
 .icon-btn[aria-pressed="true"] .icon-btn__icon--off { display: none; }
 
-.icon-btn--standard[aria-pressed="true"] { --_fg: var(--md-sys-color-primary); }
+.icon-btn--standard[aria-pressed="true"] { --icon-btn-icon-color: var(--md-sys-color-primary); }
 
 .icon-btn--filled {
-	--_bg: var(--md-sys-color-primary);
-	--_fg: var(--md-sys-color-on-primary);
+	--icon-btn-color: var(--md-sys-color-primary);
+	--icon-btn-icon-color: var(--md-sys-color-on-primary);
 	--_bg-disabled: var(--kit-color-disabled-container);
 }
 .icon-btn--filled[aria-pressed="false"] {
-	--_bg: var(--md-sys-color-surface-container-highest);
-	--_fg: var(--md-sys-color-primary);
+	--icon-btn-color: var(--md-sys-color-surface-container-highest);
+	--icon-btn-icon-color: var(--md-sys-color-primary);
 }
 
 .icon-btn--tonal {
-	--_bg: var(--md-sys-color-secondary-container);
-	--_fg: var(--md-sys-color-on-secondary-container);
+	--icon-btn-color: var(--md-sys-color-secondary-container);
+	--icon-btn-icon-color: var(--md-sys-color-on-secondary-container);
 	--_bg-disabled: var(--kit-color-disabled-container);
 }
 .icon-btn--tonal[aria-pressed="false"] {
-	--_bg: var(--md-sys-color-surface-container-highest);
-	--_fg: var(--md-sys-color-on-surface-variant);
+	--icon-btn-color: var(--md-sys-color-surface-container-highest);
+	--icon-btn-icon-color: var(--md-sys-color-on-surface-variant);
 }
 
-.icon-btn--outlined { border: 1px solid var(--md-sys-color-outline); }
-.icon-btn--outlined:disabled,
-.icon-btn--outlined[aria-disabled="true"] { border-color: var(--kit-color-disabled-container); }
+.icon-btn--outlined {
+	--icon-btn-border-color: var(--md-sys-color-outline);
+	border: 1px solid var(--icon-btn-border-color);
+}
+.icon-btn--outlined:not([aria-pressed="true"]):is(:disabled, [aria-disabled="true"]) { border-color: var(--kit-color-disabled-container); }
 .icon-btn--outlined[aria-pressed="true"] {
-	--_bg: var(--md-sys-color-inverse-surface);
-	--_fg: var(--md-sys-color-inverse-on-surface);
+	--icon-btn-border-color: transparent;
+	--icon-btn-color: var(--md-sys-color-inverse-surface);
+	--icon-btn-icon-color: var(--md-sys-color-inverse-on-surface);
 	--_bg-disabled: var(--kit-color-disabled-container);
-	border-color: transparent;
 }
