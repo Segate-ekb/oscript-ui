@@ -1,9 +1,17 @@
 /* Герой: заголовок — шкала display, от small на телефоне до large на широком экране.
  * Раскладка смотрит на ширину самого героя, а не окна: рядом может стоять навигация.
- *   .hero { --hero-padding: 128px; --hero-color: var(--md-sys-color-tertiary-container); } */
+ *   .hero { --hero-padding: 128px; --hero-color: var(--md-sys-color-tertiary-container); }
+ *   .hero { --hero-padding-bottom: 0; --hero-gap: 56px; --hero-align: end;
+ *           --hero-side-width: auto; --hero-text-width: 48ch; } */
 
 .hero {
 	--hero-padding: var(--kit-space-7);
+	--hero-padding-top: var(--hero-padding);
+	--hero-padding-bottom: var(--hero-padding);
+	--hero-gap: var(--kit-space-7);
+	--hero-align: center;    /* узел сбоку и текст по вертикали: start, center, end */
+	--hero-side-width: 1fr;  /* колонка узла сбоку: доля, пиксели либо auto — по самому узлу */
+	--hero-text-width: 60ch;
 	--hero-color: transparent;
 	--hero-on-color: var(--md-sys-color-on-surface);
 	--hero-text-color: var(--md-sys-color-on-surface-variant);
@@ -24,9 +32,9 @@
 .hero__inner {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: var(--kit-space-7);
-	align-items: center;
-	padding-block: var(--hero-padding);
+	gap: var(--hero-gap);
+	align-items: var(--hero-align);
+	padding-block: var(--hero-padding-top) var(--hero-padding-bottom);
 }
 .hero__main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .hero__side { min-width: 0; }
@@ -46,8 +54,14 @@
 	overflow-wrap: break-word;
 	text-wrap: balance;
 }
+.hero__subtitle {
+	max-width: var(--hero-text-width);
+	margin: 0;
+	font: var(--md-sys-typescale-title-large);
+	letter-spacing: var(--md-sys-typescale-title-large-tracking);
+}
 .hero__text {
-	max-width: 60ch;
+	max-width: var(--hero-text-width);
 	margin: 0;
 	font: var(--md-sys-typescale-body-large);
 	letter-spacing: var(--md-sys-typescale-body-large-tracking);
@@ -55,8 +69,24 @@
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 16px; }
 
+/* Значок в тихой строке — ростом со строку и с просветом до слова. */
+.hero__note {
+	--icon-size: 18px;
+
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	padding-top: 8px;
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	color: var(--hero-text-color);
+}
+.hero__note > :has(> .icon) { display: inline-flex; align-items: center; gap: 6px; }
+
 .hero--center .hero__main { align-items: center; text-align: center; }
-.hero--center .hero__actions { justify-content: center; }
+.hero--center .hero__actions,
+.hero--center .hero__note { justify-content: center; }
 
 @container (min-width: 600px) {
 	.hero__title {
@@ -65,7 +95,12 @@
 	}
 }
 @container (min-width: 840px) {
-	.hero--start .hero__inner:has(> .hero__side) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+	.hero--start .hero__inner:has(> .hero__side) {
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, var(--hero-side-width));
+	}
+	.hero--start.hero--side-start .hero__inner:has(> .hero__side) {
+		grid-template-columns: minmax(0, var(--hero-side-width)) minmax(0, 1.2fr);
+	}
 }
 @container (min-width: 1200px) {
 	.hero__title {
