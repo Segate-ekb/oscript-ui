@@ -1,0 +1,66 @@
+/* Аватар и стопка аватаров. Размер — переменной --avatar-size, инициалы — две пятых от неё.
+ *   .avatar { --avatar-shape: var(--md-sys-shape-corner-medium); }
+ *   .avatars { --avatars-overlap: 12px; --avatars-ring: var(--md-sys-color-surface-container); } */
+
+.avatar {
+	--avatar-shape: var(--md-sys-shape-corner-full);
+
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--avatar-size, 40px);
+	height: var(--avatar-size, 40px);
+	overflow: hidden;
+	border-radius: var(--avatar-shape);
+	font: 500 calc(var(--avatar-size, 40px) * .4)/1 var(--md-ref-typeface-plain);
+	letter-spacing: 0;
+	vertical-align: middle;
+	white-space: nowrap;
+	user-select: none;
+}
+.avatar--square { --avatar-shape: var(--md-sys-shape-corner-small); }
+
+/* Фотография лежит поверх инициалов: не загрузилась — видны они. */
+.avatar__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.avatar__icon { width: 60%; height: 60%; }
+
+.avatar--small, .avatars--small > .avatar { --avatar-size: 32px; }
+.avatar--medium, .avatars--medium > .avatar { --avatar-size: 40px; }
+.avatar--large, .avatars--large > .avatar { --avatar-size: 56px; }
+.avatar--24, .avatars--24 > .avatar { --avatar-size: 24px; }
+.avatar--72, .avatars--72 > .avatar { --avatar-size: 72px; }
+.avatar--96, .avatars--96 > .avatar { --avatar-size: 96px; }
+.avatar--120, .avatars--120 > .avatar { --avatar-size: 120px; }
+
+.avatar--color-1 { color: var(--md-sys-color-on-primary-container); background: var(--md-sys-color-primary-container); }
+.avatar--color-2 { color: var(--md-sys-color-on-secondary-container); background: var(--md-sys-color-secondary-container); }
+.avatar--color-3 { color: var(--md-sys-color-on-tertiary-container); background: var(--md-sys-color-tertiary-container); }
+.avatar--color-4 { color: var(--md-sys-color-on-primary-fixed); background: var(--md-sys-color-primary-fixed-dim); }
+.avatar--color-5 { color: var(--md-sys-color-on-secondary-fixed); background: var(--md-sys-color-secondary-fixed-dim); }
+.avatar--color-6 { color: var(--md-sys-color-on-tertiary-fixed); background: var(--md-sys-color-tertiary-fixed-dim); }
+
+.avatars {
+	--avatars-overlap: 6px;
+	--avatars-ring: var(--md-sys-color-surface);
+
+	display: inline-flex;
+	vertical-align: middle;
+}
+/* Кольцо цветом фона отделяет соседей друг от друга; инициалы мельче — чтобы сосед их не закрыл. */
+.avatars > .avatar {
+	font-size: calc(var(--avatar-size, 40px) * .34);
+	box-shadow: 0 0 0 2px var(--avatars-ring);
+}
+.avatars > .avatar + .avatar { margin-inline-start: calc(-1 * var(--avatars-overlap)); }
+.avatar--more {
+	color: var(--md-sys-color-on-surface-variant);
+	background: var(--md-sys-color-surface-container-highest);
+}
