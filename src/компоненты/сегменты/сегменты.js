@@ -1,7 +1,9 @@
 /* Наборы полей у сегментов (data-segment-set). Какой набор виден, решает лист; скрипт
  * отключает поля скрытых: браузер их не проверяет и с формой не отправляет.
  * Форму с наборами сервер печатает с novalidate (data-segment-form) — без скрипта обязательное
- * поле скрытого набора не пустило бы её молча. Скрипт проверку возвращает. */
+ * поле скрытого набора не пустило бы её молча. Скрипт проверку возвращает.
+ * У группы с data-segment-blank поля скрытых наборов уходят пустыми: отключённых в отправке нет,
+ * их имена скрипт дописывает сам. */
 (function () {
 	'use strict';
 
@@ -32,5 +34,15 @@
 		if (row) {
 			sync(row.parentElement);
 		}
+	});
+
+	document.addEventListener('formdata', function (event) {
+		Array.from(event.target.elements).forEach(function (control) {
+			var set = control.closest('[data-segment-blank] > [data-segment-set]');
+			var field = control.name && !control.disabled && !/^(checkbox|radio|file|submit|button|image|reset)$/.test(control.type);
+			if (set && set.disabled && field && !set.parentNode.closest(':disabled') && !event.formData.has(control.name)) {
+				event.formData.append(control.name, '');
+			}
+		});
 	});
 })();
