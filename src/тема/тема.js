@@ -3,7 +3,9 @@
  * Выбор хранится в localStorage («kit-theme»); при загрузке его ставит на <html>
  * строчный скрипт в голове страницы, до первой отрисовки.
  * Состояние кнопки — в aria-pressed: у пустого значения «включена тёмная», у названного —
- * «выбрано это». О смене схемы сообщает событие kit:theme. */
+ * «выбрано это». О смене схемы сообщает событие kit:theme.
+ * Открытые рядом окна и рамки того же сайта встают в выбранную схему сами — кроме страниц,
+ * где её закрепила тема: у них на <html> стоит data-theme-fixed. */
 (function () {
 	'use strict';
 
@@ -28,12 +30,16 @@
 		document.dispatchEvent(new CustomEvent('kit:theme', { detail: { theme: current() } }));
 	}
 
-	function apply(theme) {
+	function show(theme) {
 		if (theme === 'auto') {
 			delete root.dataset.theme;
 		} else {
 			root.dataset.theme = theme;
 		}
+		announce();
+	}
+
+	function choose(theme) {
 		try {
 			if (theme === 'auto') {
 				window.localStorage.removeItem(KEY);
@@ -41,7 +47,7 @@
 				window.localStorage.setItem(KEY, theme);
 			}
 		} catch (error) { /* хранилище закрыто — схема живёт до перезагрузки */ }
-		announce();
+		show(theme);
 	}
 
 	document.addEventListener('click', function (event) {
@@ -49,13 +55,20 @@
 		if (!toggle) {
 			return;
 		}
-		apply(toggle.dataset.themeToggle || (current() === 'dark' ? 'light' : 'dark'));
+		choose(toggle.dataset.themeToggle || (current() === 'dark' ? 'light' : 'dark'));
 	});
 
 	// система сменила схему, а человек свою не выбирал
 	system.addEventListener('change', function () {
 		if (!root.dataset.theme) {
 			announce();
+		}
+	});
+
+	// выбор сменили в соседнем окне; key пуст, когда хранилище очистили целиком
+	window.addEventListener('storage', function (event) {
+		if ((event.key === KEY || event.key === null) && !root.hasAttribute('data-theme-fixed')) {
+			show(window.localStorage.getItem(KEY) || 'auto');
 		}
 	});
 
