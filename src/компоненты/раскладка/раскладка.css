@@ -35,6 +35,29 @@
 /* Ячейка во всю ширину сетки, сколько бы колонок в ней ни было. */
 .grid__wide { grid-column: 1 / -1; min-width: 0; }
 
+/* Только полные ряды: ячейка, с которой начался неполный последний ряд, и все за ней не видны.
+   Первый ряд виден всегда. Число колонок — то же, что выше, на каждой ширине окна. */
+@media (min-width: 600px) and (max-width: 839.98px) {
+	.grid--whole > :nth-child(2n + 1):last-child:not(:first-child) { display: none; }
+}
+@media (min-width: 840px) {
+	.grid--whole.grid--2 > :nth-child(2n + 1):last-child:not(:first-child),
+	.grid--whole.grid--3 > :nth-child(3n + 1):nth-last-child(-n + 2):not(:first-child),
+	.grid--whole.grid--3 > :nth-child(3n + 1):nth-last-child(-n + 2):not(:first-child) ~ *,
+	.grid--whole.grid--4 > :nth-child(4n + 1):nth-last-child(-n + 3):not(:first-child),
+	.grid--whole.grid--4 > :nth-child(4n + 1):nth-last-child(-n + 3):not(:first-child) ~ * { display: none; }
+}
+@media (min-width: 840px) and (max-width: 1199.98px) {
+	.grid--whole:is(.grid--5, .grid--6) > :nth-child(3n + 1):nth-last-child(-n + 2):not(:first-child),
+	.grid--whole:is(.grid--5, .grid--6) > :nth-child(3n + 1):nth-last-child(-n + 2):not(:first-child) ~ * { display: none; }
+}
+@media (min-width: 1200px) {
+	.grid--whole.grid--5 > :nth-child(5n + 1):nth-last-child(-n + 4):not(:first-child),
+	.grid--whole.grid--5 > :nth-child(5n + 1):nth-last-child(-n + 4):not(:first-child) ~ *,
+	.grid--whole.grid--6 > :nth-child(6n + 1):nth-last-child(-n + 5):not(:first-child),
+	.grid--whole.grid--6 > :nth-child(6n + 1):nth-last-child(-n + 5):not(:first-child) ~ * { display: none; }
+}
+
 /* Поля колонки по бокам — одни на всю страницу: их держатся контейнер, герой, секция, подвал.
  *   :root { --kit-container-padding: 28px; } */
 :root { --kit-container-padding: var(--kit-space-4); }
