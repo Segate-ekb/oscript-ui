@@ -1,0 +1,30 @@
+{
+  "$schema": "https://1c-syntax.github.io/bsl-language-server/configuration/schema.json",
+  "language": "ru",
+  "diagnostics": {
+    "parameters": {
+      "NestedFunctionInParameters": false,
+      "MagicNumber": false,
+      "DuplicateStringLiteral": false,
+      "InvalidCharacterInFile": false,
+      "YoLetterUsage": false,
+      "MissingParameterDescription": false,
+      "MissingReturnedValueDescription": false,
+      "UnusedParameters": false,
+      "CommentedCode": false,
+      "NumberOfParams": {
+        "maxParamsCount": 10
+      },
+      "NumberOfOptionalParams": {
+        "maxOptionalParamsCount": 9
+      },
+      "NumberOfValuesInStructureConstructor": {
+        "maxValuesCount": 6
+      },
+      "Typo": {
+        "caseInsensitive": true,
+        "userWordsToIgnore": "Надзаголовок,Снекбар,Раскрывашка,Скринридер,Скринридера,Скринридеру,Скринридером,Атр"
+      }
+    }
+  }
+}
