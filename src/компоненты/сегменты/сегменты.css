@@ -14,6 +14,44 @@
 }
 .segments--wide { display: grid; }
 
+/* Ряд со справкой и наборами полей: сегменты лежат в своём ряду, «?» — справа от него,
+   наборы — под ним во всю ширину. */
+.segments--compound {
+	display: grid;
+	grid-auto-flow: row;
+	grid-template-columns: minmax(0, max-content) auto 1fr;
+	align-items: center;
+	row-gap: 16px;
+}
+.segments--compound.segments--wide { grid-template-columns: minmax(0, 1fr) auto; }
+.segments__row {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	min-width: 0;
+}
+.segments--compound > .help { --help-icon: 20px; margin: -4px 0; }
+
+/* Набор полей виден, когда отмечен сегмент с тем же номером. */
+.segments__set {
+	display: none;
+	grid-column: 1 / -1;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.segments:has(> .segments__row > :nth-child(1) > :checked) > [data-segment-set="1"],
+.segments:has(> .segments__row > :nth-child(2) > :checked) > [data-segment-set="2"],
+.segments:has(> .segments__row > :nth-child(3) > :checked) > [data-segment-set="3"],
+.segments:has(> .segments__row > :nth-child(4) > :checked) > [data-segment-set="4"],
+.segments:has(> .segments__row > :nth-child(5) > :checked) > [data-segment-set="5"],
+.segments:has(> .segments__row > :nth-child(6) > :checked) > [data-segment-set="6"],
+.segments:has(> .segments__row > :nth-child(7) > :checked) > [data-segment-set="7"],
+.segments:has(> .segments__row > :nth-child(8) > :checked) > [data-segment-set="8"] { display: flex; }
+
 .segment {
 	--_bg: transparent;
 	--_fg: var(--md-sys-color-on-surface);
