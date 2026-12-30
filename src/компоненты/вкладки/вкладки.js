@@ -27,7 +27,19 @@
 		sync(tabs);
 	}
 
-	document.querySelectorAll('[data-tabs]').forEach(upgrade);
+	// Вкладки, у которых роли ещё нет хотя бы у одной; у остальных — только отметка «выбрана».
+	function enable() {
+		document.querySelectorAll('[data-tabs]').forEach(function (tabs) {
+			if (tabs.querySelector(':scope > .tabs__row > .tabs__tab > .tabs__radio:not([role])')) {
+				upgrade(tabs);
+			} else {
+				sync(tabs);
+			}
+		});
+	}
+
+	enable();
+	document.addEventListener('kit:update', enable); // на странице появились новые узлы
 
 	document.addEventListener('change', function (event) {
 		if (!event.target.matches('.tabs__radio')) {
@@ -35,7 +47,7 @@
 		}
 		var tabs = event.target.closest('[data-tabs]');
 		if (!event.target.hasAttribute('role')) {
-			upgrade(tabs); // вкладки появились на странице позже
+			upgrade(tabs); // вкладки добавили, а kit:update не послали
 		}
 		sync(tabs);
 		event.target.parentElement.scrollIntoView({ block: 'nearest', inline: 'nearest' });

@@ -24,4 +24,5 @@
 	// Сброс формы и возврат «Назад» меняют значение без события input.
 	document.addEventListener('reset', function () { window.setTimeout(syncAll); });
 	window.addEventListener('pageshow', syncAll);
+	document.addEventListener('kit:update', syncAll); // на странице появились новые узлы
 })();

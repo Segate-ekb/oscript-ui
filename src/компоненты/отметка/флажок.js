@@ -4,12 +4,17 @@
 (function () {
 	'use strict';
 
-	document.querySelectorAll('[data-indeterminate]').forEach(function (input) {
-		input.indeterminate = true;
-		input.removeAttribute('data-indeterminate');
-	});
+	function enable() {
+		document.querySelectorAll('[data-indeterminate]').forEach(function (input) {
+			input.indeterminate = true;
+			input.removeAttribute('data-indeterminate');
+		});
+	}
 
-	// Флажок, добавленный на страницу позже: первое нажатие состояние снимает.
+	enable();
+	document.addEventListener('kit:update', enable); // на странице появились новые узлы
+
+	// Флажок добавили, а kit:update не послали: первое нажатие состояние снимает.
 	document.addEventListener('change', function (event) {
 		event.target.removeAttribute('data-indeterminate');
 	});

@@ -1,6 +1,7 @@
 /* Мастер (data-wizard): на экране один шаг, «Дальше» проверяет его поля родной проверкой
  * браузера. Включённый мастер отмечен data-wizard-live. Разметку, которая появилась на странице
- * позже, скрипт включает по событию kit:update на document; уже включённых не трогает. */
+ * позже, скрипт включает по событию kit:update на document; включённые остаются на своём шаге.
+ * Форму вернули с ошибкой (detail.refused — эта форма) — открывается шаг, где она. */
 (function () {
 	'use strict';
 
@@ -131,8 +132,15 @@
 		show(wizard, index, losing);
 	}
 
-	function enable(root) {
-		root.querySelectorAll('[data-wizard]:not([data-wizard-live])').forEach(start);
+	function enable(refused) {
+		document.querySelectorAll('[data-wizard]').forEach(function (wizard) {
+			var last = stepsOf(wizard).length - 1;
+			if (!current.has(wizard) || last < 0 || (refused && wizard.closest('form') === refused)) {
+				start(wizard);
+			} else {
+				show(wizard, Math.min(current.get(wizard), last), false); // шагов и кнопок могло прибавиться
+			}
+		});
 	}
 
 	document.addEventListener('click', function (event) {
@@ -196,6 +204,6 @@
 		});
 	});
 
-	document.addEventListener('kit:update', function () { enable(document); });
-	enable(document);
+	document.addEventListener('kit:update', function (event) { enable(event.detail && event.detail.refused); });
+	enable(null);
 })();

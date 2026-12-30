@@ -97,5 +97,6 @@
 		}
 	});
 
+	document.addEventListener('kit:update', sync); // на странице появились новые узлы
 	sync();
 })();

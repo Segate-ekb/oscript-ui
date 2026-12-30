@@ -50,8 +50,8 @@
 		}
 	});
 
-	// scroll не всплывает, поэтому слушаем на погружении; наведение оживляет карусель,
-	// которую добавили на страницу позже
+	// scroll не всплывает, поэтому слушаем на погружении; наведение оживляет карусель, которую
+	// добавили на страницу, а kit:update не послали
 	['scroll', 'scrollend'].forEach(function (name) {
 		document.addEventListener(name, function (event) {
 			if (event.target.matches && event.target.matches('[data-carousel]')) {
@@ -66,5 +66,6 @@
 		}
 	});
 	window.addEventListener('resize', refreshAll);
+	document.addEventListener('kit:update', refreshAll); // на странице появились новые узлы
 	refreshAll();
 })();

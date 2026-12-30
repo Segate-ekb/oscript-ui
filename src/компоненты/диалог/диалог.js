@@ -2,22 +2,30 @@
  * скрипт нужен трём вещам:
  *   — слой, напечатанный открытым, становится модальным: фокус внутри, страница под ним замерла;
  *     с адресом закрытия (data-close-href) этот адрес после закрытия встаёт в строку браузера —
- *     обновление страницы слой снова не откроет;
+ *     обновление страницы слой снова не откроет. То же со слоем, который появился на странице
+ *     позже: о нём говорит событие kit:update;
  *   — ссылка с data-dialog-open или data-dialog-close открывает и закрывает слой на месте;
  *     без скрипта она ведёт на страницу, где слой уже открыт или его нет;
  *   — подстраховка там, где нет command/commandfor или closedby. */
 (function () {
 	'use strict';
 
-	document.querySelectorAll('dialog[data-modal][open]').forEach(function (dialog) {
-		dialog.removeAttribute('open');
-		dialog.showModal();
-		if (dialog.hasAttribute('data-close-href')) {
+	function raise() {
+		document.querySelectorAll('dialog[data-modal][open]:not(:modal)').forEach(function (dialog) {
+			var address = location.href;
+			dialog.removeAttribute('open');
+			dialog.showModal();
 			dialog.addEventListener('close', function () {
-				history.replaceState(history.state, '', dialog.getAttribute('data-close-href'));
+				// пока слой был открыт, со страницы могли уйти: её адрес уже не этого слоя
+				if (dialog.hasAttribute('data-close-href') && location.href === address) {
+					history.replaceState(history.state, '', dialog.getAttribute('data-close-href'));
+				}
 			}, { once: true });
-		}
-	});
+		});
+	}
+
+	raise();
+	document.addEventListener('kit:update', raise);
 
 	document.addEventListener('click', function (event) {
 		var link = event.target.closest('a[data-dialog-open], a[data-dialog-close]');
