@@ -117,6 +117,14 @@
 .dialog__header:last-child { padding-bottom: 24px; }
 .dialog__header .modal__close { display: none; }
 
+/* Крестик слова .СКрестиком стоит последним в разметке, чтобы первым фокус получало поле,
+   а место его — в верхнем углу, на строке заголовка. */
+.dialog--closable { position: relative; }
+.dialog--closable > .modal__close { position: absolute; top: 16px; right: 12px; }
+.dialog--closable .dialog__header { padding-right: 64px; }
+.dialog--closable.dialog--icon .dialog__header { padding-left: 64px; }
+.dialog--closable:not(:has(> .dialog__header)) { padding-top: 40px; }
+
 .dialog__icon { align-self: center; color: var(--md-sys-color-secondary); }
 
 .dialog__headline {
@@ -140,7 +148,18 @@
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
 /* 16 между заголовком и телом, но не вплотную к краю прокрутки: там живёт поднятая подпись поля. */
-.dialog__header + .dialog__body { padding-top: 16px; }
+.dialog__header + .dialog__body,
+.dialog__header + .dialog__form > .dialog__body { padding-top: 16px; }
+
+.dialog__note { margin: 0; overflow-wrap: anywhere; }
+
+/* Форма обнимает тело и действия: тело прокручивается, действия остаются на виду. */
+.dialog__form {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-height: 0;
+}
 
 .dialog__actions {
 	display: flex;
@@ -150,7 +169,8 @@
 	gap: 8px;
 	padding: 0 24px 24px;
 }
-.dialog__header + .dialog__actions { padding-top: 24px; }
+.dialog__header + .dialog__actions,
+.dialog__header + .dialog__form > .dialog__actions:not(.dialog__body + .dialog__actions) { padding-top: 24px; }
 
 /* --- во весь экран: на телефоне; на широком экране — окно полной ширины под форму --- */
 
@@ -173,6 +193,8 @@
 		padding: 4px 16px 4px 4px;
 	}
 	.dialog--fullscreen .modal__close { display: inline-flex; }
+	.dialog--fullscreen.dialog--closable > .modal__close { top: 4px; right: auto; left: 4px; }
+	.dialog--fullscreen.dialog--closable .dialog__header { padding-left: 56px; }
 	.dialog--fullscreen .dialog__icon { display: none; }
 	.dialog--fullscreen .dialog__headline {
 		font: var(--md-sys-typescale-title-large);

@@ -1,6 +1,10 @@
 /* Диалог и листы (dialog[data-modal]). Открывает, закрывает и держит фокус сам браузер;
- * скрипт нужен двум вещам:
+ * скрипт нужен трём вещам:
  *   — слой, напечатанный открытым, становится модальным: фокус внутри, страница под ним замерла;
+ *     с адресом закрытия (data-close-href) этот адрес после закрытия встаёт в строку браузера —
+ *     обновление страницы слой снова не откроет;
+ *   — ссылка с data-dialog-open или data-dialog-close открывает и закрывает слой на месте;
+ *     без скрипта она ведёт на страницу, где слой уже открыт или его нет;
  *   — подстраховка там, где нет command/commandfor или closedby. */
 (function () {
 	'use strict';
@@ -8,6 +12,30 @@
 	document.querySelectorAll('dialog[data-modal][open]').forEach(function (dialog) {
 		dialog.removeAttribute('open');
 		dialog.showModal();
+		if (dialog.hasAttribute('data-close-href')) {
+			dialog.addEventListener('close', function () {
+				history.replaceState(history.state, '', dialog.getAttribute('data-close-href'));
+			}, { once: true });
+		}
+	});
+
+	document.addEventListener('click', function (event) {
+		var link = event.target.closest('a[data-dialog-open], a[data-dialog-close]');
+		// с клавишей ссылку открывают в новой вкладке — ей и остаётся
+		if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+			return;
+		}
+		var opens = link.hasAttribute('data-dialog-open');
+		var dialog = document.getElementById(link.getAttribute(opens ? 'data-dialog-open' : 'data-dialog-close'));
+		if (!(dialog instanceof HTMLDialogElement) || dialog.open === opens) {
+			return; // слоя на странице нет — переход
+		}
+		event.preventDefault();
+		if (opens) {
+			dialog.showModal();
+		} else {
+			dialog.close();
+		}
 	});
 
 	if (!('command' in HTMLButtonElement.prototype)) {
