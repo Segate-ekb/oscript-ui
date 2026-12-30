@@ -1,0 +1,125 @@
+/* Список. Material 3: пункт 56 / 72 / 88 (одна, две, три строки), поля 16, зазор 16;
+ * заголовок body-large, пояснение body-medium, надзаголовок и мета-текст label-small.
+ *   .list { --list-item-padding: 24px; --list-item-shape: var(--md-sys-shape-corner-large); } */
+
+.list {
+	--list-padding: 8px;
+	--list-item-padding: 16px;
+	--list-item-shape: var(--md-sys-shape-corner-none);
+
+	margin: 0;
+	padding: var(--list-padding) 0;
+	list-style: none;
+	min-width: 0;
+}
+
+.list-item {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+}
+.list--divided > .list-item + .list-item { border-top: 1px solid var(--md-sys-color-outline-variant); }
+
+.list-item__main {
+	--_bg: transparent;
+	--_fg: var(--md-sys-color-on-surface);
+	--_muted: var(--md-sys-color-on-surface-variant);
+
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 16px;
+	min-width: 0;
+	min-height: 56px;
+	padding: 8px var(--list-item-padding);
+	border-radius: var(--list-item-shape);
+	color: var(--_fg);
+	background-color: var(--_bg);
+	text-decoration: none;
+}
+/* Пункт тянется от края до края, поэтому обводка фокуса идёт внутри него. */
+.list-item__main:focus-visible { outline-offset: -3px; }
+
+.list-item__main[aria-current] {
+	--_bg: var(--md-sys-color-secondary-container);
+	--_fg: var(--md-sys-color-on-secondary-container);
+	--_muted: var(--md-sys-color-on-secondary-container);
+}
+.list-item__main[aria-disabled="true"] {
+	--_fg: var(--kit-color-disabled-content);
+	--_muted: var(--kit-color-disabled-content);
+}
+
+/* Значок, аватар, тумблер стоят по середине пункта, а у длинного текста — у первых его
+   строк: выше 56 px место не растёт. */
+.list-item__start,
+.list-item__end {
+	display: flex;
+	flex: none;
+	align-items: center;
+	align-self: stretch;
+	max-height: 56px;
+	color: var(--_muted);
+}
+.list-item__end {
+	gap: 8px;
+	max-width: 50%;
+	font: var(--md-sys-typescale-label-small);
+	letter-spacing: var(--md-sys-typescale-label-small-tracking);
+}
+[aria-disabled="true"] > .list-item__start,
+[aria-disabled="true"] > .list-item__end { opacity: .38; }
+
+.list-item__text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.list-item__headline {
+	font: var(--md-sys-typescale-body-large);
+	letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+.list-item__supporting {
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	color: var(--_muted);
+}
+.list-item__overline {
+	font: var(--md-sys-typescale-label-small);
+	letter-spacing: var(--md-sys-typescale-label-small-tracking);
+	color: var(--_muted);
+}
+
+.list-item__main--2 { min-height: 72px; }
+.list-item__main--3 { min-height: 88px; }
+.list-item__main--2 > .list-item__text,
+.list-item__main--3 > .list-item__text { padding-block: 4px; }
+
+.list-item__actions {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 4px;
+	padding-inline: 8px;
+}
+
+.list--dense .list-item__main { min-height: 40px; padding-block: 4px; }
+/* Пальцем в 40 px не попасть: на сенсорном экране плотный пункт не ниже 48. */
+@media (pointer: coarse) { .list--dense .list-item__main { min-height: 48px; } }
+.list--dense .list-item__main--2 { min-height: 56px; }
+.list--dense .list-item__main--3 { min-height: 72px; }
+
+/* Номер пункта стоит на месте значка. */
+.list--numbered { counter-reset: list-item-number; }
+.list--numbered > .list-item { counter-increment: list-item-number; }
+.list--numbered > .list-item > .list-item__main::before {
+	content: counter(list-item-number);
+	flex: none;
+	min-width: 24px;
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	text-align: center;
+	color: var(--_muted);
+}
