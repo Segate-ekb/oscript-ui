@@ -6,7 +6,8 @@
  *   .nav { --nav-item-height: 48px; --nav-item-shape: var(--md-sys-shape-corner-small);
  *          --nav-rail-width: 80px; --nav-bar-height: 80px;
  *          --nav-selected: var(--md-sys-color-primary-container);
- *          --nav-on-selected: var(--md-sys-color-on-primary-container); } */
+ *          --nav-on-selected: var(--md-sys-color-on-primary-container); }
+ *   .nav--text { --nav-links-gap: 20px; }    — ссылки верхней панели словами */
 
 .nav {
 	--nav-item-height: 56px;
@@ -111,6 +112,7 @@
 
 .nav--rail .nav__link,
 .nav--bar .nav__link {
+	--kit-ripple: none;
 	flex-direction: column;
 	justify-content: center;
 	gap: 4px;
@@ -140,8 +142,6 @@
 }
 .nav--rail [aria-current="page"] .nav__label,
 .nav--bar [aria-current="page"] .nav__label { color: var(--md-sys-color-secondary); }
-.nav--rail .ripple,
-.nav--bar .ripple { display: none; }
 
 /* Счётчик — на правом верхнем углу значка. */
 .nav--rail .nav__badge,
@@ -192,3 +192,29 @@
 	letter-spacing: var(--md-sys-typescale-label-large-tracking);
 }
 .nav--links .nav__more { display: none; }
+
+/* Ссылки словами: ни плашки, ни полей; тесно — переносятся на следующую строку.
+   Цель нажатия больше слова на половину зазора, но не дальше 12: соседние не пересекаются. */
+.nav--text {
+	--nav-links-gap: 24px;
+	--nav-selected: transparent;
+	--nav-on-selected: var(--md-sys-color-primary);
+
+	padding: 0;
+	overflow: visible;
+}
+.nav--text .nav__list { flex-wrap: wrap; gap: var(--nav-links-gap); }
+.nav--text .nav__link {
+	--kit-ripple: none;
+	min-height: 0;
+	padding: 0;
+	overflow: visible;
+	border-radius: var(--md-sys-shape-corner-extra-small);
+	background: none;
+}
+.nav--text .nav__link::after {
+	content: "";
+	position: absolute;
+	inset: max(-12px, var(--nav-links-gap) / -2);
+}
+.nav--text .nav__link:hover { text-decoration: underline; text-underline-offset: .2em; }

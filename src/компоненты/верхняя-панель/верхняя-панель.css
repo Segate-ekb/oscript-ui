@@ -1,10 +1,15 @@
 /* Верхняя панель. Material 3: строка 64, имя title-large; medium — высота 112 и имя
  * headline-small, large — 152 и headline-medium. Цвет surface, а когда под прилипшую
  * панель уходит содержимое — surface-container.
- *   .top-bar { --top-bar-height: 56px; --top-bar-color: var(--md-sys-color-surface-container); } */
+ *   .top-bar { --top-bar-height: 56px; --top-bar-color: var(--md-sys-color-surface-container); }
+ *   .top-bar { --top-bar-color-scrolled: var(--top-bar-color); }     — при прокрутке цвет не меняется
+ *   .top-bar { --top-bar-padding: 14px; --top-bar-gap: 24px 8px; }   — поля строки сверху и снизу;
+ *                                          зазор между строками и между частями одной строки */
 
 .top-bar {
 	--top-bar-height: 64px;
+	--top-bar-padding: 0px;
+	--top-bar-gap: 0px 8px;
 	--top-bar-color: var(--md-sys-color-surface);
 	--top-bar-color-scrolled: var(--md-sys-color-surface-container);
 	--_edge: 4px;
@@ -18,13 +23,21 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	column-gap: 8px;
+	gap: var(--top-bar-gap);
 	min-height: var(--top-bar-height);
-	padding-inline: var(--_edge);
+	padding-block: var(--top-bar-padding);
 }
+.top-bar__row:not(.container) { padding-inline: var(--_edge); }
 
 .top-bar__start,
-.top-bar__actions { display: flex; flex: none; align-items: center; gap: 4px; }
+.top-bar__actions {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 4px;
+	/* кнопки заходят на поля строки, а не раздвигают её */
+	margin-block: calc(-1 * var(--top-bar-padding));
+}
 .top-bar__actions { margin-left: auto; }
 /* Значок прозрачен по краям, а у кнопки край виден: ей — поле 16. */
 .top-bar__actions > .btn:last-child { margin-right: 12px; }
@@ -38,17 +51,20 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-.top-bar__title:first-child { padding-left: 12px; }
+.top-bar__row:not(.container) > .top-bar__title:first-child { padding-left: 12px; }
 
 /* Имя сайта ссылкой: знак и слово одной строкой, без подчёркивания. */
 .top-bar__title .link {
 	display: inline-flex;
 	align-items: center;
 	gap: 12px;
-	min-height: 48px;
+	min-height: calc(48px - 2 * var(--top-bar-padding)); /* цель нажатия — вместе с полями строки */
 	color: inherit;
 	text-decoration: none;
 }
+
+/* Обрезка длинного имени не должна срезать кольцо фокуса. */
+.top-bar__title:has(> .link:focus-visible) { overflow: clip; overflow-clip-margin: 6px; }
 
 /* Кнопка «меню»: круг 40, цель нажатия 48. */
 .top-bar__menu {
@@ -67,6 +83,25 @@
 /* Ссылки: на телефоне — своей строкой, дальше — сразу за именем. */
 .top-bar .nav--links { order: 1; flex: 1 0 100%; }
 @media (min-width: 600px) { .top-bar .nav--links { order: 0; flex: 0 1 auto; } }
+
+/* Ссылки словами: у пилюль поля свои, а словам место до края панели и до имени даёт строка.
+   По высоте — те же 48, что у имени: вместе с полями строки. */
+.top-bar .nav--text { padding: max(0px, 14px - var(--top-bar-padding)) 0; }
+.top-bar__row:not(.container) > .nav--text { padding-left: 12px; }
+.top-bar__row:not(.container) > .nav--text:last-child { padding-right: 12px; }
+@media (min-width: 600px) { .container > .nav--text { padding-left: 16px; } }
+
+/* Ссылки справа: место, которое раздвигало имя и действия, встаёт перед ними. */
+@media (min-width: 600px) {
+	.top-bar--links-end .nav--links { margin-left: auto; }
+	.top-bar--links-end .nav--links ~ .top-bar__actions { margin-left: 0; }
+}
+
+/* Содержимое в колонке страницы. Колонку держит .container; невидимое поле вокруг круглых
+   кнопок выступает за неё — по краю колонки встаёт сам круг. */
+.container > .top-bar__start:has(> .top-bar__menu) { margin-left: -4px; }
+.container > .top-bar__actions:has(> .theme-toggle:last-child) { margin-right: -4px; }
+.container > .top-bar__middle { padding-inline: 0; }
 
 /* Поиск: на телефоне — второй строкой, дальше — в строке, по центру свободного места. */
 .top-bar__middle {
@@ -91,13 +126,14 @@
 .top-bar--center .top-bar__row::before { content: ""; flex: 1 1 0; order: -1; }
 .top-bar--center .top-bar__row:has(> .top-bar__start)::before { content: none; }
 .top-bar--center .top-bar__start,
-.top-bar--center .top-bar__actions { flex: 1 1 0; margin: 0; }
+.top-bar--center .top-bar__actions { flex: 1 1 0; margin-inline: 0; }
 .top-bar--center .top-bar__actions { justify-content: flex-end; }
 .top-bar--center .top-bar__title:last-child { margin-right: auto; }
 
 /* Имя крупно, строкой ниже. */
 .top-bar--medium > .top-bar__title,
-.top-bar--large > .top-bar__title { padding: 0 calc(var(--_edge) + 12px) 24px; line-height: 1; }
+.top-bar--large > .top-bar__title { padding-bottom: 24px; line-height: 1; }
+.top-bar > .top-bar__title:not(.container) { padding-inline: calc(var(--_edge) + 12px); }
 .top-bar--medium > .top-bar__title { padding-bottom: 20px; font: var(--md-sys-typescale-headline-small); line-height: 28px; }
 .top-bar--large > .top-bar__title { padding-top: 28px; font: var(--md-sys-typescale-headline-medium); }
 
