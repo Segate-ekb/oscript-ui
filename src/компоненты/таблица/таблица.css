@@ -4,7 +4,8 @@
  *   .table { --table-border-width: 1px; --table-shape: var(--md-sys-shape-corner-medium);
  *            --table-color: var(--md-sys-color-surface-container-low);
  *            --table-head-color: var(--md-sys-color-surface-container); }  — рамка и заливка
- */
+ *   .table { --table-cards: medium; --table-card-gap: 12px; --table-card-padding: 12px;
+ *            --table-card-shape: 0px; --table-label-width: 100%; }  — строки карточками */
 
 .table {
 	--table-head-height: 56px;
@@ -16,6 +17,11 @@
 	--table-shape: 0px;
 	--table-color: transparent;
 	--table-head-color: transparent;
+	--table-cards: compact;      /* с какой ширины таблицы строки — карточки: compact < 600, medium < 840 */
+	--table-card-gap: 8px;
+	--table-card-padding: 16px;
+	--table-card-shape: var(--md-sys-shape-corner-medium);
+	--table-label-width: 40%;    /* 100% — подпись над значением */
 	min-width: 0;
 }
 .table--dense {
@@ -72,8 +78,6 @@
 
 .table__numeric { text-align: end; font-variant-numeric: tabular-nums; }
 .table__narrow { width: 1%; white-space: nowrap; }
-@media (max-width: 599.98px) { .table__hide-compact { display: none; } }
-@media (max-width: 839.98px) { .table__hide-medium { display: none; } }
 
 /* Ссылка сортировки занимает шапку по высоте; стрелка у чисел стоит перед заголовком,
    чтобы он остался над правым краем колонки. */
@@ -93,6 +97,97 @@
 .table__sort:hover .table__sort-icon,
 .table__sort:focus-visible .table__sort-icon { opacity: .5; }
 .table__head[aria-sort] .table__sort-icon { opacity: 1; }
+
+/* --- шапка прилипает: таблица прокручивается внутри себя --- */
+
+.table--sticky { --table-head-color: var(--md-sys-color-surface-container); }
+.table--sticky .table__scroll { max-height: var(--table-max-height); overflow: auto; }
+.table--sticky .table__head {
+	position: sticky;
+	top: 0;
+	z-index: calc(var(--kit-z-raised) + 1);
+}
+
+/* --- строки карточками ---
+   Меряется сама таблица, а не окно: в узкой колонке широкой страницы ей так же тесно. Контейнер
+   с именем table есть только у .table--cards, поэтому остальных таблиц эти правила не касаются.
+   Порог словом: size-запрос переменных не читает, их читает style(). Браузер, который style()
+   не знает, меняет строки на карточки с 600. */
+
+/* размер контейнера не зависит от содержимого, поэтому ширину называем сами */
+.table--cards { container: table / inline-size; width: 100%; }
+
+@container table (max-width: 599.98px) or ((max-width: 839.98px) and style(--table-cards: medium)) {
+	:where(.table__grid, .table__grid :is(caption, thead, tbody, tr)) { display: block; }
+	.table__grid { display: block; }
+	.table__scroll { border: 0; border-radius: 0; background: none; }
+	.table--sticky .table__scroll { max-height: none; }
+	.table__caption { padding-inline: 0; }
+
+	/* от шапки остаются ссылки сортировки: подписи колонок стоят в карточках */
+	:where(.table__grid) thead tr { display: flex; flex-wrap: wrap; column-gap: 16px; }
+	.table__head { display: none; }
+	.table__head:where(:has(.table__sort)) {
+		display: block;
+		max-width: max-content;  /* ширина колонки задана на теге */
+		height: auto;
+		padding: 0;
+		border: 0;
+		background: none;
+	}
+
+	.table__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: 8px;
+		padding: var(--table-card-padding);
+		border: 1px solid var(--table-border-color);
+		border-radius: var(--table-card-shape);
+		background-color: var(--table-color);
+	}
+	.table__row:not(:first-child) { margin-top: var(--table-card-gap); }
+
+	.table__cell {
+		display: flex;
+		flex: 0 0 100%;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 8px;
+		width: auto;
+		min-width: 0;
+		height: auto;
+		padding: 4px 0;
+		border: 0;
+		text-align: start;
+		white-space: normal;
+	}
+	.table__cell[data-label]::before {
+		content: attr(data-label);
+		flex: 0 0 var(--table-label-width);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+	.table__value { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+	.table__cell:has(> .table__value:empty) { display: none; }
+
+	/* первая строка карточки: название и рядом — кнопки строки; тесно вдвоём — друг под другом */
+	.table__title {
+		flex: 1 1 50%;
+		order: -2;
+		font: var(--md-sys-typescale-title-medium);
+		letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+	}
+	/* у кнопок свои поля, отрицательный отступ ставит их ровно в угол */
+	.table__corner { flex: 0 1 auto; order: -1; margin: -8px -8px -8px 0; }
+	.table__corner > .table__value { flex: 0 1 auto; }
+
+	.table__empty { display: block; }
+}
+
+/* --- спрятанные на узком окне: после карточек, чтобы не вернулись в них --- */
+
+@media (max-width: 599.98px) { .table__hide-compact { display: none; } }
+@media (max-width: 839.98px) { .table__hide-medium { display: none; } }
 
 /* --- строки --- */
 
@@ -131,16 +226,6 @@
 }
 /* у пустого состояния поля свои */
 .table__empty:has(> .empty) { padding-block: 0; }
-
-/* --- шапка прилипает: таблица прокручивается внутри себя --- */
-
-.table--sticky { --table-head-color: var(--md-sys-color-surface-container); }
-.table--sticky .table__scroll { max-height: var(--table-max-height); overflow: auto; }
-.table--sticky .table__head {
-	position: sticky;
-	top: 0;
-	z-index: calc(var(--kit-z-raised) + 1);
-}
 
 .table__footer { padding: 12px var(--table-padding) 0; }
 /* пагинация из одной страницы ничего не печатает — и места под таблицей нет */
