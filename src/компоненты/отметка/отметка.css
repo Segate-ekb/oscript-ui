@@ -82,4 +82,5 @@
 }
 
 .choice:has(.choice__input:disabled) .choice__row { cursor: default; }
-.choice:has(.choice__input:disabled) :is(.choice__label, .choice__note) { color: var(--kit-color-disabled-content); }
+/* Пояснение не гаснет: оно и говорит, почему отметка недоступна. */
+.choice:has(.choice__input:disabled) .choice__label { color: var(--kit-color-disabled-content); }
