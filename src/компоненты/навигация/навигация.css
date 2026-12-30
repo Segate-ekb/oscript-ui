@@ -7,11 +7,21 @@
  *          --nav-rail-width: 80px; --nav-bar-height: 80px;
  *          --nav-selected: var(--md-sys-color-primary-container);
  *          --nav-on-selected: var(--md-sys-color-on-primary-container); }
+ *   .nav { --nav-item-gap: 2px; --nav-item-padding: 8px 16px; --nav-icon-gap: 8px;    — строки ящика
+ *          --nav-title-padding: 12px 16px 4px; --nav-title-color: var(--md-sys-color-on-surface-variant);
+ *          --nav-section-gap: 4px; --nav-section-line: none; }                         — рубрики
  *   .nav--text { --nav-links-gap: 20px; }    — ссылки верхней панели словами */
 
 .nav {
 	--nav-item-height: 56px;
 	--nav-item-shape: var(--md-sys-shape-corner-full);
+	--nav-item-gap: 0px;
+	--nav-item-padding: 8px 24px 8px 16px;
+	--nav-icon-gap: 12px;
+	--nav-title-padding: 16px;
+	--nav-title-color: var(--md-sys-color-on-surface);
+	--nav-section-gap: 8px;
+	--nav-section-line: 1px solid var(--md-sys-color-outline-variant);
 	--nav-rail-width: 96px;
 	--nav-bar-height: 64px;
 	--nav-selected: var(--md-sys-color-secondary-container);
@@ -61,10 +71,11 @@
 .nav--drawer,
 .nav--rail { display: flex; flex-direction: column; gap: var(--kit-space-3); }
 
+.nav--drawer .nav__item + .nav__item { margin-top: var(--nav-item-gap); }
 .nav--drawer .nav__link {
-	gap: 12px;
+	gap: var(--nav-icon-gap);
 	min-height: var(--nav-item-height);
-	padding: 8px 24px 8px 16px;
+	padding: var(--nav-item-padding);
 	font: var(--md-sys-typescale-label-large);
 	letter-spacing: var(--md-sys-typescale-label-large-tracking);
 }
@@ -73,23 +84,23 @@
 .nav--drawer .nav__badge + .nav__trailing { margin-left: 0; }
 
 .nav__title {
-	padding: 16px;
+	padding: var(--nav-title-padding);
 	border-radius: var(--nav-item-shape);
 	font: var(--md-sys-typescale-title-small);
 	letter-spacing: var(--md-sys-typescale-title-small-tracking);
-	color: var(--md-sys-color-on-surface);
+	color: var(--nav-title-color);
 }
 /* Разделы отделены чертой — и друг от друга, и от назначений над ними. */
 .nav__item:not(:first-child) > .nav__section {
-	margin-top: 8px;
-	padding-top: 8px;
-	border-top: 1px solid var(--md-sys-color-outline-variant);
+	margin-top: var(--nav-section-gap);
+	padding-top: var(--nav-section-gap);
+	border-top: var(--nav-section-line);
 }
 
 /* Раскрывашки: сворачиваемый раздел и ветка вложенных назначений. */
 .nav__title--toggle,
 .nav__toggle { list-style: none; }
-.nav__title--toggle { --_fg: var(--md-sys-color-on-surface); }
+.nav__title--toggle { --_fg: var(--nav-title-color); }
 .nav__toggle { --_fg: var(--md-sys-color-on-surface-variant); }
 .nav__title--toggle::-webkit-details-marker,
 .nav__toggle::-webkit-details-marker { display: none; }
