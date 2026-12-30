@@ -1,12 +1,15 @@
 /* Картинка и подпись под ней.
+ *   .logo { --image-color: transparent; }   — у логотипа с прозрачным фоном подложки нет
  *   .figure { --figure-gap: 12px; } */
 
 .image {
+	--image-color: var(--md-sys-color-surface-container);
+
 	display: block;
 	max-width: 100%;
 	height: auto;
 	/* пока картинка грузится, видно её место */
-	background: var(--md-sys-color-surface-container);
+	background: var(--image-color);
 }
 .image--ratio { object-fit: cover; }
 .image--ratio:not([width]) { width: 100%; }
