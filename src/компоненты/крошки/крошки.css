@@ -29,6 +29,14 @@
 .breadcrumbs__link:hover { color: var(--md-sys-color-on-surface); text-decoration: underline; }
 .breadcrumbs__current { color: var(--md-sys-color-on-surface); }
 
+/* Плотные: строка пути высотой в свой текст. Цель нажатия те же 48 — невидимое поле вокруг ссылки:
+   места не занимает и лежит под текстом соседней строки, если путь перенёсся. */
+.breadcrumbs--dense { isolation: isolate; }
+.breadcrumbs--dense .breadcrumbs__list { row-gap: 4px; }
+.breadcrumbs--dense :is(.breadcrumbs__link, .breadcrumbs__current) { padding-block: 0; }
+.breadcrumbs--dense .breadcrumbs__link { position: relative; }
+.breadcrumbs--dense .breadcrumbs__link::after { content: ""; position: absolute; inset: -14px 0; z-index: -1; }
+
 /* На телефоне — «… / родитель / страница»: шаги раньше двух последних спрятаны. */
 @media (max-width: 599.98px) {
 	.breadcrumbs__item:not(:nth-last-child(-n + 2)) { display: none; }
