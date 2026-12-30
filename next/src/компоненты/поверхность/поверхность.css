@@ -1,0 +1,52 @@
+/* Поверхность: фон — роль темы, цвет текста — её пара. Что угодно из этого приложение
+ * меняет обычным правилом:
+ *   .promo { background: linear-gradient(…); } */
+
+.surface {
+	min-width: 0;
+	color: var(--md-sys-color-on-surface);
+	background: var(--md-sys-color-surface);
+}
+
+.surface--surface { background: var(--md-sys-color-surface); }
+.surface--container-lowest { background: var(--md-sys-color-surface-container-lowest); }
+.surface--container-low { background: var(--md-sys-color-surface-container-low); }
+.surface--container { background: var(--md-sys-color-surface-container); }
+.surface--container-high { background: var(--md-sys-color-surface-container-high); }
+.surface--container-highest { background: var(--md-sys-color-surface-container-highest); }
+.surface--primary-container {
+	color: var(--md-sys-color-on-primary-container);
+	background: var(--md-sys-color-primary-container);
+}
+.surface--secondary-container {
+	color: var(--md-sys-color-on-secondary-container);
+	background: var(--md-sys-color-secondary-container);
+}
+.surface--tertiary-container {
+	color: var(--md-sys-color-on-tertiary-container);
+	background: var(--md-sys-color-tertiary-container);
+}
+
+.surface--level-1 { box-shadow: var(--md-sys-elevation-level1); }
+.surface--level-2 { box-shadow: var(--md-sys-elevation-level2); }
+.surface--level-3 { box-shadow: var(--md-sys-elevation-level3); }
+.surface--level-4 { box-shadow: var(--md-sys-elevation-level4); }
+.surface--level-5 { box-shadow: var(--md-sys-elevation-level5); }
+
+.surface--outlined { border: 1px solid var(--md-sys-color-outline-variant); }
+
+.surface--corner-none { border-radius: 0; }
+.surface--corner-small { border-radius: var(--md-sys-shape-corner-small); }
+.surface--corner-medium { border-radius: var(--md-sys-shape-corner-medium); }
+.surface--corner-large { border-radius: var(--md-sys-shape-corner-large); }
+.surface--corner-extra-large { border-radius: var(--md-sys-shape-corner-extra-large); }
+
+.surface--pad-0 { padding: 0; }
+.surface--pad-1 { padding: var(--kit-space-1); }
+.surface--pad-2 { padding: var(--kit-space-2); }
+.surface--pad-3 { padding: var(--kit-space-3); }
+.surface--pad-4 { padding: var(--kit-space-4); }
+.surface--pad-5 { padding: var(--kit-space-5); }
+.surface--pad-6 { padding: var(--kit-space-6); }
+.surface--pad-7 { padding: var(--kit-space-7); }
+.surface--pad-8 { padding: var(--kit-space-8); }

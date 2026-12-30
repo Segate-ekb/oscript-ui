@@ -1,0 +1,33 @@
+/* Картинка и подпись под ней.
+ *   .figure { --figure-gap: 12px; } */
+
+.image {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	/* пока картинка грузится, видно её место */
+	background: var(--md-sys-color-surface-container);
+}
+.image--ratio { object-fit: cover; }
+.image--ratio:not([width]) { width: 100%; }
+
+.image--small { border-radius: var(--md-sys-shape-corner-small); }
+.image--medium { border-radius: var(--md-sys-shape-corner-medium); }
+.image--large { border-radius: var(--md-sys-shape-corner-large); }
+.image--full { border-radius: var(--md-sys-shape-corner-full); }
+
+.figure {
+	--figure-gap: 8px;
+
+	display: flex;
+	flex-direction: column;
+	gap: var(--figure-gap);
+	min-width: 0;
+	margin: 0;
+}
+.figure > .image { align-self: flex-start; }
+.figure__caption {
+	font: var(--md-sys-typescale-body-small);
+	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+	color: var(--md-sys-color-on-surface-variant);
+}

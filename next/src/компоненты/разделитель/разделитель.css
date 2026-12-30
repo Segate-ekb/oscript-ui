@@ -1,0 +1,37 @@
+/* Разделитель. Material 3: линия 1 px цветом outline-variant, отступ 16.
+ *   .divider { --divider-color: var(--md-sys-color-outline); --divider-inset: 72px; } */
+
+.divider {
+	--divider-color: var(--md-sys-color-outline-variant);
+	--divider-inset: 16px;
+
+	flex: none;
+	margin: 0;
+	border: 0;
+	border-top: 1px solid var(--divider-color);
+}
+.divider--inset { margin-inline-start: var(--divider-inset); }
+
+.divider--vertical {
+	align-self: stretch;
+	min-height: 24px;
+	border-top: 0;
+	border-left: 1px solid var(--divider-color);
+}
+.divider--vertical.divider--inset { margin-block: var(--divider-inset); margin-inline: 0; }
+
+.divider--labeled {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	border: 0;
+	font: var(--md-sys-typescale-label-medium);
+	letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+	color: var(--md-sys-color-on-surface-variant);
+}
+.divider--labeled::before,
+.divider--labeled::after {
+	content: "";
+	flex: 1;
+	border-top: 1px solid var(--divider-color);
+}

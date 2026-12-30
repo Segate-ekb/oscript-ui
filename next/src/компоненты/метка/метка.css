@@ -1,0 +1,59 @@
+/* Метка состояния: высота 24, подпись label-medium, цвета — контейнеры ролей темы.
+ *   .tag { --tag-height: 20px; --tag-shape: var(--md-sys-shape-corner-full); } */
+
+.tag {
+	--tag-height: 24px;
+	--tag-shape: var(--md-sys-shape-corner-small);
+
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 4px;
+	min-height: var(--tag-height);
+	padding: 0 8px;
+	border-radius: var(--tag-shape);
+	font: var(--md-sys-typescale-label-medium);
+	letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+	white-space: nowrap;
+	vertical-align: middle;
+	color: var(--_fg);
+	background: var(--_bg);
+}
+.tag__icon { width: 16px; height: 16px; margin-inline-start: -2px; }
+
+.tag--neutral {
+	--_bg: var(--md-sys-color-surface-container-highest);
+	--_fg: var(--md-sys-color-on-surface-variant);
+	--_accent: var(--md-sys-color-on-surface-variant);
+}
+.tag--primary {
+	--_bg: var(--md-sys-color-primary-container);
+	--_fg: var(--md-sys-color-on-primary-container);
+	--_accent: var(--md-sys-color-primary);
+}
+.tag--success {
+	--_bg: var(--md-sys-color-success-container);
+	--_fg: var(--md-sys-color-on-success-container);
+	--_accent: var(--md-sys-color-success);
+}
+.tag--warning {
+	--_bg: var(--md-sys-color-warning-container);
+	--_fg: var(--md-sys-color-on-warning-container);
+	--_accent: var(--md-sys-color-warning);
+}
+.tag--error {
+	--_bg: var(--md-sys-color-error-container);
+	--_fg: var(--md-sys-color-on-error-container);
+	--_accent: var(--md-sys-color-error);
+}
+.tag--info {
+	--_bg: var(--md-sys-color-info-container);
+	--_fg: var(--md-sys-color-on-info-container);
+	--_accent: var(--md-sys-color-info);
+}
+
+.tag--outlined {
+	color: var(--_accent);
+	background: none;
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_accent) 50%, transparent);
+}
