@@ -1,0 +1,112 @@
+/* Выбор файла: кнопка tonal с именем файла либо площадка для перетаскивания. Кнопка —
+ * родная часть <input type="file"> (::file-selector-button), имя файла рядом пишет браузер.
+ *   .file { --file-zone-shape: var(--md-sys-shape-corner-large); } */
+
+.file {
+	--file-zone-shape: var(--md-sys-shape-corner-medium);
+	--_line: var(--md-sys-color-outline);
+	--_layer: 0%;
+
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.file__label {
+	font: var(--md-sys-typescale-body-large);
+	letter-spacing: var(--md-sys-typescale-body-large-tracking);
+	color: var(--md-sys-color-on-surface);
+	overflow-wrap: anywhere;
+}
+
+.file__input {
+	max-width: 100%;
+	min-width: 0;
+	border-radius: var(--md-sys-shape-corner-full);
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	cursor: pointer;
+}
+.file__input::file-selector-button {
+	height: 40px;
+	margin: 0 16px 0 0;
+	padding: 0 24px;
+	border: 0;
+	border-radius: var(--md-sys-shape-corner-full);
+	color: var(--md-sys-color-on-secondary-container);
+	background-color: color-mix(in srgb, var(--md-sys-color-on-secondary-container) var(--_layer),
+		var(--md-sys-color-secondary-container));
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	cursor: pointer;
+}
+.file__input:hover { --_layer: var(--kit-state-hover); }
+.file__input:active { --_layer: var(--kit-state-pressed); }
+
+/* --- button: значок лежит поверх родной кнопки --- */
+
+.file__control { position: relative; display: flex; align-items: center; min-height: 48px; }
+.file__control .file__input { width: 100%; }
+.file__control .file__input::file-selector-button { padding-left: 42px; }
+.file__icon {
+	--icon-size: 18px;
+	position: absolute;
+	left: 16px;
+	color: var(--md-sys-color-on-secondary-container);
+	pointer-events: none;
+}
+
+/* --- zone --- */
+
+.file__zone {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	padding: 24px 16px;
+	border: 1px dashed var(--_line);
+	border-radius: var(--file-zone-shape);
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--_layer), transparent);
+	text-align: center;
+	cursor: pointer;
+}
+.file__zone:hover { --_layer: var(--kit-state-hover); }
+.file__zone:has(.file__input:focus-visible) { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+/* field-sizing: ввод шириной по содержимому — тогда он встаёт ровно по центру. */
+.file__zone .file__input { field-sizing: content; margin-top: 12px; outline: 0; }
+.file__zone-icon { --icon-size: 40px; margin-bottom: 4px; color: var(--md-sys-color-primary); }
+.file__hint {
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+/* Файл несут над площадкой (атрибут ставит скрипт). Без скрипта перетащить можно только
+   на саму кнопку, поэтому приглашение не показывается. */
+.file__zone[data-dragover] {
+	--_line: var(--md-sys-color-primary);
+	border-style: solid;
+	background-color: color-mix(in srgb, var(--md-sys-color-primary) var(--kit-state-dragged), transparent);
+}
+@media (scripting: none) { .file__hint { display: none; } }
+
+/* --- под выбором, ошибка, отключено --- */
+
+.file > .field__notes { padding: 0; }
+.file--error { --_line: var(--md-sys-color-error); }
+.file--error .field__notes,
+.file--error .file__label { color: var(--md-sys-color-error); }
+
+.file:has(.file__input:disabled) {
+	--_line: var(--kit-color-disabled-container);
+	pointer-events: none;
+}
+.file__input:disabled,
+.file__input:disabled::file-selector-button,
+.file:has(.file__input:disabled) .file__label,
+.file:has(.file__input:disabled) .file__hint,
+.file:has(.file__input:disabled) .file__icon,
+.file:has(.file__input:disabled) .file__zone-icon,
+.file:has(.file__input:disabled) .field__notes { color: var(--kit-color-disabled-content); }
+.file__input:disabled::file-selector-button { background-color: var(--kit-color-disabled-container); }
