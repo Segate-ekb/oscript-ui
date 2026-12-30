@@ -172,6 +172,9 @@
 .dialog__header + .dialog__actions,
 .dialog__header + .dialog__form > .dialog__actions:not(.dialog__body + .dialog__actions) { padding-top: 24px; }
 
+/* Поля своей ширины не имеют: диалог с формой занимает всю --dialog-width, а не ширину заголовка. */
+.dialog[data-modal]:has(> .dialog__form) { width: 100%; }
+
 /* --- во весь экран: на телефоне; на широком экране — окно полной ширины под форму --- */
 
 .dialog--fullscreen[data-modal] { width: 100%; }
