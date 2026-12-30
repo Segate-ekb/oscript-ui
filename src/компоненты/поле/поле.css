@@ -10,6 +10,7 @@
 	--_line: var(--md-sys-color-outline);
 	--_label: var(--md-sys-color-on-surface-variant);
 	--_label-left: 16px;
+	--_pad: calc((var(--field-height) - 24px) / 2); /* строка значения — 24 — посередине */
 
 	display: flex;
 	flex-direction: column;
@@ -34,7 +35,7 @@
 	min-width: 0;
 	align-self: stretch;
 	margin: 0;
-	padding: 16px 0;
+	padding: var(--_pad) 0;
 	border: 0;
 	outline: 0;
 	background: none;
@@ -83,7 +84,7 @@ select.field__input { appearance: none; cursor: pointer; }
 .field__box:has(> .help) .field__label { max-width: calc(100% - var(--_label-left) - 48px); }
 
 /* Цвет: браузер рисует образец — на всю строку значения. */
-.field__input[type="color"] { height: 56px; border-radius: 0; cursor: pointer; }
+.field__input[type="color"] { height: var(--field-height); border-radius: 0; cursor: pointer; }
 .field__input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 .field__input[type="color"]::-webkit-color-swatch,
 .field__input[type="color"]::-moz-color-swatch {
@@ -206,10 +207,10 @@ select.field__input { appearance: none; cursor: pointer; }
 
 .field--textarea .field__box { align-items: flex-start; }
 .field--textarea .field__icon,
-.field--textarea .field__affix { margin-top: 16px; }
+.field--textarea .field__affix { margin-top: var(--_pad); }
 .field--textarea .field__button,
-.field--textarea .field__box > .help { margin-top: 4px; }
-.field--textarea .field__label { top: 28px; }
+.field--textarea .field__box > .help { margin-top: calc(var(--_pad) - 12px); }
+.field--textarea .field__label { top: calc(var(--field-height) / 2); }
 
 /* --- под полем: пояснение или ошибка и счётчик знаков --- */
 
