@@ -51,10 +51,13 @@
 	.menu__panel[popover]:popover-open { opacity: 0; transform: scale(.9); }
 }
 
+/* Ширина — по пунктам: от сжатия у края окна подписи рвались бы. Не помещается — панель встаёт
+   с другой стороны, а если тесно с обеих — вдоль края окна, под кнопкой или над ней. */
 @supports (position-area: block-end) {
 	.menu__panel[popover] {
+		width: max-content;
 		position-anchor: --menu;
-		position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+		position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --menu-below, --menu-above;
 		inset: auto;
 		margin: 4px 0;
 	}
@@ -63,6 +66,9 @@
 	.menu--top-start > .menu__panel { position-area: block-start span-inline-end; transform-origin: bottom left; }
 	.menu--top-end > .menu__panel { position-area: block-start span-inline-start; transform-origin: bottom right; }
 }
+
+@position-try --menu-below { position-area: block-end span-all; }
+@position-try --menu-above { position-area: block-start span-all; }
 
 /* --- пункт --- */
 
