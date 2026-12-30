@@ -69,8 +69,16 @@
 	background-color: var(--table-head-color);
 }
 .table__cell { height: var(--table-row-height); }
+/* Подробности — вторая строка той же записи: линии между ними нет. */
+.table__row--detailed .table__cell { border-bottom: 0; }
+.table__more {
+	padding: 0 var(--table-padding) 12px;
+	border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
 /* в рамке линия под последней строкой лишняя: её рисует рамка */
-.table__row:last-child .table__cell { border-bottom-width: max(0px, 1px - var(--table-border-width)); }
+.table__row:last-child .table__cell,
+.table__details:last-child .table__more { border-bottom-width: max(0px, 1px - var(--table-border-width)); }
 
 .table__dash { color: var(--md-sys-color-on-surface-variant); }
 
@@ -181,6 +189,18 @@
 	.table__corner { flex: 0 1 auto; order: -1; margin: -8px -8px -8px 0; }
 	.table__corner > .table__value { flex: 0 1 auto; }
 
+	/* подробности продолжают карточку своей строки */
+	.table__row--detailed { padding-bottom: 4px; border-bottom: 0; border-end-start-radius: 0; border-end-end-radius: 0; }
+	.table__details {
+		padding: 0 var(--table-card-padding) var(--table-card-padding);
+		border: 1px solid var(--table-border-color);
+		border-top: 0;
+		border-end-start-radius: var(--table-card-shape);
+		border-end-end-radius: var(--table-card-shape);
+		background-color: var(--table-color);
+	}
+	.table__details .table__more { display: block; padding: 0; border: 0; }
+
 	.table__empty { display: block; }
 }
 
@@ -191,7 +211,8 @@
 
 /* --- строки --- */
 
-.table--striped .table__row:nth-child(even) {
+.table--striped .table__row:nth-child(even of .table__row),
+.table--striped .table__row:nth-child(even of .table__row) + .table__details {
 	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
 }
 
@@ -210,7 +231,8 @@
 	z-index: var(--kit-z-raised);
 }
 
-.table__row[aria-current="true"] {
+.table__row[aria-current="true"],
+.table__row[aria-current="true"] + .table__details {
 	color: var(--md-sys-color-on-secondary-container);
 	background-color: var(--md-sys-color-secondary-container);
 }
