@@ -1,0 +1,14 @@
+/* Свой лист приложения. Правила кита лежат в слоях каскада (@layer), а эти — вне слоёв,
+   поэтому побеждают без !important и без подбора специфичности. */
+
+body { background: var(--md-sys-color-surface-container-low); }
+
+/* Переменные компонента: то, что у него естественно менять. */
+.btn { --btn-height: 48px; }
+.card { --card-padding: 24px; }
+
+/* Обычное правило по классу кита. */
+.card__headline { text-transform: uppercase; letter-spacing: .08em; }
+
+/* Правило по своему классу. */
+.главная { min-width: 160px; }

@@ -1,0 +1,13 @@
+# docker compose up --build   →  http://localhost:3210
+name: oscript-ui-examples
+
+services:
+  examples:
+    build:
+      context: ..
+      dockerfile: примеры/Dockerfile
+    ports:
+      - "3210:3210"
+    volumes:
+      # правка примера видна после обновления вкладки, без пересборки образа
+      - .:/app/примеры
