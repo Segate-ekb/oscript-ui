@@ -80,8 +80,22 @@ button, input, select, textarea { font: inherit; letter-spacing: inherit; color:
 [data-ripple]:hover { --_layer: var(--kit-state-hover); }
 [data-ripple]:focus-visible { --_layer: var(--kit-state-focus); }
 [data-ripple]:active { --_layer: var(--kit-state-pressed); }
+/* Поверхность вокруг настоящего input (чип-фильтр, сегмент, флажок): в фокусе input,
+   а показывает это поверхность. */
+[data-ripple]:has(> input:focus-visible) {
+	--_layer: var(--kit-state-focus);
+	outline: 3px solid var(--md-sys-color-secondary);
+	outline-offset: 2px;
+}
 /* Рябь: круг от точки нажатия. Сам круг ставит скрипт (рябь.js); без скрипта остаётся
    слой состояния. */
+.ripple-box {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: inherit;
+	pointer-events: none;
+}
 .ripple {
 	position: absolute;
 	border-radius: 50%;

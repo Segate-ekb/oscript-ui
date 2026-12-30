@@ -1,0 +1,27 @@
+/* Радио. Material 3: кольцо 20 толщиной 2, точка 10; отмеченное — primary. */
+
+.radio {
+	--_accent: var(--md-sys-color-primary);
+	--_line: var(--md-sys-color-on-surface-variant);
+}
+
+.radio__input::before {
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--_line);
+	border-radius: 50%;
+}
+.radio__input::after {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background-color: var(--_accent);
+	scale: 0;
+}
+.radio__input:checked::before { border-color: var(--_accent); }
+.radio__input:checked::after { scale: 1; }
+
+.radio:has(.radio__input:disabled) {
+	--_accent: var(--kit-color-disabled-content);
+	--_line: var(--kit-color-disabled-content);
+}

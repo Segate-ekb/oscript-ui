@@ -1,0 +1,138 @@
+/* Чип. Material 3: высота 32, форма small, подпись label-large, значок 18, аватар 24.
+ *   .chip { --chip-height: 28px; --chip-shape: var(--md-sys-shape-corner-full); }
+ *   .chips { --chips-gap: 4px; } */
+
+.chip {
+	--chip-height: 32px;
+	--chip-shape: var(--md-sys-shape-corner-small);
+	--_bg: transparent;
+	--_fg: var(--md-sys-color-on-surface-variant);
+	--_icon: var(--md-sys-color-primary);
+	--_line: var(--md-sys-color-outline-variant);
+
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 8px;
+	max-width: 100%;
+	height: var(--chip-height);
+	padding: 0 15px;
+	overflow: visible;
+	border: 1px solid var(--_line);
+	border-radius: var(--chip-shape);
+	color: var(--_fg);
+	background-color: var(--_bg);
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	text-decoration: none;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+.chip--icon { padding-left: 7px; }
+.chip--start { padding-left: 3px; }
+
+/* Цель нажатия 48: выступает над чипом и под ним, места не занимает. */
+.chip[data-ripple]::after {
+	content: "";
+	position: absolute;
+	inset: min(0px, (var(--chip-height) - 50px) / 2) 0;
+}
+
+/* Подпись, которой тесно, обрезается многоточием. */
+.chip__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.chip__icon, .chip__check { width: 18px; height: 18px; }
+.chip__icon { color: var(--_icon); }
+.chip__start {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	overflow: hidden;
+	border-radius: var(--md-sys-shape-corner-full);
+}
+.chip__start > * { max-width: 100%; max-height: 100%; }
+
+.chip--assist { --_fg: var(--md-sys-color-on-surface); }
+.chip--suggestion { --_icon: currentColor; }
+
+/* --- filter: выбранный залит, контур уходит, впереди галочка вместо значка --- */
+
+.chip--filter:has(> :checked),
+.chip--filter[aria-current] {
+	--_bg: var(--md-sys-color-secondary-container);
+	--_fg: var(--md-sys-color-on-secondary-container);
+	--_icon: currentColor;
+	--_bg-disabled: var(--kit-color-disabled-container);
+	padding-left: 7px;
+	border-color: transparent;
+}
+.chip--filter:not(:has(> :checked), [aria-current]) > .chip__check { display: none; }
+.chip--filter:is(:has(> :checked), [aria-current]) > .chip__icon { display: none; }
+
+/* --- input: надпись, нажимается только крестик --- */
+
+.chip--input { --_icon: currentColor; padding-inline: 11px; }
+.chip--input.chip--icon { padding-left: 7px; }
+.chip--input.chip--start { padding-left: 3px; }
+.chip--input:has(> .chip__remove) { padding-right: 4px; }
+
+.chip__remove {
+	--_bg: transparent;
+	--_fg: var(--md-sys-color-on-surface-variant);
+
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	overflow: visible;
+	border: 0;
+	border-radius: var(--md-sys-shape-corner-full);
+}
+.chip__remove::after {
+	content: "";
+	position: absolute;
+	inset: -12px;
+}
+
+/* --- elevated: тень вместо контура --- */
+
+.chip--elevated {
+	--_bg: var(--md-sys-color-surface-container-low);
+	--_bg-disabled: var(--kit-color-disabled-container);
+	border-color: transparent;
+	box-shadow: var(--md-sys-elevation-level1);
+}
+.chip--elevated[data-ripple]:hover { box-shadow: var(--md-sys-elevation-level2); }
+
+/* --- отключённый: контур и значок бледнеют вместе с чипом --- */
+
+.chip:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+	--_icon: currentColor;
+	--_fg: var(--kit-color-disabled-content);
+	--_line: var(--kit-color-disabled-container);
+}
+.chip--elevated[aria-disabled="true"] { --_bg: var(--kit-color-disabled-container); box-shadow: none; }
+
+/* --- ряд чипов --- */
+
+.chips {
+	--chips-gap: 8px;
+
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--chips-gap);
+	min-width: 0;
+}
+/* Прокрутка вбок обрезает и сверху, и снизу: поля оставляют место цели нажатия и кольцу фокуса. */
+.chips--scroll {
+	flex-wrap: nowrap;
+	padding: 8px 4px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}

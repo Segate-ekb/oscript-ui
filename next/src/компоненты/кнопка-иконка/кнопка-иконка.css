@@ -1,0 +1,71 @@
+/* Кнопка-иконка. Material 3: контейнер 40, значок 24, форма — круг, цель нажатия 48.
+ * Свои переменные:
+ *   .icon-btn { --icon-btn-size: 36px; --icon-btn-shape: var(--md-sys-shape-corner-medium); } */
+
+.icon-btn {
+	--icon-btn-size: 40px;
+	--icon-btn-icon: 24px;
+	--icon-btn-shape: var(--md-sys-shape-corner-full);
+	--_bg: transparent;
+	--_fg: var(--md-sys-color-on-surface-variant);
+
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--icon-btn-size);
+	height: var(--icon-btn-size);
+	padding: 0;
+	overflow: visible;
+	border: 0;
+	border-radius: var(--icon-btn-shape);
+	text-decoration: none;
+	vertical-align: middle;
+}
+
+/* Цель нажатия вокруг кнопки поменьше: невидима и места не занимает. 50 — это 48 и по
+   пикселю на контур: отступ считается от его внутренней стороны. */
+.icon-btn::after {
+	content: "";
+	position: absolute;
+	inset: min(0px, (var(--icon-btn-size) - 50px) / 2);
+}
+
+.icon-btn--small { --icon-btn-size: 32px; --icon-btn-icon: 20px; }
+.icon-btn--large { --icon-btn-size: 56px; }
+
+.icon-btn__icon { width: var(--icon-btn-icon); height: var(--icon-btn-icon); }
+.icon-btn:not([aria-pressed="true"]) .icon-btn__icon--on,
+.icon-btn[aria-pressed="true"] .icon-btn__icon--off { display: none; }
+
+.icon-btn--standard[aria-pressed="true"] { --_fg: var(--md-sys-color-primary); }
+
+.icon-btn--filled {
+	--_bg: var(--md-sys-color-primary);
+	--_fg: var(--md-sys-color-on-primary);
+	--_bg-disabled: var(--kit-color-disabled-container);
+}
+.icon-btn--filled[aria-pressed="false"] {
+	--_bg: var(--md-sys-color-surface-container-highest);
+	--_fg: var(--md-sys-color-primary);
+}
+
+.icon-btn--tonal {
+	--_bg: var(--md-sys-color-secondary-container);
+	--_fg: var(--md-sys-color-on-secondary-container);
+	--_bg-disabled: var(--kit-color-disabled-container);
+}
+.icon-btn--tonal[aria-pressed="false"] {
+	--_bg: var(--md-sys-color-surface-container-highest);
+	--_fg: var(--md-sys-color-on-surface-variant);
+}
+
+.icon-btn--outlined { border: 1px solid var(--md-sys-color-outline); }
+.icon-btn--outlined:disabled,
+.icon-btn--outlined[aria-disabled="true"] { border-color: var(--kit-color-disabled-container); }
+.icon-btn--outlined[aria-pressed="true"] {
+	--_bg: var(--md-sys-color-inverse-surface);
+	--_fg: var(--md-sys-color-inverse-on-surface);
+	--_bg-disabled: var(--kit-color-disabled-container);
+	border-color: transparent;
+}

@@ -1,4 +1,6 @@
-/* Рябь Material: круг от точки нажатия на элементе с атрибутом data-ripple.
+/* Рябь Material: круг от точки нажатия на элементе с атрибутом data-ripple. Круг лежит
+ * в своей обрезке по форме элемента (ripple-box): сам элемент может ничего не обрезать —
+ * например, чтобы цель нажатия была больше того, что видно.
  * Только улучшение: без скрипта нажатие показывает слой состояния (основа.css). */
 (function () {
 	'use strict';
@@ -23,13 +25,17 @@
 		wave.style.left = (x - radius) + 'px';
 		wave.style.top = (y - radius) + 'px';
 		wave.style.width = wave.style.height = (radius * 2) + 'px';
-		host.appendChild(wave);
+
+		var clip = document.createElement('span');
+		clip.className = 'ripple-box';
+		clip.appendChild(wave);
+		host.appendChild(clip);
 
 		var fade = function () {
 			window.removeEventListener('pointerup', fade);
 			window.removeEventListener('pointercancel', fade);
 			wave.classList.add('ripple--out');
-			window.setTimeout(function () { wave.remove(); }, 400);
+			window.setTimeout(function () { clip.remove(); }, 400);
 		};
 		window.addEventListener('pointerup', fade);
 		window.addEventListener('pointercancel', fade);

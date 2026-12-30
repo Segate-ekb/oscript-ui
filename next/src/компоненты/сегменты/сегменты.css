@@ -1,0 +1,79 @@
+/* Сегменты. Material 3: высота 40, общий контур, крайние скруглены полностью, выбранный —
+ * secondary-container с галочкой.
+ *   .segments { --segments-height: 48px; --segments-shape: var(--md-sys-shape-corner-small); } */
+
+.segments {
+	--segments-height: 40px;
+	--segments-shape: var(--md-sys-shape-corner-full);
+
+	display: inline-grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	max-width: 100%;
+	vertical-align: middle;
+}
+.segments--wide { display: grid; }
+
+.segment {
+	--_bg: transparent;
+	--_fg: var(--md-sys-color-on-surface);
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 48px;
+	height: var(--segments-height);
+	margin-left: -1px;
+	padding: 0 12px;
+	overflow: visible;
+	border: 1px solid var(--md-sys-color-outline);
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	text-align: center;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.segment:first-child {
+	margin-left: 0;
+	border-start-start-radius: var(--segments-shape);
+	border-end-start-radius: var(--segments-shape);
+}
+.segment:last-child {
+	border-start-end-radius: var(--segments-shape);
+	border-end-end-radius: var(--segments-shape);
+}
+/* Кольцо фокуса — поверх соседей. */
+.segment:focus-visible,
+.segment:has(> :focus-visible) { z-index: var(--kit-z-raised); }
+
+/* Цель нажатия 48: выступает за контур сверху и снизу. */
+.segment::after {
+	content: "";
+	position: absolute;
+	inset: min(0px, (var(--segments-height) - 50px) / 2) 0;
+}
+
+.segment:has(> :checked),
+.segment[aria-current] {
+	--_bg: var(--md-sys-color-secondary-container);
+	--_fg: var(--md-sys-color-on-secondary-container);
+	--_bg-disabled: var(--kit-color-disabled-container);
+}
+
+.segment:has(> :disabled),
+.segment[aria-disabled="true"] { border-color: var(--kit-color-disabled-container); }
+
+.segment__check, .segment__icon, .segment__glyph { width: 18px; height: 18px; }
+.segment__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* Галочка видна у выбранного и заменяет его значок. Сегменту без своего значка место под
+   неё (18 и зазор 8) отведено полями — от выбора ширина ряда не прыгает. */
+.segment:not(:has(> :checked), [aria-current]) > .segment__check { display: none; }
+.segment:is(:has(> :checked), [aria-current]) > .segment__icon { display: none; }
+.segment:not(:has(> :checked), [aria-current], :has(> .segment__icon)) { padding: 0 25px; }
+/* На телефоне место дороже: подпись важнее неподвижной ширины. */
+@media (max-width: 599px) {
+	.segment,
+	.segment:not(:has(> :checked), [aria-current], :has(> .segment__icon)) { padding: 0 8px; gap: 4px; }
+}

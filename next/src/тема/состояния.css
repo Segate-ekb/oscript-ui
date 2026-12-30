@@ -4,9 +4,13 @@
  * Отключённая интерактивная поверхность (data-ripple): содержимое 38 % on-surface,
  * контейнер 12 % — если он у компонента есть. Компонент с контейнером задаёт
  * --_bg-disabled: var(--kit-color-disabled-container); у компонента без контейнера
- * (текстовая кнопка, пункт списка) переменной нет. */
+ * (текстовая кнопка, пункт списка) переменной нет.
+ *
+ * У поверхности вокруг input (чип-фильтр, сегмент, флажок) отключён сам input — в том числе
+ * вместе со всей группой, через <fieldset disabled>. */
 
 [data-ripple]:disabled,
+[data-ripple]:has(> input:disabled),
 [data-ripple][aria-disabled="true"] {
 	color: var(--kit-color-disabled-content);
 	background-color: var(--_bg-disabled, transparent);

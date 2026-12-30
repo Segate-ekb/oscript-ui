@@ -1,0 +1,89 @@
+/* Плавающая кнопка. Material 3: контейнер 56, форма large, значок 24, тень уровня 3.
+ * Свои переменные:
+ *   .fab { --fab-size: 64px; --fab-shape: var(--md-sys-shape-corner-full); }
+ *   .fab { --fab-inset-bottom: 96px; }   — закреплённая встаёт выше нижней навигации */
+
+.fab {
+	--fab-size: 56px;
+	--fab-icon: 24px;
+	--fab-shape: var(--md-sys-shape-corner-large);
+	--fab-inset: 16px;
+	--fab-inset-bottom: var(--fab-inset);
+
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	width: var(--fab-size);
+	height: var(--fab-size);
+	padding: 0;
+	overflow: visible;
+	border: 0;
+	border-radius: var(--fab-shape);
+	box-shadow: var(--md-sys-elevation-level3);
+	text-decoration: none;
+	vertical-align: middle;
+}
+.fab:hover { box-shadow: var(--md-sys-elevation-level4); }
+.fab:active { box-shadow: var(--md-sys-elevation-level3); }
+
+/* Цель нажатия 48 вокруг маленькой кнопки: невидима и места не занимает. */
+.fab::after {
+	content: "";
+	position: absolute;
+	inset: min(0px, (var(--fab-size) - 48px) / 2);
+}
+
+.fab--primary {
+	--_bg: var(--md-sys-color-primary-container);
+	--_fg: var(--md-sys-color-on-primary-container);
+}
+.fab--secondary {
+	--_bg: var(--md-sys-color-secondary-container);
+	--_fg: var(--md-sys-color-on-secondary-container);
+}
+.fab--tertiary {
+	--_bg: var(--md-sys-color-tertiary-container);
+	--_fg: var(--md-sys-color-on-tertiary-container);
+}
+.fab--surface {
+	--_bg: var(--md-sys-color-surface-container-high);
+	--_fg: var(--md-sys-color-primary);
+}
+
+.fab--small { --fab-size: 40px; --fab-shape: var(--md-sys-shape-corner-medium); }
+.fab--large { --fab-size: 96px; --fab-icon: 36px; --fab-shape: var(--md-sys-shape-corner-extra-large); }
+
+.fab__icon { width: var(--fab-icon); height: var(--fab-icon); }
+
+/* --- extended: значок и подпись --- */
+
+.fab--extended {
+	width: auto;
+	min-width: 80px;
+	max-width: 100%;
+	padding: 0 20px 0 16px;
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	white-space: nowrap;
+}
+.fab--extended.fab--small { gap: 8px; padding: 0 16px 0 12px; }
+.fab--extended.fab--large {
+	gap: 16px;
+	padding: 0 32px 0 28px;
+	font: var(--md-sys-typescale-headline-small);
+	letter-spacing: var(--md-sys-typescale-headline-small-tracking);
+}
+/* Подпись, которой тесно, обрезается многоточием, а не ломает кнопку. */
+.fab__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* --- закреплённая: угол окна, на телефоне — не под системной полосой жестов --- */
+
+.fab--fixed {
+	position: fixed;
+	right: calc(var(--fab-inset) + env(safe-area-inset-right, 0px));
+	bottom: calc(var(--fab-inset-bottom) + env(safe-area-inset-bottom, 0px));
+	z-index: var(--kit-z-bar);
+	max-width: calc(100% - 2 * var(--fab-inset));
+}

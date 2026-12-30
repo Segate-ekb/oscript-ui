@@ -1,0 +1,57 @@
+/* Флажок. Material 3: квадрат 18, контур 2, скругление 2; отмеченный залит primary.
+ *   .checkbox { --checkbox-shape: 50%; } */
+
+.checkbox {
+	--checkbox-shape: 2px;
+	--_accent: var(--md-sys-color-primary);
+	--_line: var(--md-sys-color-on-surface-variant);
+	--_mark: var(--md-sys-color-on-primary);
+}
+
+.checkbox__input::before {
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--_line);
+	border-radius: var(--checkbox-shape);
+}
+
+/* Галочка — угол повёрнутого прямоугольника, черта — та же линия без угла. */
+.checkbox__input::after {
+	width: 6px;
+	height: 11px;
+	border: solid var(--_mark);
+	border-width: 0 2px 2px 0;
+	translate: 0 -1px;
+	rotate: 45deg;
+	scale: 0;
+}
+.checkbox__input:checked::after { scale: 1; }
+.checkbox__input:is(:indeterminate, [data-indeterminate]:not(:checked))::after {
+	width: 10px;
+	height: 2px;
+	border-width: 0 0 2px;
+	translate: none;
+	rotate: none;
+	scale: 1;
+}
+.checkbox__input:is(:checked, :indeterminate, [data-indeterminate])::before {
+	border-color: var(--_accent);
+	background-color: var(--_accent);
+}
+.checkbox .choice__control:has(> :is(:checked, :indeterminate, [data-indeterminate])) { --_fg: var(--_accent); }
+
+.checkbox--error {
+	--_accent: var(--md-sys-color-error);
+	--_line: var(--md-sys-color-error);
+	--_mark: var(--md-sys-color-on-error);
+}
+.checkbox--error .choice__control { --_fg: var(--md-sys-color-error); }
+.checkbox--error .choice__note { color: var(--md-sys-color-error); }
+
+.checkbox:has(.checkbox__input:disabled) {
+	--_accent: var(--kit-color-disabled-content);
+	--_line: var(--kit-color-disabled-content);
+	--_mark: var(--md-sys-color-surface);
+}
+/* Заливка полупрозрачна: контур поверх неё лёг бы вторым слоем. */
+.checkbox__input:disabled:is(:checked, :indeterminate, [data-indeterminate])::before { border-color: transparent; }
