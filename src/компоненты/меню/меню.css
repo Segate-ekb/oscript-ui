@@ -88,6 +88,12 @@
 	--_fg: var(--md-sys-color-on-secondary-container);
 	--_icon: var(--md-sys-color-on-secondary-container);
 }
+.menu__item--danger {
+	--_fg: var(--md-sys-color-error);
+	--_icon: var(--md-sys-color-error);
+}
+/* Пункт со своей формой стоит в ряду остальных: зазор между полями ему не нужен. */
+.menu__panel > .form { gap: 0; }
 
 .menu__icon,
 .menu__end { flex: none; color: var(--_icon); }

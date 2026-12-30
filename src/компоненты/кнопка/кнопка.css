@@ -45,6 +45,21 @@
 .btn--icon { --btn-padding: 16px 24px; }
 .btn--wide { display: flex; width: 100%; }
 
+/* Размеры. Цель нажатия у маленькой — 48 px: выступает за край и места не занимает. */
+.btn--small { --btn-height: 32px; --btn-padding: 16px; overflow: visible; }
+.btn--small.btn--icon { --btn-padding: 12px 16px; }
+.btn--small::after {
+	content: "";
+	position: absolute;
+	inset: min(0px, (var(--btn-height) - 50px) / 2) 0;
+}
+.btn--large {
+	--btn-height: 56px;
+	--btn-icon: 24px;
+	font: var(--md-sys-typescale-title-medium);
+	letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+}
+
 .btn__icon { flex: none; width: var(--btn-icon); height: var(--btn-icon); }
 /* Подпись, которой тесно, обрезается многоточием, а не ломает кнопку. */
 .btn__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -78,3 +93,17 @@
 	--_bg-disabled: transparent;
 }
 .btn--text.btn--icon { --btn-padding: 12px 16px; }
+
+/* Опасное действие: те же виды в ролях error. */
+.btn--danger { --btn-color: var(--md-sys-color-error); --btn-text-color: var(--md-sys-color-on-error); }
+.btn--tonal.btn--danger {
+	--btn-color: var(--md-sys-color-error-container);
+	--btn-text-color: var(--md-sys-color-on-error-container);
+}
+.btn--elevated.btn--danger {
+	--btn-color: var(--md-sys-color-surface-container-low);
+	--btn-text-color: var(--md-sys-color-error);
+}
+.btn--outlined.btn--danger,
+.btn--text.btn--danger { --btn-color: transparent; --btn-text-color: var(--md-sys-color-error); }
+.btn--outlined.btn--danger { --btn-border-color: var(--md-sys-color-error); }
