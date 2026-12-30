@@ -1,12 +1,20 @@
 /* Пустое состояние: значок 48, заголовок title-large, текст body-medium — по центру своего места.
  *   .empty { --empty-padding: 64px; --empty-icon-size: 72px; }
- *   .empty { --empty-padding: 16px; --empty-icon-size: 32px;
- *            --empty-title-font: var(--md-sys-typescale-title-medium); }   — компактное */
+ *   .empty { --empty-color: var(--md-sys-color-surface-container-low);       — подложка
+ *            --empty-shape: var(--md-sys-shape-corner-large);
+ *            --empty-icon-color: var(--md-sys-color-surface-container-highest); — круг под значком
+ *            --empty-icon-padding: 16px; }
+ *   .empty--compact — то же плотнее; свои размеры ему задают отдельно. */
 
 .empty {
 	--empty-padding: 32px;
 	--empty-icon-size: 48px;
 	--empty-title-font: var(--md-sys-typescale-title-large);
+	--empty-color: transparent;
+	--empty-shape: 0px;
+	--empty-icon-color: transparent;
+	--empty-icon-padding: 0px;
+
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -14,11 +22,25 @@
 	gap: 8px;
 	min-width: 0;
 	padding: var(--empty-padding) 16px;
+	border-radius: var(--empty-shape);
 	color: var(--md-sys-color-on-surface-variant);
+	background: var(--empty-color);
 	text-align: center;
 }
+.empty--compact {
+	--empty-padding: 16px;
+	--empty-icon-size: 32px;
+	--empty-title-font: var(--md-sys-typescale-title-medium);
+}
 
-.empty__icon { --icon-size: var(--empty-icon-size); margin-bottom: 8px; }
+.empty__icon {
+	--icon-size: calc(var(--empty-icon-size) + 2 * var(--empty-icon-padding));
+	margin-bottom: 8px;
+	padding: var(--empty-icon-padding);
+	overflow: visible; /* круг — только подложка: углов значка он не срезает */
+	border-radius: var(--md-sys-shape-corner-full);
+	background: var(--empty-icon-color);
+}
 
 .empty__title {
 	margin: 0;
