@@ -91,3 +91,8 @@
 		background: var(--md-sys-color-outline-variant);
 	}
 }
+
+/* Указатель мастера: шаги — кнопки; номер и галочка напечатаны оба, виден один из них. */
+button.steps__body { border: 0; font: inherit; text-align: start; }
+.steps__step:not(.steps__step--done) .steps__check,
+.steps__step--done .steps__number { display: none; }

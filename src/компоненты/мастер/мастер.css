@@ -1,0 +1,91 @@
+/* Мастер: указатель шагов, поля открытого шага, ряд кнопок. Пока скрипт не включил мастер
+ * (data-wizard-live), шаги стоят подряд, каждый под своим заголовком.
+ *   .wizard { --wizard-gap: 32px; --wizard-fields-gap: 24px; } */
+
+.wizard {
+	--wizard-gap: var(--kit-space-5);
+	--wizard-fields-gap: var(--kit-space-4);
+
+	display: flex;
+	flex-direction: column;
+	gap: var(--wizard-gap);
+	min-width: 0;
+}
+
+.wizard__step { min-width: 0; margin: 0; padding: 0; border: 0; }
+.wizard__title {
+	margin-bottom: var(--wizard-fields-gap);
+	padding: 0;
+	color: var(--md-sys-color-on-surface);
+	font: var(--md-sys-typescale-title-medium);
+	letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+}
+.wizard__note {
+	margin: 0 0 var(--wizard-fields-gap);
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+.wizard__fields { display: flex; flex-direction: column; gap: var(--wizard-fields-gap); }
+
+/* Имя открытого шага уже названо в указателе; заголовок остаётся скринридеру — на него
+   скрипт ставит фокус при смене шага. */
+.wizard[data-wizard-live] > .wizard__step { position: relative; }
+.wizard[data-wizard-live] > .wizard__step > .wizard__title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.wizard__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+/* Пара кнопок своей коробки не имеет: её зазор и порядок — от ряда, в котором она стоит. */
+.wizard-buttons { display: contents; }
+
+/* --- указатель: ряд при любой ширине; где тесно, подписан только открытый шаг --- */
+
+.wizard__bar { container-type: inline-size; scroll-margin-block: 16px; }
+.wizard__bar .steps { flex-direction: row; }
+.wizard__bar .steps__step { display: flex; flex: 0 1 auto; padding: 0; }
+.wizard__bar .steps__step:not(:last-child) { flex: 1 1 auto; }
+.wizard__bar .steps__step:not(:last-child)::after {
+	position: static;
+	flex: 1 1 8px;
+	min-width: 8px;
+	height: 1px;
+	margin: 24px 4px 0;
+	border: 0;
+	background: var(--md-sys-color-outline-variant);
+}
+.wizard__bar .steps__body { gap: 8px; }
+.wizard__bar .steps__step--error[aria-current] .steps__body { --_fg: var(--md-sys-color-error); }
+.wizard__bar .steps__step--error[aria-current] .steps__marker {
+	border-color: var(--md-sys-color-error);
+	color: var(--md-sys-color-on-error);
+	background: var(--md-sys-color-error);
+}
+
+/* Подпись закрытого шага уходит с глаз, но остаётся именем его кнопки. */
+@container (max-width: 479.98px) {
+	.wizard__bar .steps__step:not([aria-current]) .steps__text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
+@container (max-width: 719.98px) {
+	.wizard__bar .steps:has(> :nth-child(4)) .steps__step:not([aria-current]) .steps__text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
