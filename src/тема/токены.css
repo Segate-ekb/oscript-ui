@@ -82,6 +82,7 @@
 	--kit-state-dragged: 16%;
 	--kit-state-disabled-container: 12%;
 	--kit-state-disabled-content: 38%;
+	--kit-ripple: auto;   /* рябь от нажатия; none — без неё */
 
 	/* --- движение: кривые и длительности --- */
 	--md-sys-motion-easing-standard: cubic-bezier(.2, 0, 0, 1);
