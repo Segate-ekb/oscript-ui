@@ -1,6 +1,6 @@
 #!/bin/bash
 # Снимок страницы безголовым Chrome — посмотреть компонент глазами:
-#   bash tools/снимок.sh выгрузка/витрина/кнопка.html /tmp/кнопка.png [ширина=1280] [высота=900]
+#   bash tools/снимок.sh выгрузка/сайт/компоненты/кнопка.html /tmp/кнопка.png [ширина=1280] [высота=900]
 # Браузер берётся из переменной CHROME либо из кэша Playwright.
 CH="${CHROME:-$(ls -d "$HOME"/Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell 2>/dev/null | tail -1)}"
 [ -x "$CH" ] || { echo "нет браузера: задайте CHROME=/путь/к/chrome"; exit 1; }

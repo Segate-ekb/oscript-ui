@@ -1,4 +1,4 @@
-# Примеры и витрина кита в браузере. Контекст сборки — корень кита, поэтому запускать
+# Примеры кита в браузере. Контекст сборки — корень кита, поэтому запускать
 # удобнее через compose:
 #
 #   docker compose up --build        →  http://localhost:3210
@@ -21,10 +21,6 @@ ENV PATH="${PATH}:/var/oscript/bin" \
 WORKDIR /app
 COPY lib.config ./
 COPY src ./src
-COPY документация ./документация
-COPY tools ./tools
-# Витрина компонентов собирается один раз, при сборке образа.
-RUN oscript tools/витрина.os
 COPY примеры ./примеры
 
 EXPOSE 3210

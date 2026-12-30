@@ -1,6 +1,5 @@
 #!/bin/bash
-# OneScript с зависимостями репозитория: bash tools/oscript.sh tools/витрина.os кнопка
-# Нужен сценариям, которым мало самого кита (движок документации зовёт oscript-md).
+# OneScript с зависимостями репозитория: bash tools/oscript.sh примеры/01-привет.os
 OVM="$HOME/.local/share/ovm/stable"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 MODULES="$HERE/oscript_modules"
