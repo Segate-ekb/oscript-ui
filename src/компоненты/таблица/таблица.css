@@ -1,12 +1,21 @@
 /* Таблица. Размеры data table Material 2: шапка 56, строка 52, поля 16; роли Material 3:
  * шапка title-small on-surface-variant, ячейки body-medium, линии outline-variant.
- *   .table { --table-row-height: 44px; --table-padding: 12px; --table-max-height: 70vh; } */
+ *   .table { --table-row-height: 44px; --table-padding: 12px; --table-max-height: 70vh; }
+ *   .table { --table-border-width: 1px; --table-shape: var(--md-sys-shape-corner-medium);
+ *            --table-color: var(--md-sys-color-surface-container-low);
+ *            --table-head-color: var(--md-sys-color-surface-container); }  — рамка и заливка
+ */
 
 .table {
 	--table-head-height: 56px;
 	--table-row-height: 52px;
 	--table-padding: 16px;
 	--table-max-height: 480px;
+	--table-border-width: 0px;   /* с единицей: ноль участвует в calc() */
+	--table-border-color: var(--md-sys-color-outline-variant);
+	--table-shape: 0px;
+	--table-color: transparent;
+	--table-head-color: transparent;
 	min-width: 0;
 }
 .table--dense {
@@ -15,7 +24,12 @@
 	--table-padding: 12px;
 }
 
-.table__scroll { overflow-x: auto; }
+.table__scroll {
+	overflow-x: auto;
+	border: var(--table-border-width) solid var(--table-border-color);
+	border-radius: var(--table-shape);
+	background-color: var(--table-color);
+}
 .table__scroll:focus-visible { outline-offset: -3px; }
 
 .table__grid {
@@ -46,8 +60,11 @@
 	font: var(--md-sys-typescale-title-small);
 	letter-spacing: var(--md-sys-typescale-title-small-tracking);
 	white-space: nowrap;
+	background-color: var(--table-head-color);
 }
 .table__cell { height: var(--table-row-height); }
+/* в рамке линия под последней строкой лишняя: её рисует рамка */
+.table__row:last-child .table__cell { border-bottom-width: max(0px, 1px - var(--table-border-width)); }
 
 .table__dash { color: var(--md-sys-color-on-surface-variant); }
 
@@ -117,12 +134,12 @@
 
 /* --- шапка прилипает: таблица прокручивается внутри себя --- */
 
+.table--sticky { --table-head-color: var(--md-sys-color-surface-container); }
 .table--sticky .table__scroll { max-height: var(--table-max-height); overflow: auto; }
 .table--sticky .table__head {
 	position: sticky;
 	top: 0;
 	z-index: calc(var(--kit-z-raised) + 1);
-	background-color: var(--md-sys-color-surface-container);
 }
 
 .table__footer { padding: 12px var(--table-padding) 0; }
