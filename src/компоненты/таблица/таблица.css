@@ -47,7 +47,7 @@
 }
 
 .table__caption {
-	padding: 0 var(--table-padding) 8px;
+	padding: min(8px, var(--table-border-width) * 8) var(--table-padding) 8px;  /* сверху — только в рамке */
 	color: var(--md-sys-color-on-surface);
 	font: var(--md-sys-typescale-title-medium);
 	letter-spacing: var(--md-sys-typescale-title-medium-tracking);
@@ -127,10 +127,9 @@
 
 @container table (max-width: 599.98px) or ((max-width: 839.98px) and style(--table-cards: medium)) {
 	:where(.table__grid, .table__grid :is(caption, thead, tbody, tr)) { display: block; }
-	.table__grid { display: block; }
 	.table__scroll { border: 0; border-radius: 0; background: none; }
 	.table--sticky .table__scroll { max-height: none; }
-	.table__caption { padding-inline: 0; }
+	.table__caption { padding: 0 0 8px; }
 
 	/* от шапки остаются ссылки сортировки: подписи колонок стоят в карточках */
 	:where(.table__grid) thead tr { display: flex; flex-wrap: wrap; column-gap: 16px; }
@@ -176,7 +175,9 @@
 		color: var(--md-sys-color-on-surface-variant);
 	}
 	.table__value { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
-	.table__cell:has(> .table__value:empty) { display: none; }
+	/* пустое значение и прочерк, который нечем подписать */
+	.table__cell:has(> .table__value:empty),
+	.table__cell:not([data-label], .table__title):has(> .table__value > .table__dash) { display: none; }
 
 	/* первая строка карточки: название и рядом — кнопки строки; тесно вдвоём — друг под другом */
 	.table__title {
