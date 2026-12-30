@@ -105,15 +105,16 @@
 	--md-sys-motion-duration-long3: 550ms;
 	--md-sys-motion-duration-long4: 600ms;
 
-	/* --- шаги отступов: сетка 4dp --- */
-	--kit-space-1: 4px;
-	--kit-space-2: 8px;
-	--kit-space-3: 12px;
-	--kit-space-4: 16px;
-	--kit-space-5: 24px;
-	--kit-space-6: 32px;
-	--kit-space-7: 48px;
-	--kit-space-8: 64px;
+	/* --- шаги отступов: сетка 4dp; --kit-space-scale умножает все --- */
+	--kit-space-scale: 1;
+	--kit-space-1: calc(4px * var(--kit-space-scale));
+	--kit-space-2: calc(8px * var(--kit-space-scale));
+	--kit-space-3: calc(12px * var(--kit-space-scale));
+	--kit-space-4: calc(16px * var(--kit-space-scale));
+	--kit-space-5: calc(24px * var(--kit-space-scale));
+	--kit-space-6: calc(32px * var(--kit-space-scale));
+	--kit-space-7: calc(48px * var(--kit-space-scale));
+	--kit-space-8: calc(64px * var(--kit-space-scale));
 
 	/* --- раскладка: ширина колонки содержимого и точки перелома окна Material 3 ---
 	   compact < 600px ≤ medium < 840px ≤ expanded < 1200px ≤ large. В @media переменные
