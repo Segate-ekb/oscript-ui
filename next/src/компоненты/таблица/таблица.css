@@ -1,0 +1,124 @@
+/* Таблица. Размеры data table Material 2: шапка 56, строка 52, поля 16; роли Material 3:
+ * шапка title-small on-surface-variant, ячейки body-medium, линии outline-variant.
+ *   .table { --table-row-height: 44px; --table-padding: 12px; --table-max-height: 70vh; } */
+
+.table {
+	--table-head-height: 56px;
+	--table-row-height: 52px;
+	--table-padding: 16px;
+	--table-max-height: 480px;
+	min-width: 0;
+}
+.table--dense {
+	--table-head-height: 40px;
+	--table-row-height: 36px;
+	--table-padding: 12px;
+}
+
+.table__scroll { overflow-x: auto; }
+.table__scroll:focus-visible { outline-offset: -3px; }
+
+.table__grid {
+	width: 100%;
+	border-spacing: 0;
+	color: var(--md-sys-color-on-surface);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+
+.table__caption {
+	padding: 0 var(--table-padding) 8px;
+	color: var(--md-sys-color-on-surface);
+	font: var(--md-sys-typescale-title-medium);
+	letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+	text-align: start;
+}
+
+.table__head,
+.table__cell {
+	padding: 4px var(--table-padding);
+	border-bottom: 1px solid var(--md-sys-color-outline-variant);
+	text-align: start;
+}
+.table__head {
+	height: var(--table-head-height);
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-title-small);
+	letter-spacing: var(--md-sys-typescale-title-small-tracking);
+	white-space: nowrap;
+}
+.table__cell { height: var(--table-row-height); }
+
+/* --- колонки --- */
+
+.table__numeric { text-align: end; font-variant-numeric: tabular-nums; }
+.table__narrow { width: 1%; white-space: nowrap; }
+@media (max-width: 599.98px) { .table__hide-compact { display: none; } }
+@media (max-width: 839.98px) { .table__hide-medium { display: none; } }
+
+/* Ссылка сортировки занимает шапку по высоте; стрелка у чисел стоит перед заголовком,
+   чтобы он остался над правым краем колонки. */
+.table__sort {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-height: calc(var(--table-head-height) - 8px);
+	border-radius: var(--md-sys-shape-corner-extra-small);
+	color: inherit;
+	text-decoration: none;
+}
+.table__numeric .table__sort { flex-direction: row-reverse; }
+.table__sort:hover,
+.table__head[aria-sort] .table__sort { color: var(--md-sys-color-on-surface); }
+.table__sort-icon { --icon-size: 18px; opacity: 0; }
+.table__sort:hover .table__sort-icon,
+.table__sort:focus-visible .table__sort-icon { opacity: .5; }
+.table__head[aria-sort] .table__sort-icon { opacity: 1; }
+
+/* --- строки --- */
+
+.table--striped .table__row:nth-child(even) {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
+}
+
+/* Строка-ссылка: ссылка первой ячейки растянута на всю строку. Прочие ссылки и кнопки
+   строки подняты над ней. */
+.table__row--link { position: relative; }
+.table__row--link:hover {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--kit-state-hover), transparent);
+}
+.table__link { color: inherit; text-decoration: none; }
+.table__link::after { content: ""; position: absolute; inset: 0; }
+.table__link:focus-visible { outline: 0; }
+.table__link:focus-visible::after { outline: 3px solid var(--md-sys-color-secondary); outline-offset: -3px; }
+.table__row--link .table__cell :is(a, button, input, label):not(.table__link) {
+	position: relative;
+	z-index: var(--kit-z-raised);
+}
+
+.table__row[aria-current="true"] {
+	color: var(--md-sys-color-on-secondary-container);
+	background-color: var(--md-sys-color-secondary-container);
+}
+.table__row--link[aria-current="true"]:hover {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-secondary-container) var(--kit-state-hover),
+		var(--md-sys-color-secondary-container));
+}
+
+.table__empty {
+	padding: 32px var(--table-padding);
+	color: var(--md-sys-color-on-surface-variant);
+	text-align: center;
+}
+
+/* --- шапка прилипает: таблица прокручивается внутри себя --- */
+
+.table--sticky .table__scroll { max-height: var(--table-max-height); overflow: auto; }
+.table--sticky .table__head {
+	position: sticky;
+	top: 0;
+	z-index: calc(var(--kit-z-raised) + 1);
+	background-color: var(--md-sys-color-surface-container);
+}
+
+.table__footer { padding: 12px var(--table-padding) 0; }
