@@ -1,11 +1,19 @@
 /* Вкладки. Material 3: высота 48, со значком над подписью — 64, подпись title-small.
  * primary — черта 3 px по ширине подписи, secondary — 2 px по ширине вкладки.
- *   .tabs { --tabs-height: 40px; --tabs-indicator-color: var(--md-sys-color-tertiary); } */
+ *   .tabs { --tabs-height: 40px; --tabs-indicator-color: var(--md-sys-color-tertiary);
+ *           --tabs-badge-color: var(--md-sys-color-surface-container-highest);
+ *           --tabs-badge-text-color: var(--md-sys-color-on-surface-variant);
+ *           --tabs-active-badge-color: var(--md-sys-color-primary);
+ *           --tabs-active-badge-text-color: var(--md-sys-color-on-primary); }  — счётчик */
 
 .tabs {
 	--tabs-height: 48px;
 	--tabs-active-color: var(--md-sys-color-primary);
 	--tabs-indicator-color: var(--md-sys-color-primary);
+	--tabs-badge-color: var(--md-sys-color-error);
+	--tabs-badge-text-color: var(--md-sys-color-on-error);
+	--tabs-active-badge-color: var(--tabs-badge-color);
+	--tabs-active-badge-text-color: var(--tabs-badge-text-color);
 	--_indicator-height: 3px;
 	--_indicator-inset: 0px;
 	--_indicator-shape: 3px 3px 0 0;
@@ -65,9 +73,13 @@
 	padding: 0 4px;
 	border-radius: var(--md-sys-shape-corner-full);
 	font: var(--md-sys-typescale-label-small);
-	color: var(--md-sys-color-on-error);
+	color: var(--tabs-badge-text-color);
 	text-align: center;
-	background: var(--md-sys-color-error);
+	background: var(--tabs-badge-color);
+}
+.tabs__tab:is([aria-current="page"], :has(> .tabs__radio:checked)) .tabs__badge {
+	color: var(--tabs-active-badge-text-color);
+	background: var(--tabs-active-badge-color);
 }
 
 /* Открытая вкладка: ссылка с aria-current либо отмеченный переключатель. */
