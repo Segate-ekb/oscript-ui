@@ -42,6 +42,7 @@
 }
 
 .wizard__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.wizard__actions-start { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-end: auto; }
 /* Пара кнопок своей коробки не имеет: её зазор и порядок — от ряда, в котором она стоит. */
 .wizard-buttons { display: contents; }
 

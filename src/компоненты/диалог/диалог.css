@@ -169,6 +169,7 @@
 	gap: 8px;
 	padding: 0 24px 24px;
 }
+.dialog__actions-start { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-end: auto; }
 .dialog__header + .dialog__actions,
 .dialog__header + .dialog__form > .dialog__actions:not(.dialog__body + .dialog__actions) { padding-top: 24px; }
 

@@ -24,6 +24,18 @@
 	gap: 8px;
 	padding-top: 8px;
 }
+/* Кнопки в стороне от главной и слово о несохранённом — у начала ряда. */
+.form__actions-start { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-end: auto; }
+.form__actions-start:has(+ .form__unsaved) { margin-inline-end: 0; }
+.form__unsaved { align-self: center; min-width: 0; margin-inline-end: auto; }
+.form__unsaved-text {
+	display: none;
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+.form--dirty .form__unsaved-text { display: inline; }
+
 /* Ряд на виду: пока форма не кончилась, липнет к низу окна. Фон закрывает поля под ним —
    он в цвет поверхности, на которой стоит форма; отступ снизу — высота нижней панели, если есть. */
 .form__actions--sticky {
