@@ -1,5 +1,6 @@
 /* Свойства: название body-small приглушённо, значение body-large; в ряд — оба body-medium.
- *   .props { --props-gap: 20px; --props-name-width: 240px; } */
+ *   .props { --props-gap: 20px; --props-name-width: 240px; }
+ *   .props { --props-name-width: max-content; }   — по самому длинному названию */
 
 .props {
 	--props-gap: 16px;
@@ -29,10 +30,16 @@
 }
 
 @media (min-width: 600px) {
-	.props--row .props__item {
+	/* Колонки — у всего списка, пары стоят в них: ширина названия у всех строк одна. */
+	.props--row {
 		display: grid;
 		grid-template-columns: minmax(0, var(--props-name-width)) minmax(0, 1fr);
-		gap: 16px;
+		gap: var(--props-gap) 16px;
+	}
+	.props--row .props__item {
+		display: grid;
+		grid-template-columns: subgrid;
+		grid-column: 1 / -1;
 		align-items: baseline;
 	}
 	.props--row .props__name,
