@@ -1,0 +1,118 @@
+/* Листы: нижний и боковой. Material 3: surface-container-low, тень уровня 1; у нижнего
+ * верхние углы extra-large (28), ручка 32×4 и ширина до 640; у бокового внутренние углы
+ * large (16), ширина до 400, на телефоне — весь экран.
+ *   .sheet--right { --sheet-width: 480px; }
+ *   .sheet--bottom { --sheet-width: 720px; --sheet-shape: var(--md-sys-shape-corner-large); } */
+
+.sheet {
+	--sheet-width: 400px;
+	--sheet-shape: var(--md-sys-shape-corner-large);
+
+	background: var(--md-sys-color-surface-container-low);
+}
+.sheet[data-modal] { box-shadow: var(--md-sys-elevation-level1); }
+
+.sheet__header {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 12px 12px 24px;
+}
+.sheet__header .modal__close { margin-left: auto; }
+
+.sheet__headline {
+	min-width: 0;
+	margin: 0;
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-title-large);
+	letter-spacing: var(--md-sys-typescale-title-large-tracking);
+	overflow-wrap: anywhere;
+}
+
+.sheet__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 16px;
+	min-height: 0;
+	padding: 8px 24px 24px;
+	overflow-y: auto;
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+
+.sheet__actions {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 16px 24px 24px;
+	border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* --- нижний --- */
+
+.sheet--bottom {
+	--sheet-width: 640px;
+	--sheet-shape: var(--md-sys-shape-corner-extra-large);
+	--_away: translateY(100%);
+
+	border-radius: var(--sheet-shape) var(--sheet-shape) 0 0;
+}
+.sheet--bottom[data-modal] {
+	top: auto;
+	width: 100%;
+	max-width: var(--sheet-width);
+	max-height: calc(100dvh - 72px);
+	margin: 0 auto;
+	padding-bottom: env(safe-area-inset-bottom);
+}
+.sheet--bottom .sheet__header { padding: 0 24px 8px; }
+
+/* Нажимается полоса во всю ширину, видна короткая черта посередине. */
+.sheet__handle {
+	flex: none;
+	width: 100%;
+	height: 48px;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+.sheet__handle::before {
+	content: "";
+	display: block;
+	width: 32px;
+	height: 4px;
+	margin: auto;
+	border-radius: 2px;
+	background: var(--md-sys-color-on-surface-variant);
+	opacity: .4;
+}
+.sheet__handle:hover::before { opacity: 1; }
+.sheet__handle:focus-visible { outline-offset: -8px; border-radius: 24px; }
+
+/* --- боковой --- */
+
+.sheet--right[data-modal],
+.sheet--left[data-modal] {
+	width: 100%;
+	max-width: none;
+	height: 100dvh;
+}
+.sheet--right { --_away: translateX(100%); }
+.sheet--left { --_away: translateX(-100%); }
+
+@media (min-width: 600px) {
+	.sheet--right[data-modal],
+	.sheet--left[data-modal] { max-width: min(var(--sheet-width), 100% - 56px); }
+	.sheet--right[data-modal] { left: auto; border-radius: var(--sheet-shape) 0 0 var(--sheet-shape); }
+	.sheet--left[data-modal] { right: auto; border-radius: 0 var(--sheet-shape) var(--sheet-shape) 0; }
+}
+
+/* В потоке страницы — standard side sheet: цвет страницы и черта со стороны содержимого. */
+.sheet--right:not([data-modal]),
+.sheet--left:not([data-modal]) { background: var(--md-sys-color-surface); }
+.sheet--right:not([data-modal]) { border-left: 1px solid var(--md-sys-color-outline-variant); }
+.sheet--left:not([data-modal]) { border-right: 1px solid var(--md-sys-color-outline-variant); }
