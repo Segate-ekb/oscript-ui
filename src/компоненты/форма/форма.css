@@ -13,6 +13,9 @@
 }
 .form--small { max-width: var(--form-width-small); }
 .form--medium { max-width: var(--form-width-medium); }
+/* Действие, которое что-то меняет на сервере, — форма из одной кнопки. В ряду действий любого узла
+   (panel__actions, dialog__actions…) места ей столько же, сколько самой кнопке. */
+[class*="__actions"] > .form { width: auto; }
 
 .form__actions {
 	display: flex;

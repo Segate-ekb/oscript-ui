@@ -46,8 +46,6 @@
 .top-bar:not(.top-bar--center) .top-bar__start > * { flex: none; margin-block: calc(-1 * var(--top-bar-padding)); }
 .top-bar:not(.top-bar--center) .top-bar__start > * + * { margin-left: -4px; }
 
-/* Действие с отправкой («Выйти») — форма из одной кнопки: места ей столько же, сколько кнопке. */
-.top-bar__actions > .form { width: auto; }
 /* Значок прозрачен по краям, а у кнопки край виден: ей — поле 16. В колонке страницы поле не нужно:
    край кнопки стоит по её краю. */
 .top-bar__row:not(.container) > .top-bar__actions > .btn:last-child,

@@ -79,7 +79,8 @@
 	gap: 8px;
 	margin: 8px 0 -8px -12px;
 }
-.alert__actions > * { --_fg: var(--_accent); --_bg: transparent; }
+.alert__actions > *,
+.alert__actions > .form > .btn { --_fg: var(--_accent); --_bg: transparent; }
 
 .alert__close {
 	--_bg: transparent;
