@@ -1,0 +1,30 @@
+/* Занятость формы или ссылки, которая работает без перезагрузки: полоса у верхнего края окна или
+ * открытого диалога. Появляется через 0,3 с — быстрый ответ обходится без неё. */
+
+:root:has([data-quiet][aria-busy="true"])::before,
+dialog[data-modal]:has([data-quiet][aria-busy="true"])::before {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: -40%;
+	right: 100%;
+	z-index: var(--kit-z-snackbar);
+	height: 4px;
+	background: var(--md-sys-color-primary);
+	pointer-events: none;
+	animation: progress-long 2s .3s var(--md-sys-motion-easing-linear) infinite;
+}
+dialog[data-modal]:has([data-quiet][aria-busy="true"])::before { position: absolute; }
+
+[data-quiet][aria-busy="true"],
+[data-quiet][aria-busy="true"] button { cursor: progress; }
+
+/* Движение выключено: полоса стоит. */
+@media (prefers-reduced-motion: reduce) {
+	:root:has([data-quiet][aria-busy="true"])::before,
+	dialog[data-modal]:has([data-quiet][aria-busy="true"])::before {
+		left: 30%;
+		right: 30%;
+		animation: none;
+	}
+}
