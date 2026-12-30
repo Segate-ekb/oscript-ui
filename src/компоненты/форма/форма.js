@@ -5,7 +5,7 @@
 
 	document.addEventListener('change', function (event) {
 		var control = event.target;
-		if (!control.matches('[data-autosubmit]') || !control.form || (control.type === 'file' && !control.files.length)) {
+		if (!control.matches('[data-autosubmit]') || !control.form || (control.files && !control.files.length)) {
 			return;
 		}
 		control.form.requestSubmit();
