@@ -185,7 +185,7 @@
 		+ "|expander-height: 56px|link-line: underline|link-line-hover: underline"
 		+ "|nav-item-gap: 0px|nav-item-padding: 8px 24px 8px 16px|nav-icon-gap: 12px|nav-title-padding: 16px"
 		+ "|nav-title-color: var(--md-sys-color-on-surface)|nav-section-gap: 8px"
-		+ "|nav-section-line: 1px solid var(--md-sys-color-outline-variant)";
+		+ "|panel-text-gap: 4px|nav-section-line: 1px solid var(--md-sys-color-outline-variant)";
 	Для Каждого Переменная Из СтрРазделить(Переменные, "|") Цикл
 		Имя = СтрРазделить(Переменная, ":")[0];
 		Ожидаем.Что(Лист, "значение по умолчанию").Содержит("	--" + Переменная + ";");

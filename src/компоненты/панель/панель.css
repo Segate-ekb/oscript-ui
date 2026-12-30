@@ -1,7 +1,7 @@
 /* Панель: контур outline-variant, форма large, поля 16, от 600 — 24; заголовок title-large,
  * значок primary в его строке, пояснение body-medium приглушённо.
  *   .panel { --panel-shape: var(--md-sys-shape-corner-medium); --panel-padding: 20px;
- *            --panel-gap: 24px; --panel-header-gap: 12px; --panel-icon-color: currentColor; }
+ *            --panel-gap: 24px; --panel-header-gap: 12px; --panel-text-gap: 8px; --panel-icon-color: currentColor; }
  *   .panel--outlined { --panel-color: var(--md-sys-color-surface-container-lowest);
  *                      --panel-border-color: transparent; } */
 
@@ -10,6 +10,7 @@
 	--panel-padding: var(--kit-space-4);
 	--panel-gap: var(--kit-space-4);        /* между соседями в содержимом */
 	--panel-header-gap: var(--panel-gap);   /* между шапкой и содержимым */
+	--panel-text-gap: 4px;                  /* между заголовком и пояснением */
 	--panel-color: transparent;
 	--panel-border-color: var(--md-sys-color-outline-variant);
 	--panel-title-color: var(--md-sys-color-on-surface);
@@ -60,7 +61,7 @@
 .panel__icon { color: var(--panel-icon-color); }
 .panel__text {
 	max-width: 70ch;
-	margin: 4px 0 0;
+	margin: var(--panel-text-gap) 0 0;
 	font: var(--md-sys-typescale-body-medium);
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 	color: var(--md-sys-color-on-surface-variant);
