@@ -14,6 +14,11 @@
 		if (!host || host.disabled || host.getAttribute('aria-disabled') === 'true') {
 			return;
 		}
+		// карточка-ссылка: нажимается её заголовок, растянутый на всю карточку, а не кнопки рядом
+		var area = host.querySelector('[data-ripple-area]');
+		if (area && !area.contains(event.target)) {
+			return;
+		}
 
 		var box = host.getBoundingClientRect();
 		var x = event.clientX - box.left;

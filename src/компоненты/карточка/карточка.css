@@ -1,10 +1,21 @@
 /* Карточка. Material 3: форма medium (12), поля 16; elevated — surface-container-low
  * и тень уровня 1, filled — surface-container-highest, outlined — контур outline-variant.
- *   .card { --card-shape: var(--md-sys-shape-corner-large); --card-padding: 24px; } */
+ *   .card { --card-shape: var(--md-sys-shape-corner-large); --card-padding: 24px; --card-gap: 12px;
+ *           --card-side-gap: 40px; --card-actions-align: flex-start; }
+ *   .card { --card-icon-size: 48px; --card-icon-shape: var(--md-sys-shape-corner-full);
+ *           --card-icon-color: var(--md-sys-color-primary); --card-icon-on-color: var(--md-sys-color-on-primary); } */
 
 .card {
 	--card-shape: var(--md-sys-shape-corner-medium);
 	--card-padding: 16px;
+	--card-gap: var(--card-padding);       /* между шапкой, телом и действиями */
+	--card-side-gap: var(--card-padding);  /* между узлом сбоку и остальным */
+	--card-actions-align: flex-end;
+	--card-actions-gap: 8px;
+	--card-icon-size: 40px;                /* плашка; сам значок — её половина */
+	--card-icon-shape: var(--md-sys-shape-corner-medium);
+	--card-icon-color: var(--md-sys-color-secondary-container);
+	--card-icon-on-color: var(--md-sys-color-on-secondary-container);
 	--_bg: var(--md-sys-color-surface-container-low);
 	--_fg: var(--md-sys-color-on-surface);
 
@@ -26,9 +37,28 @@
 }
 
 /* Карточка-ссылка поднимается под указателем. */
-a.card--elevated:hover { box-shadow: var(--md-sys-elevation-level2); }
-a.card--filled:hover,
-a.card--outlined:hover { box-shadow: var(--md-sys-elevation-level1); }
+.card--link.card--elevated:hover { box-shadow: var(--md-sys-elevation-level2); }
+.card--link.card--filled:hover,
+.card--link.card--outlined:hover { box-shadow: var(--md-sys-elevation-level1); }
+
+/* Ссылка заголовка накрывает карточку целиком, а всё, что нажимается само, лежит над ней.
+   :where() не добавляет веса: положение, которое задал сам компонент, остаётся за ним. */
+.card__link { color: inherit; text-decoration: none; }
+.card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card--link { isolation: isolate; }
+:where(.card--link) :where(a, button, input, select, textarea, label, summary):where(:not(.card__link)) {
+	position: relative;
+	z-index: 2;
+}
+/* В фокусе ссылка, а показывает это карточка. */
+.card__link:focus-visible { outline: none; }
+.card--link:has(.card__link:focus-visible) {
+	outline: 3px solid var(--md-sys-color-secondary);
+	outline-offset: 2px;
+}
+.card--link:has(.card__link:focus-visible):not(:active) { --_layer: var(--kit-state-focus); }
+/* Нажали не карточку, а кнопку или ссылку в ней: карточка остаётся наведённой. */
+.card--link:has(.card__link):active:not(:has(.card__link:active)) { --_layer: var(--kit-state-hover); }
 
 .card__media {
 	display: block;
@@ -39,6 +69,34 @@ a.card--outlined:hover { box-shadow: var(--md-sys-elevation-level1); }
 
 .card__header { padding: var(--card-padding) var(--card-padding) 0; }
 .card__header:last-child { padding-bottom: var(--card-padding); }
+
+/* Плашка со значком и строка над заголовком: друг под другом, а рядом с узлом сбоку — в ряд. */
+.card__lead {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+	margin-bottom: 4px;
+}
+.card__icon {
+	--icon-size: calc(var(--card-icon-size) / 2);
+
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: var(--card-icon-size);
+	height: var(--card-icon-size);
+	border-radius: var(--card-icon-shape);
+	color: var(--card-icon-on-color);
+	background: var(--card-icon-color);
+}
+.card__icon:last-child { margin-bottom: 8px; }
+.card__overline {
+	margin: 0;
+	font: var(--md-sys-typescale-label-medium);
+	letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+	color: var(--md-sys-color-primary);
+}
 
 .card__headline {
 	margin: 0;
@@ -63,12 +121,35 @@ a.card--outlined:hover { box-shadow: var(--md-sys-elevation-level1); }
 	font: var(--md-sys-typescale-body-medium);
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
+.card__header + .card__body { padding-top: var(--card-gap); }
+.card__body:not(:last-child) { padding-bottom: var(--card-gap); }
 
 .card__actions {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: flex-end;
-	gap: 8px;
+	justify-content: var(--card-actions-align);
+	gap: var(--card-actions-gap);
 	padding: 0 var(--card-padding) var(--card-padding);
 }
-.card__header + .card__actions { padding-top: var(--card-padding); }
+.card__header + .card__actions { padding-top: var(--card-gap); }
+
+/* Узел сбоку: ряд, который складывается, когда рассказу рядом с ним тесно. Поля держит ряд. */
+.card__row {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--card-side-gap);
+	padding: var(--card-padding);
+}
+.card__side { min-width: 0; max-width: 100%; }
+.card__main {
+	display: flex;
+	flex: 1 1 min(200px, 100%);
+	flex-direction: column;
+	gap: var(--card-gap);
+	min-width: 0;
+}
+.card__row .card__main > * { padding: 0; }
+.card__row .card__lead { flex-flow: row wrap; align-items: center; }
+.card__row .card__icon { margin-bottom: 0; }
