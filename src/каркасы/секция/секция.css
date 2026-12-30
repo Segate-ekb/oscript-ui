@@ -1,8 +1,13 @@
 /* Секция: поля сверху и снизу 48, от 840 — 64; заголовок headline, под ним вводный абзац.
- *   .section { --section-padding: 96px; --section-color: var(--md-sys-color-surface-bright); } */
+ *   .section { --section-padding: 96px; --section-color: var(--md-sys-color-surface-bright); }
+ *   .section { --section-padding-top: 0; --section-gap: 24px; --section-header-gap: 12px; } */
 
 .section {
 	--section-padding: var(--kit-space-7);
+	--section-padding-top: var(--section-padding);
+	--section-padding-bottom: var(--section-padding);
+	--section-gap: var(--kit-space-6);  /* между шапкой и содержимым */
+	--section-header-gap: 8px;          /* между строками шапки */
 	--section-color: transparent;
 	--section-on-color: var(--md-sys-color-on-surface);
 	--section-text-color: var(--md-sys-color-on-surface-variant);
@@ -19,8 +24,19 @@
 	--section-text-color: var(--md-sys-color-on-primary-container);
 }
 
-.section__inner { display: flex; flex-direction: column; gap: var(--kit-space-6); padding-block: var(--section-padding); }
-.section__header { display: flex; flex-direction: column; gap: 8px; }
+.section__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--section-gap);
+	padding-block: var(--section-padding-top) var(--section-padding-bottom);
+}
+.section__header,
+.section__heading { display: flex; flex-direction: column; gap: var(--section-header-gap); }
+
+/* Действия — в строке заголовка; когда вместе тесно, переносятся под него. */
+.section__header--actions { flex-flow: row wrap; align-items: flex-end; gap: 16px; }
+.section__heading { flex: 1 1 280px; min-width: 0; }
+.section__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
 .section__overline {
 	margin: 0;
@@ -46,3 +62,23 @@
 .section__text { max-width: 70ch; margin: 0; color: var(--section-text-color); }
 
 .section--center .section__header { align-items: center; text-align: center; }
+.section--center .section__header--actions,
+.section--beside .section__header--actions { flex-flow: column; }
+.section--center .section__heading,
+.section--beside .section__heading { flex: none; max-width: 100%; }
+.section--center .section__heading { align-items: center; }
+.section--center .section__actions { justify-content: center; }
+
+/* Рядом: шапка слева, содержимое справа. Решает ширина самой секции, а не окна: сбоку может
+   стоять навигация. */
+.section--beside { container-type: inline-size; }
+.section--beside .section__header--actions { align-items: flex-start; gap: 24px; }
+.section__content { display: flex; flex-direction: column; gap: var(--section-gap); min-width: 0; }
+@container (min-width: 600px) {
+	.section--beside .section__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: start;
+	}
+	.section--beside .section__inner > :only-child { grid-column: 1 / -1; }
+}
