@@ -1,5 +1,6 @@
 /* Форма и группа полей. Зазор между полями — классы gap-* раскладки.
  *   .form { --form-width-medium: 720px; }
+ *   .form__actions { --form-actions-color: var(--md-sys-color-surface-container); --form-actions-bottom: 80px; }
  *   .fieldset__legend { font: var(--md-sys-typescale-title-small); } */
 
 .form {
@@ -19,6 +20,19 @@
 	justify-content: flex-end;
 	gap: 8px;
 	padding-top: 8px;
+}
+/* Ряд на виду: пока форма не кончилась, липнет к низу окна. Фон закрывает поля под ним —
+   он в цвет поверхности, на которой стоит форма; отступ снизу — высота нижней панели, если есть. */
+.form__actions--sticky {
+	--form-actions-color: var(--md-sys-color-surface);
+	--form-actions-bottom: 0px;
+
+	position: sticky;
+	bottom: var(--form-actions-bottom);
+	z-index: var(--kit-z-raised);
+	padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+	border-top: 1px solid var(--md-sys-color-outline-variant);
+	background: var(--form-actions-color);
 }
 
 /* --- группа полей --- */
