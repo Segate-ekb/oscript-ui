@@ -33,6 +33,8 @@
 	border-radius: var(--md-sys-shape-corner-full);
 }
 .choice__control:has(> :checked) { --_fg: var(--md-sys-color-primary); }
+/* Кольцо фокуса — внутри кружка: снаружи оно легло бы на подпись. */
+.choice__control:has(> :focus-visible) { outline-offset: -3px; }
 /* Под указателем подпись — значит, и кружок. */
 .choice__row:hover .choice__control:not(:hover) { --_layer: var(--kit-state-hover); }
 
