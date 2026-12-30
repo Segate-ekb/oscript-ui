@@ -76,6 +76,13 @@
 	background: var(--md-sys-color-error);
 }
 
+/* Ссылка или кнопка — под текстом шага, вровень с подписью. */
+.steps__action {
+	padding: 0 8px 8px calc(20px + var(--steps-marker-size));
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+
 /* Ряд: подпись справа от кружка, черта тянется до следующего шага. */
 @media (min-width: 600px) {
 	.steps--row { flex-direction: row; }
@@ -90,6 +97,14 @@
 		border: 0;
 		background: var(--md-sys-color-outline-variant);
 	}
+	/* Действие — второй строкой, черта остаётся вровень с кружком. */
+	.steps--row .steps__step:has(> .steps__action) {
+		display: grid;
+		grid-template-columns: auto minmax(24px, 1fr);
+		grid-template-rows: auto 1fr;
+	}
+	.steps--row .steps__action { grid-area: 2 / 1 / auto / -1; }
+	.steps--row .steps__step:has(> .steps__action)::after { grid-area: 1 / 2; }
 }
 
 /* Указатель мастера: шаги — кнопки; номер и галочка напечатаны оба, виден один из них. */
