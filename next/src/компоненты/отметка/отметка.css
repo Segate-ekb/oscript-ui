@@ -1,0 +1,79 @@
+/* Отметка — общее у флажка, радио и тумблера: кружок состояния 40, цель нажатия 48,
+ * подпись body-large, пояснение под ней. Настоящий input лежит прозрачным поверх кружка,
+ * а видимое рисуют его ::before и ::after — в листе каждого из трёх. */
+
+.choice {
+	--_control: 40px;
+	--_gap: 4px;
+
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	min-width: 0;
+	max-width: 100%;
+	vertical-align: middle;
+}
+
+.choice__row {
+	display: flex;
+	gap: var(--_gap);
+	max-width: 100%;
+	padding: 4px 0;
+	cursor: pointer;
+}
+
+.choice__control {
+	--_bg: transparent;
+	--_fg: var(--md-sys-color-on-surface);
+
+	flex: none;
+	width: 40px;
+	height: 40px;
+	overflow: visible;
+	border-radius: var(--md-sys-shape-corner-full);
+}
+.choice__control:has(> :checked) { --_fg: var(--md-sys-color-primary); }
+/* Под указателем подпись — значит, и кружок. */
+.choice__row:hover .choice__control:not(:hover) { --_layer: var(--kit-state-hover); }
+
+.choice__input {
+	position: absolute;
+	inset: -4px;
+	width: 48px;
+	height: 48px;
+	margin: 0;
+	appearance: none;
+	outline: 0;
+	cursor: inherit;
+}
+.choice__input::before,
+.choice__input::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	transition: background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+		scale var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.choice__label {
+	min-width: 0;
+	padding: 8px 0;
+	font: var(--md-sys-typescale-body-large);
+	letter-spacing: var(--md-sys-typescale-body-large-tracking);
+	color: var(--md-sys-color-on-surface);
+	overflow-wrap: anywhere;
+}
+
+/* Пояснение стоит под подписью вплотную: поля строки — для цели нажатия, не для глаза. */
+.choice__note {
+	margin-top: -12px;
+	padding: 0 0 8px calc(var(--_control) + var(--_gap));
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	color: var(--md-sys-color-on-surface-variant);
+	overflow-wrap: anywhere;
+}
+
+.choice:has(.choice__input:disabled) .choice__row { cursor: default; }
+.choice:has(.choice__input:disabled) :is(.choice__label, .choice__note) { color: var(--kit-color-disabled-content); }
