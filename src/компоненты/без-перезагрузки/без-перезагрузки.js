@@ -502,8 +502,14 @@
 		});
 	}
 
+	// Отказ целой группы полей или сегментов: сама она фокуса не берёт — его получает её первый ввод.
 	function showWrong(root) {
 		var wrong = wrongIn(root);
+		if (wrong && !wrong.matches('input, select, textarea')) {
+			wrong = wrongIn(wrong) || Array.from(wrong.querySelectorAll('input, select, textarea')).find(function (control) {
+				return !control.disabled && control.type !== 'hidden' && (control.type !== 'radio' || control.checked);
+			}) || wrong.querySelector('input:enabled');
+		}
 		if (wrong) {
 			wrong.focus();
 		}

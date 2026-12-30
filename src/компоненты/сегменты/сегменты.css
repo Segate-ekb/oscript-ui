@@ -32,6 +32,10 @@
 }
 .segments--compound > .help { --help-icon: 20px; margin: -4px 0; }
 
+/* Отказ — под рядом, вплотную к нему, а не через отступ набора полей. */
+.segments--error > .field__notes { grid-column: 1 / -1; margin-top: -12px; color: var(--md-sys-color-error); }
+.segments--error > .segments__row > .segment { border-color: var(--md-sys-color-error); }
+
 /* Набор полей виден, когда отмечен сегмент с тем же номером. */
 .segments__set {
 	display: none;

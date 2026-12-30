@@ -261,7 +261,7 @@
 
 	HTML = Кит.ГруппаПолей("Адрес & дом", Кит.Поле("city", "Город")).Ошибка("Не найден").Отключена().Рендер();
 
-	Ожидаем.Что(HTML).Содержит("aria-describedby=""fieldset-1-note"" disabled>"
+	Ожидаем.Что(HTML).Содержит(" aria-invalid=""true"" aria-describedby=""fieldset-1-note"" disabled>"
 		+ "<legend class=""fieldset__legend"">Адрес &amp; дом</legend>");
 	Ожидаем.Что(HTML).Содержит("id=""fieldset-1-note"">Не найден<");
 	Ожидаем.Что(HTML).Содержит("name=""city""");
