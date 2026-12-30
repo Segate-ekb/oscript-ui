@@ -1,0 +1,39 @@
+/* Подвал: цвет surface-container, колонки сами переносятся по ширине.
+ *   .footer { --footer-color: var(--md-sys-color-inverse-surface);
+ *             --footer-text-color: var(--md-sys-color-inverse-on-surface); } */
+
+.footer {
+	--footer-color: var(--md-sys-color-surface-container);
+	--footer-text-color: var(--md-sys-color-on-surface-variant);
+
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	color: var(--footer-text-color);
+	background: var(--footer-color);
+}
+
+.footer__inner { display: flex; flex-direction: column; gap: var(--kit-space-6); padding-block: var(--kit-space-6); }
+
+.footer__columns { display: flex; flex-wrap: wrap; gap: var(--kit-space-6) var(--kit-space-7); }
+.footer__brand { flex: 2 1 280px; }
+.footer__column { flex: 1 1 136px; }
+
+.footer__title {
+	margin: 0 0 4px;
+	font: var(--md-sys-typescale-title-small);
+	letter-spacing: var(--md-sys-typescale-title-small-tracking);
+}
+.footer__links { margin: 0; padding: 0; list-style: none; }
+
+/* Ссылка колонки — строка целиком: под пальцем 48, под мышью 32. */
+.footer__links .link {
+	display: block;
+	padding-block: 14px;
+	color: inherit;
+	text-decoration: none;
+}
+@media (pointer: fine) { .footer__links .link { padding-block: 6px; } }
+.footer__links .link:hover { text-decoration: underline; }
+
+.footer__bottom { padding-top: var(--kit-space-5); border-top: 1px solid var(--md-sys-color-outline-variant); }
+.footer__inner > .footer__bottom:only-child { padding-top: 0; border-top: 0; }

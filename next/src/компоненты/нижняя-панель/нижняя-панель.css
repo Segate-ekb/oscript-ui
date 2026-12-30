@@ -1,0 +1,19 @@
+/* Нижняя панель. Material 3: высота 80, цвет surface-container, значки от левого края
+ * с отступом 4, главная кнопка в 16 от правого.
+ *   .bottom-bar { --bottom-bar-height: 64px; } */
+
+.bottom-bar {
+	--bottom-bar-height: 80px;
+
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-height: var(--bottom-bar-height);
+	padding: 0 16px env(safe-area-inset-bottom) 4px;
+	color: var(--md-sys-color-on-surface-variant);
+	background: var(--md-sys-color-surface-container);
+}
+.bottom-bar--sticky { position: sticky; bottom: 0; z-index: var(--kit-z-bar); }
+
+.bottom-bar__actions { display: flex; flex: 1; align-items: center; min-width: 0; }
+.bottom-bar__button { flex: none; }

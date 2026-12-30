@@ -1,0 +1,93 @@
+/* Шаги: кружок 24 с номером, подпись label-large, черта к следующему шагу.
+ * Столбец — основа, он же вид на телефоне; ряд — добавка для окна от 600.
+ *   .steps { --steps-marker-size: 32px; } */
+
+.steps {
+	--steps-marker-size: 24px;
+	--steps-color: var(--md-sys-color-primary);
+	--steps-on-color: var(--md-sys-color-on-primary);
+
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.steps__step { position: relative; min-width: 0; padding-bottom: 16px; }
+.steps__step:last-child { padding-bottom: 0; }
+
+/* Черта к следующему шагу. */
+.steps__step:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: calc(24px + var(--steps-marker-size) / 2 + 4px);
+	bottom: calc(var(--steps-marker-size) / 2 - 20px);
+	left: calc(8px + var(--steps-marker-size) / 2);
+	border-left: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.steps__body {
+	--_fg: var(--md-sys-color-on-surface-variant);
+	display: flex;
+	gap: 12px;
+	min-height: 48px;
+	padding: calc((48px - var(--steps-marker-size)) / 2) 8px;
+	border-radius: var(--md-sys-shape-corner-small);
+	color: var(--_fg);
+	text-decoration: none;
+}
+
+.steps__marker {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: var(--steps-marker-size);
+	height: var(--steps-marker-size);
+	border: 1px solid var(--md-sys-color-outline);
+	border-radius: var(--md-sys-shape-corner-full);
+	font: var(--md-sys-typescale-label-medium);
+}
+.steps__icon { --icon-size: 18px; }
+
+.steps__text { display: flex; flex-direction: column; min-width: 0; }
+.steps__label {
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	line-height: 24px;
+}
+.steps__note {
+	font: var(--md-sys-typescale-body-small);
+	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+
+.steps__step[aria-current] .steps__body,
+.steps__step--done .steps__body { --_fg: var(--md-sys-color-on-surface); }
+.steps__step[aria-current] .steps__marker,
+.steps__step--done .steps__marker {
+	border-color: var(--steps-color);
+	color: var(--steps-on-color);
+	background: var(--steps-color);
+}
+.steps__step--error .steps__body { --_fg: var(--md-sys-color-error); }
+.steps__step--error .steps__marker {
+	border-color: var(--md-sys-color-error);
+	color: var(--md-sys-color-on-error);
+	background: var(--md-sys-color-error);
+}
+
+/* Ряд: подпись справа от кружка, черта тянется до следующего шага. */
+@media (min-width: 600px) {
+	.steps--row { flex-direction: row; }
+	.steps--row .steps__step { display: flex; flex: 0 1 auto; padding: 0; }
+	.steps--row .steps__step:not(:last-child) { flex: 1 1 auto; }
+	.steps--row .steps__step:not(:last-child)::after {
+		position: static;
+		flex: 1 1 24px;
+		min-width: 16px;
+		height: 1px;
+		margin: 24px 4px 0;
+		border: 0;
+		background: var(--md-sys-color-outline-variant);
+	}
+}

@@ -1,0 +1,185 @@
+/* Каркас страницы. Окна Material 3: compact < 600 ≤ medium < 840 ≤ expanded < 1200 ≤ large.
+ *
+ *   < 600          шапка / содержимое / боковая панель / подвал / нижняя панель
+ *   600…           слева рейка; боковая панель пока под содержимым
+ *   840…           боковая панель справа
+ *   1200…          слева ящик вместо рейки
+ *
+ *   html { --scaffold-drawer-width: 320px; --scaffold-aside-width: 300px;
+ *          --scaffold-header-height: 56px; }     — высота прилипшей шапки: ниже неё прилипают
+ *                                                  боковые панели и останавливаются якоря */
+
+html:has(.scaffold) {
+	--scaffold-drawer-width: 280px;
+	--scaffold-aside-width: 280px;
+	--scaffold-header-height: 0px;
+	scroll-padding-top: calc(var(--scaffold-header-height) + 16px);
+}
+html:has(.scaffold > .top-bar--sticky) { --scaffold-header-height: 64px; }
+html:has(.scaffold > .top-bar--sticky.top-bar--medium) { --scaffold-header-height: 112px; }
+html:has(.scaffold > .top-bar--sticky.top-bar--large) { --scaffold-header-height: 152px; }
+
+.scaffold {
+	display: grid;
+	grid-template: "header" auto "main" 1fr "aside" auto "footer" auto "bar" auto / minmax(0, 1fr);
+	min-height: 100dvh;
+}
+.scaffold > .top-bar { grid-area: header; min-width: 0; }
+
+/* Ссылка «к содержимому» видна, только когда на неё пришёл фокус. */
+.scaffold__skip {
+	position: fixed;
+	top: 8px;
+	left: 8px;
+	z-index: var(--kit-z-drawer);
+	padding: 14px 24px;
+	border-radius: var(--md-sys-shape-corner-full);
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	color: var(--md-sys-color-on-primary);
+	background: var(--md-sys-color-primary);
+	text-decoration: none;
+}
+.scaffold__skip:not(:focus) { translate: 0 -200%; }
+
+/* --- содержимое --- */
+
+.scaffold__main { grid-area: main; min-width: 0; outline: none; }
+.scaffold__content {
+	display: flow-root;
+	max-width: var(--kit-content-width);
+	margin-inline: auto;
+	padding: 16px;
+}
+.scaffold__content--small { max-width: 600px; }
+.scaffold__content--medium { max-width: 840px; }
+.scaffold__content--full { max-width: none; padding: 0; }
+
+.scaffold__aside { grid-area: aside; min-width: 0; padding: 16px; }
+.scaffold__aside--wide-only { display: none; }
+.scaffold__footer { grid-area: footer; min-width: 0; }
+
+@media (min-width: 600px) {
+	.scaffold__content:not(.scaffold__content--full),
+	.scaffold__aside { padding: 24px; }
+}
+
+/* --- нижняя панель и рейка --- */
+
+.scaffold__bar { position: sticky; bottom: 0; z-index: var(--kit-z-bar); grid-area: bar; min-width: 0; }
+.scaffold__rail { display: none; grid-area: nav; }
+
+/* --- ящик: до 1200 — всплывающая панель поверх страницы --- */
+
+.scaffold__drawer {
+	width: min(360px, 100vw - 56px);
+	max-width: none;
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 12px;
+	border: 0;
+	border-radius: 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0;
+	color: var(--md-sys-color-on-surface-variant);
+	background: var(--md-sys-color-surface-container-low);
+	box-shadow: var(--md-sys-elevation-level1);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	translate: -100% 0;
+	transition: translate var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate),
+		display var(--md-sys-motion-duration-medium2) allow-discrete,
+		overlay var(--md-sys-motion-duration-medium2) allow-discrete;
+}
+.scaffold__drawer:popover-open { translate: 0; }
+@starting-style { .scaffold__drawer:popover-open { translate: -100% 0; } }
+.scaffold__drawer::backdrop { background: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent); }
+html:has(.scaffold__drawer:popover-open) { overflow: hidden; }
+
+/* Ссылки шапки: пока они в ящике, в самой шапке их нет — и наоборот. */
+.scaffold__links + * { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--md-sys-color-outline-variant); }
+@media (max-width: 839.98px) { .scaffold > .top-bar .nav--links { display: none; } }
+
+/* --- главная кнопка экрана --- */
+
+.scaffold__button {
+	position: fixed;
+	right: 16px;
+	bottom: calc(16px + env(safe-area-inset-bottom));
+	z-index: var(--kit-z-bar);
+}
+/* Под кнопкой остаётся место: последняя строка содержимого из-под неё выезжает. */
+.scaffold--button .scaffold__main { padding-bottom: 72px; }
+.scaffold--button:is(.scaffold--auto, .scaffold--rail, .scaffold--bar) .scaffold__button {
+	bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+/* --- medium: рейка вместо нижней панели --- */
+
+@media (min-width: 600px) {
+	.scaffold {
+		grid-template: "header header" auto "nav main" 1fr "nav aside" auto "nav footer" auto "bar bar" auto
+			/ auto minmax(0, 1fr);
+	}
+	.scaffold--auto .scaffold__bar,
+	.scaffold--rail .scaffold__bar { display: none; }
+
+	.scaffold__rail {
+		display: grid;
+		position: sticky;
+		top: var(--scaffold-header-height);
+		align-self: start;
+		height: calc(100dvh - var(--scaffold-header-height));
+		overflow-y: auto;
+		scrollbar-width: none;
+	}
+
+	.scaffold__button { right: 24px; }
+	.scaffold--button:is(.scaffold--auto, .scaffold--rail) .scaffold__button { bottom: 24px; }
+}
+
+/* --- expanded: боковая панель справа --- */
+
+@media (min-width: 840px) {
+	.scaffold {
+		grid-template: "header header header" auto "nav main aside" 1fr "nav footer footer" auto "bar bar bar" auto
+			/ auto minmax(0, 1fr) auto;
+	}
+	.scaffold__aside {
+		display: block;
+		position: sticky;
+		top: var(--scaffold-header-height);
+		align-self: start;
+		width: var(--scaffold-aside-width);
+		max-height: calc(100dvh - var(--scaffold-header-height));
+		padding-left: 0;
+		overflow-y: auto;
+	}
+	.scaffold__links { display: none; }
+	.scaffold__links + * { margin-top: 0; padding-top: 0; border-top: 0; }
+	.scaffold:not(.scaffold--drawer) .top-bar__menu { display: none; }
+}
+
+/* --- large: ящик стоит на странице постоянно --- */
+
+@media (min-width: 1200px) {
+	.scaffold--auto .scaffold__rail,
+	.scaffold .top-bar__menu { display: none; }
+
+	.scaffold--auto .scaffold__drawer,
+	.scaffold--drawer .scaffold__drawer {
+		display: block;
+		position: sticky;
+		inset: auto;
+		top: var(--scaffold-header-height);
+		grid-area: nav;
+		align-self: start;
+		width: var(--scaffold-drawer-width);
+		height: calc(100dvh - var(--scaffold-header-height));
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+		translate: none;
+		transition: none;
+	}
+	.scaffold__drawer > .nav--drawer:last-child { min-height: 100%; }
+}

@@ -1,0 +1,26 @@
+/* Переключатель темы. Material 3, icon button: круг 40, значок 24, цель нажатия 48. */
+
+.theme-toggle {
+	--_fg: var(--md-sys-color-on-surface-variant);
+
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border: 4px solid transparent;
+	border-radius: var(--md-sys-shape-corner-full);
+	background-clip: padding-box;
+}
+
+/* Значок называет текущую схему: солнце в светлой, луна в тёмной. */
+.theme-toggle__dark { display: none; }
+[data-theme="dark"] .theme-toggle__dark { display: block; }
+[data-theme="dark"] .theme-toggle__light { display: none; }
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) .theme-toggle__dark { display: block; }
+	:root:not([data-theme]) .theme-toggle__light { display: none; }
+}
+
+@media (scripting: none) { .theme-toggle { display: none; } }

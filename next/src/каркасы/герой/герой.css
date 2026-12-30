@@ -1,0 +1,75 @@
+/* Герой: заголовок — шкала display, от small на телефоне до large на широком экране.
+ * Раскладка смотрит на ширину самого героя, а не окна: рядом может стоять навигация.
+ *   .hero { --hero-padding: 128px; --hero-color: var(--md-sys-color-tertiary-container); } */
+
+.hero {
+	--hero-padding: var(--kit-space-7);
+	--hero-color: transparent;
+	--hero-on-color: var(--md-sys-color-on-surface);
+	--hero-text-color: var(--md-sys-color-on-surface-variant);
+
+	container-type: inline-size;
+	color: var(--hero-on-color);
+	background: var(--hero-color);
+}
+@media (min-width: 840px) { .hero { --hero-padding: 96px; } }
+
+.hero--container { --hero-color: var(--md-sys-color-surface-container); }
+.hero--primary {
+	--hero-color: var(--md-sys-color-primary-container);
+	--hero-on-color: var(--md-sys-color-on-primary-container);
+	--hero-text-color: var(--md-sys-color-on-primary-container);
+}
+
+.hero__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--kit-space-7);
+	align-items: center;
+	padding-block: var(--hero-padding);
+}
+.hero__main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.hero__side { min-width: 0; }
+
+.hero__overline {
+	margin: 0;
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	color: var(--md-sys-color-primary);
+}
+.hero--primary .hero__overline { color: inherit; }
+
+.hero__title {
+	margin: 0;
+	font: var(--md-sys-typescale-display-small);
+	letter-spacing: var(--md-sys-typescale-display-small-tracking);
+	overflow-wrap: break-word;
+	text-wrap: balance;
+}
+.hero__text {
+	max-width: 60ch;
+	margin: 0;
+	font: var(--md-sys-typescale-body-large);
+	letter-spacing: var(--md-sys-typescale-body-large-tracking);
+	color: var(--hero-text-color);
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 16px; }
+
+.hero--center .hero__main { align-items: center; text-align: center; }
+.hero--center .hero__actions { justify-content: center; }
+
+@container (min-width: 600px) {
+	.hero__title {
+		font: var(--md-sys-typescale-display-medium);
+		letter-spacing: var(--md-sys-typescale-display-medium-tracking);
+	}
+}
+@container (min-width: 840px) {
+	.hero--start .hero__inner:has(> .hero__side) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+}
+@container (min-width: 1200px) {
+	.hero__title {
+		font: var(--md-sys-typescale-display-large);
+		letter-spacing: var(--md-sys-typescale-display-large-tracking);
+	}
+}

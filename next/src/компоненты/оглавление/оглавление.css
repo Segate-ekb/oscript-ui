@@ -1,0 +1,42 @@
+/* Оглавление: столбец ссылок body-medium вдоль тонкой черты; раздел на экране — цветом
+ * primary и отрезком черты. Под пальцем строка 48, под мышью — 32.
+ *   .toc { --toc-color: var(--md-sys-color-tertiary); } */
+
+.toc {
+	--toc-color: var(--md-sys-color-primary);
+	min-width: 0;
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+.toc__title {
+	padding-bottom: 8px;
+	font: var(--md-sys-typescale-title-small);
+	letter-spacing: var(--md-sys-typescale-title-small-tracking);
+	color: var(--md-sys-color-on-surface);
+}
+
+.toc__list {
+	margin: 0;
+	padding: 0;
+	border-left: 1px solid var(--md-sys-color-outline-variant);
+	list-style: none;
+}
+
+.toc__link {
+	display: block;
+	margin-left: -1px;
+	padding: 14px 8px 14px 16px;
+	border-left: 2px solid transparent;
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	color: inherit;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+@media (pointer: fine) { .toc__link { padding-block: 6px; } }
+.toc__link--level-2 { padding-left: 28px; }
+.toc__link--level-3 { padding-left: 40px; }
+
+.toc__link:hover { color: var(--md-sys-color-on-surface); }
+.toc__link:focus-visible { outline-offset: -3px; }
+.toc__link[aria-current] { border-left-color: var(--toc-color); color: var(--toc-color); }
