@@ -42,12 +42,17 @@
 .btn:disabled,
 .btn[aria-disabled="true"] { border-color: var(--kit-color-disabled-container); }
 
+/* У края со значком поле меньше. */
 .btn--icon { --btn-padding: 16px 24px; }
+.btn--end { --btn-padding: 24px 16px; }
+.btn--icon.btn--end { --btn-padding: 16px; }
 .btn--wide { display: flex; width: 100%; }
 
 /* Размеры. Цель нажатия у маленькой — 48 px: выступает за край и места не занимает. */
 .btn--small { --btn-height: 32px; --btn-padding: 16px; overflow: visible; }
 .btn--small.btn--icon { --btn-padding: 12px 16px; }
+.btn--small.btn--end { --btn-padding: 16px 12px; }
+.btn--small.btn--icon.btn--end { --btn-padding: 12px; }
 .btn--small::after {
 	content: "";
 	position: absolute;
@@ -61,6 +66,7 @@
 }
 
 .btn__icon { flex: none; width: var(--btn-icon); height: var(--btn-icon); }
+.btn__end { display: inline-flex; flex: none; align-items: center; }
 /* Подпись, которой тесно, обрезается многоточием, а не ломает кнопку. */
 .btn__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
@@ -93,6 +99,8 @@
 	--_bg-disabled: transparent;
 }
 .btn--text.btn--icon { --btn-padding: 12px 16px; }
+.btn--text.btn--end { --btn-padding: 16px 12px; }
+.btn--text.btn--icon.btn--end { --btn-padding: 12px; }
 
 /* Опасное действие: те же виды в ролях error. */
 .btn--danger { --btn-color: var(--md-sys-color-error); --btn-text-color: var(--md-sys-color-on-error); }
