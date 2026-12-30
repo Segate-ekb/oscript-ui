@@ -1,6 +1,6 @@
 /* Раскрывашка и аккордеон: контур outline-variant, шапка не ниже 56, стрелка справа.
  *   .expander, .accordion { --expander-shape: var(--md-sys-shape-corner-large); }
- *   .expander { --expander-padding: 24px; } */
+ *   .expander { --expander-padding: 24px; --expander-height: 48px; }   — поля и наименьшая высота шапки */
 
 .expander,
 .accordion {
@@ -16,6 +16,7 @@
 
 .expander {
 	--expander-padding: 16px;
+	--expander-height: 56px;
 
 	/* высота «по содержимому» участвует в плавном раскрытии */
 	interpolate-size: allow-keywords;
@@ -28,7 +29,7 @@
 	display: flex;
 	align-items: center;
 	gap: 16px;
-	min-height: 56px;
+	min-height: var(--expander-height);
 	padding: 8px var(--expander-padding);
 	list-style: none;
 }
@@ -111,7 +112,7 @@
 	align-self: stretch;
 	justify-content: flex-end;
 	gap: 4px 8px;
-	min-height: 56px;
+	min-height: var(--expander-height);
 	padding-inline-end: calc(var(--expander-padding) / 2);
 }
 @supports selector(::details-content) {
