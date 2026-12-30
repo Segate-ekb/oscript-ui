@@ -1,0 +1,43 @@
+/* Свойства: название body-small приглушённо, значение body-large; в ряд — оба body-medium.
+ *   .props { --props-gap: 20px; --props-name-width: 240px; } */
+
+.props {
+	--props-gap: 16px;
+	--props-name-width: 200px;
+	display: flex;
+	flex-direction: column;
+	gap: var(--props-gap);
+	min-width: 0;
+	margin: 0;
+}
+.props--dense { --props-gap: 8px; }
+
+.props__name {
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-body-small);
+	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+.props__value {
+	margin: 0;
+	font: var(--md-sys-typescale-body-large);
+	letter-spacing: var(--md-sys-typescale-body-large-tracking);
+	overflow-wrap: anywhere;
+}
+.props--dense .props__value {
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+
+@media (min-width: 600px) {
+	.props--row .props__item {
+		display: grid;
+		grid-template-columns: minmax(0, var(--props-name-width)) minmax(0, 1fr);
+		gap: 16px;
+		align-items: baseline;
+	}
+	.props--row .props__name,
+	.props--row .props__value {
+		font: var(--md-sys-typescale-body-medium);
+		letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	}
+}

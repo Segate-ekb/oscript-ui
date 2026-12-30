@@ -1,0 +1,33 @@
+/* Список выбора: то же поле (поле.css), отличия — только у самого select.
+ * Переменные те же: --field-height, --field-shape. */
+
+/* select занимает всю коробку вместе с местом значков: нажатие на стрелку и на значок
+   в начале тоже открывает список. Значки лежат под ним и просвечивают. */
+.field--select .field__input {
+	width: 100%;
+	margin-right: -48px;
+	padding-right: 48px;
+	text-overflow: ellipsis;
+}
+.field--select.field--leading .field__input {
+	margin-left: -48px;
+	padding-left: 48px;
+}
+.field--select .field__box { cursor: pointer; }
+.field--select .field__input option,
+.field--select .field__input optgroup {
+	color: var(--md-sys-color-on-surface);
+	background: var(--md-sys-color-surface-container);
+}
+
+/* Подпись внизу, на месте значения: выбран пустой вариант, а в поле ничего не написано. */
+.field--select:not(.field--floated) .field__input:not(:focus):has(option[value=""]:checked) ~ .field__label {
+	top: calc(var(--field-height) / 2);
+	left: var(--_label-left);
+	max-width: calc(100% - var(--_label-left) - 48px);
+	font: var(--md-sys-typescale-body-large);
+	letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+.field--select:not(.field--floated) .field__input:not(:focus):has(option[value=""]:checked) ~ .field__outline .field__notch {
+	max-width: .01px;
+}

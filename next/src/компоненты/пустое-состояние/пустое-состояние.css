@@ -1,0 +1,40 @@
+/* Пустое состояние: значок 48, заголовок title-large, текст body-medium — по центру своего места.
+ *   .empty { --empty-padding: 64px; --empty-icon-size: 72px; } */
+
+.empty {
+	--empty-padding: 32px;
+	--empty-icon-size: 48px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 0;
+	padding: var(--empty-padding) 16px;
+	color: var(--md-sys-color-on-surface-variant);
+	text-align: center;
+}
+
+.empty__icon { --icon-size: var(--empty-icon-size); margin-bottom: 8px; }
+
+.empty__title {
+	margin: 0;
+	color: var(--md-sys-color-on-surface);
+	font: var(--md-sys-typescale-title-large);
+	letter-spacing: var(--md-sys-typescale-title-large-tracking);
+	overflow-wrap: anywhere;
+}
+.empty__text {
+	max-width: 480px;
+	margin: 0;
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	overflow-wrap: anywhere;
+}
+.empty__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 16px;
+}

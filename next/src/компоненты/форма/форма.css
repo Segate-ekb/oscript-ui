@@ -1,0 +1,51 @@
+/* Форма и группа полей. Зазор между полями — классы gap-* раскладки.
+ *   .form { --form-width-medium: 720px; }
+ *   .fieldset__legend { font: var(--md-sys-typescale-title-small); } */
+
+.form {
+	--form-width-small: 400px;
+	--form-width-medium: 600px;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-width: 0;
+}
+.form--small { max-width: var(--form-width-small); }
+.form--medium { max-width: var(--form-width-medium); }
+
+.form__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	padding-top: 8px;
+}
+
+/* --- группа полей --- */
+
+.fieldset {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.fieldset__legend {
+	padding: 0;
+	color: var(--md-sys-color-on-surface);
+	font: var(--md-sys-typescale-title-medium);
+	letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+}
+.fieldset .fieldset__legend + .field__notes { padding: 0; }
+.fieldset__body {
+	display: flex;
+	flex-direction: column;
+	padding-top: 16px;
+}
+.fieldset__body--row { flex-flow: row wrap; align-items: flex-start; }
+.fieldset__body--row > .field { flex: 1 1 200px; }
+
+.fieldset--error > .fieldset__legend,
+.fieldset--error > .field__notes { color: var(--md-sys-color-error); }
+
+.fieldset:disabled > .fieldset__legend,
+.fieldset:disabled > .field__notes { color: var(--kit-color-disabled-content); }

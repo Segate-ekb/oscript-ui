@@ -1,0 +1,49 @@
+/* Пагинация: круглые ссылки 40, текущая — secondary-container. На телефоне остаются
+ * стрелки (48) и «3 из 12».
+ *   .pagination { --pagination-size: 36px; --pagination-shape: var(--md-sys-shape-corner-small); } */
+
+.pagination {
+	--pagination-size: 40px;
+	--pagination-shape: var(--md-sys-shape-corner-full);
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+
+.pagination__list {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pagination__item {
+	--_fg: var(--md-sys-color-on-surface-variant);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 48px;
+	height: 48px;
+	padding: 0 8px;
+	border-radius: var(--pagination-shape);
+	text-decoration: none;
+	font-variant-numeric: tabular-nums;
+}
+.pagination__item[aria-current="page"] {
+	--_bg: var(--md-sys-color-secondary-container);
+	--_fg: var(--md-sys-color-on-secondary-container);
+}
+
+.pagination__page,
+.pagination__gap { display: none; }
+.pagination__status { padding: 0 8px; font-variant-numeric: tabular-nums; }
+
+@media (min-width: 600px) {
+	.pagination__page { display: block; }
+	.pagination__gap { display: block; min-width: 24px; text-align: center; }
+	.pagination__status { display: none; }
+	.pagination__item { min-width: var(--pagination-size); height: var(--pagination-size); }
+}
