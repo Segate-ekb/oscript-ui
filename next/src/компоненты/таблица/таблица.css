@@ -110,6 +110,8 @@
 	color: var(--md-sys-color-on-surface-variant);
 	text-align: center;
 }
+/* у пустого состояния поля свои */
+.table__empty:has(> .empty) { padding-block: 0; }
 
 /* --- шапка прилипает: таблица прокручивается внутри себя --- */
 
@@ -122,3 +124,5 @@
 }
 
 .table__footer { padding: 12px var(--table-padding) 0; }
+/* пагинация из одной страницы ничего не печатает — и места под таблицей нет */
+.table__footer:empty { display: none; }
