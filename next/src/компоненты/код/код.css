@@ -1,0 +1,121 @@
+/* Код в тексте, блок кода и цвета подсветки. Так же выглядят code и pre внутри прозы.
+ *   .code-block { --code-bg: #1e1e1e; --code-shape: 0; }
+ *   .tok-keyword { color: #c586c0; } */
+
+.code,
+:where(.prose) :not(pre) > code {
+	padding: .125em .375em;
+	border-radius: var(--md-sys-shape-corner-extra-small);
+	font: .875em/1.4 var(--md-ref-typeface-mono);
+	letter-spacing: 0;
+	overflow-wrap: anywhere;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.code-block,
+:where(.prose) pre:not([class]) {
+	--code-bg: var(--md-sys-color-surface-container);
+	--code-shape: var(--md-sys-shape-corner-medium);
+
+	color: var(--md-sys-color-on-surface);
+	background: var(--code-bg);
+	border-radius: var(--code-shape);
+}
+.code-block__pre,
+:where(.prose) pre:not([class]) {
+	margin: 0;
+	padding: 16px 0;
+	overflow-x: auto;
+	font: .8125rem/1.25rem var(--md-ref-typeface-mono);
+	letter-spacing: 0;
+	tab-size: 4;
+}
+.code-block__pre > code,
+:where(.prose) pre:not([class]) > code {
+	/* по ширине самой длинной строки: выделение и правое поле видны и после прокрутки */
+	display: block;
+	width: fit-content;
+	min-width: 100%;
+	font: inherit;
+}
+:where(.prose) pre:not([class]) > code { padding-inline: 16px; }
+
+.code-block {
+	position: relative;
+	min-width: 0;
+	margin: 0;
+	overflow: hidden;
+}
+.code-block__pre:focus-visible { outline-offset: -3px; border-radius: var(--code-shape); }
+.code-block__title {
+	padding: 14px 64px 14px 16px;
+	border-bottom: 1px solid var(--md-sys-color-outline-variant);
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	color: var(--md-sys-color-on-surface-variant);
+	overflow-wrap: anywhere;
+}
+
+.code-line { display: block; padding-inline: 16px; }
+.code-line--marked {
+	background: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
+	box-shadow: inset 3px 0 var(--md-sys-color-primary);
+}
+.code-block--wrap .code-line { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.code-block--numbered .code-block__pre { counter-reset: code-line; }
+.code-block--numbered .code-line { position: relative; padding-inline-start: 60px; counter-increment: code-line; }
+.code-block--numbered .code-line::before {
+	content: counter(code-line);
+	position: absolute;
+	left: 0;
+	width: 44px;
+	text-align: right;
+	color: var(--md-sys-color-on-surface-variant);
+	opacity: .7;
+}
+
+/* Кнопка копирования лежит в правом верхнем углу; пока код не трогают, она не мешает. */
+.code-block__copy {
+	--_bg: var(--code-bg);
+	--_fg: var(--md-sys-color-on-surface-variant);
+
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--md-sys-shape-corner-full);
+}
+.code-block__copy-icon, .code-block__copied-icon { width: 20px; height: 20px; }
+.code-block__copied-icon { display: none; }
+.code-block__copy[data-copied] { --_fg: var(--md-sys-color-success); }
+.code-block__copy[data-copied] > .code-block__copy-icon { display: none; }
+.code-block__copy[data-copied] > .code-block__copied-icon { display: block; }
+@media (hover: hover) {
+	.code-block__copy { opacity: 0; }
+	.code-block:hover > .code-block__copy,
+	.code-block__copy:focus-visible,
+	.code-block__title ~ .code-block__copy,
+	.code-block__copy[data-copied] { opacity: 1; }
+}
+@media (scripting: none) { .code-block__copy { display: none; } }
+
+/* Подсветка: классы ставит КитПодсветка. */
+.tok-comment { color: var(--md-sys-color-on-surface-variant); font-style: italic; }
+.tok-keyword { color: var(--md-sys-color-primary); }
+.tok-tag { color: var(--md-sys-color-primary); }
+.tok-string { color: var(--md-sys-color-success); }
+.tok-number { color: var(--md-sys-color-tertiary); }
+.tok-literal { color: var(--md-sys-color-tertiary); }
+.tok-meta { color: var(--md-sys-color-warning); }
+.tok-property { color: var(--md-sys-color-info); }
+.tok-variable { color: var(--md-sys-color-info); }
+.tok-function { color: var(--md-sys-color-secondary); }

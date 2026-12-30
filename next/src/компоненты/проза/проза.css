@@ -1,0 +1,181 @@
+/* Проза: оформление готового HTML по тегам. Единственное место кита, где у элементов есть
+ * внешние отступы, — ритм текста.
+ *   .prose { --prose-width: 80ch; --prose-gap: 20px; --prose-scroll-offset: 24px; }
+ *
+ * :where(.prose) веса селектору не добавляет: узел кита внутри прозы (карточка, список)
+ * оформлен своими классами, а не тегом. */
+
+.prose {
+	--prose-width: 72ch;
+	--prose-gap: 16px;
+	--prose-scroll-offset: 88px; /* сколько оставить над заголовком, к которому перешли по ссылке */
+
+	max-width: var(--prose-width);
+	min-width: 0;
+	font: var(--md-sys-typescale-body-large);
+	letter-spacing: var(--md-sys-typescale-body-large-tracking);
+	overflow-wrap: break-word;
+}
+.prose--wide { max-width: none; }
+
+/* --- ритм --- */
+:where(.prose) :is(p, ul, ol, dl, pre, table, blockquote, figure, details) { margin: 0 0 var(--prose-gap); }
+:where(.prose) :is(ul, ol, dl) :is(ul, ol, dl) { margin-bottom: 0; }
+:where(.prose) :is(blockquote, li, dl, dd, td, details, div, section) > :last-child { margin-bottom: 0; }
+/* узел кита и блок с классом своих отступов не имеют — им даёт их проза */
+.prose > [class] { margin-bottom: var(--prose-gap); }
+.prose > :last-child { margin-bottom: 0; }
+
+/* --- заголовки --- */
+:where(.prose) :is(h1, h2, h3, h4, h5, h6) {
+	margin: 24px 0 8px;
+	font: var(--md-sys-typescale-title-medium);
+	letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+	scroll-margin-top: var(--prose-scroll-offset);
+	text-wrap: balance;
+}
+:where(.prose) h1 { margin: 40px 0 16px; font: var(--md-sys-typescale-headline-large); letter-spacing: 0; }
+:where(.prose) h2 { margin: 40px 0 12px; font: var(--md-sys-typescale-headline-small); letter-spacing: 0; }
+:where(.prose) h3 { margin: 32px 0 8px; font: var(--md-sys-typescale-title-large); letter-spacing: 0; }
+:where(.prose) :is(h5, h6) { font: var(--md-sys-typescale-title-small); }
+:where(.prose) h6 { color: var(--md-sys-color-on-surface-variant); }
+:where(.prose) > :first-child { margin-top: 0; }
+
+/* Ссылка заголовка на самого себя: на сенсорном экране видна всегда — навести там нечем. */
+.prose .anchor {
+	color: var(--md-sys-color-primary);
+	text-decoration: none;
+	border-radius: var(--md-sys-shape-corner-extra-small);
+}
+@media (hover: hover) {
+	.prose .anchor { opacity: 0; }
+	.prose :hover > .anchor, .prose .anchor:focus-visible { opacity: 1; }
+}
+
+/* --- строчное --- */
+:where(.prose) a:not([class]) {
+	color: var(--md-sys-color-primary);
+	text-decoration-thickness: from-font;
+	text-underline-offset: .2em;
+}
+:where(.prose) a:not([class]):hover { text-decoration-thickness: 2px; }
+:where(.prose) :is(strong, b) { font-weight: 700; }
+:where(.prose) :is(del, s) { color: var(--md-sys-color-on-surface-variant); }
+:where(.prose) mark {
+	color: var(--md-sys-color-on-tertiary-container);
+	background: var(--md-sys-color-tertiary-container);
+}
+:where(.prose) :is(sup, sub) { font-size: .75em; line-height: 0; }
+
+/* --- списки --- */
+:where(.prose) :is(ul, ol):not([class]) { padding-inline-start: 24px; }
+:where(.prose) li:not([class]) { margin-block: 4px; }
+:where(.prose) li:not([class])::marker { color: var(--md-sys-color-on-surface-variant); }
+/* пункт списка задач: флажок стоит на месте маркера */
+:where(.prose) li:has(> input[type="checkbox"], > p > input[type="checkbox"]) { list-style: none; }
+:where(.prose) li input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	margin: 0 4px 0 -22px;
+	vertical-align: -2px;
+	accent-color: var(--md-sys-color-primary);
+}
+:where(.prose) dt { font-weight: 500; }
+:where(.prose) dd { margin: 0 0 12px; padding-inline-start: 24px; color: var(--md-sys-color-on-surface-variant); }
+
+/* --- блоки --- */
+:where(.prose) blockquote {
+	padding: 4px 0 4px 20px;
+	border-inline-start: 4px solid var(--md-sys-color-outline-variant);
+	color: var(--md-sys-color-on-surface-variant);
+}
+:where(.prose) hr:not([class]) {
+	margin: 32px 0;
+	border: 0;
+	border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+:where(.prose) img:not([class]) { height: auto; border-radius: var(--md-sys-shape-corner-medium); }
+:where(.prose) figcaption {
+	margin-top: 8px;
+	font: var(--md-sys-typescale-body-small);
+	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+	color: var(--md-sys-color-on-surface-variant);
+}
+:where(.prose) details:not([class]) {
+	padding: 12px 16px;
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-medium);
+}
+:where(.prose) details:not([class]) > summary { font-weight: 500; cursor: pointer; }
+:where(.prose) details[open]:not([class]) > summary { margin-bottom: 12px; }
+
+/* --- таблица: не помещается — листается вбок сама, а не вся страница --- */
+:where(.prose) table:not([class]) {
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+:where(.prose table:not([class])) :is(th, td) {
+	padding: 10px 16px;
+	border-bottom: 1px solid var(--md-sys-color-outline-variant);
+	vertical-align: top;
+	overflow-wrap: normal;
+}
+/* на телефоне последнюю колонку — обычно это описание — не сжимать до слова в строке */
+@media (max-width: 599px) {
+	:where(.prose table:not([class])) td:last-child { min-width: 20ch; }
+}
+:where(.prose table:not([class])) th {
+	font: var(--md-sys-typescale-title-small);
+	color: var(--md-sys-color-on-surface-variant);
+}
+:where(.prose table:not([class])) th:not([align]) { text-align: start; }
+
+/* --- выноски: div или blockquote с классом; заголовок — первый абзац с классом title --- */
+.prose :is(.note, .tip, .important, .warning, .caution) {
+	--_bg: var(--md-sys-color-info-container);
+	--_fg: var(--md-sys-color-on-info-container);
+
+	padding: 16px;
+	border: 0;
+	border-radius: var(--md-sys-shape-corner-medium);
+	color: var(--_fg);
+	/* вполовину тише контейнера роли: выноска — большое пятно рядом с текстом */
+	background: color-mix(in srgb, var(--_bg) 55%, var(--md-sys-color-surface));
+}
+.prose .tip {
+	--_bg: var(--md-sys-color-success-container);
+	--_fg: var(--md-sys-color-on-success-container);
+}
+.prose .important {
+	--_bg: var(--md-sys-color-primary-container);
+	--_fg: var(--md-sys-color-on-primary-container);
+}
+.prose .warning {
+	--_bg: var(--md-sys-color-warning-container);
+	--_fg: var(--md-sys-color-on-warning-container);
+}
+.prose .caution {
+	--_bg: var(--md-sys-color-error-container);
+	--_fg: var(--md-sys-color-on-error-container);
+}
+.prose :is(.note, .tip, .important, .warning, .caution) > .title {
+	margin-bottom: 4px;
+	font: var(--md-sys-typescale-title-medium);
+	letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+}
+.prose :is(.note, .tip, .important, .warning, .caution) a:not([class]) { color: inherit; }
+
+/* --- сноски --- */
+:where(.prose) .footnotes {
+	margin-top: 40px;
+	padding-top: 16px;
+	border-top: 1px solid var(--md-sys-color-outline-variant);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	color: var(--md-sys-color-on-surface-variant);
+}
