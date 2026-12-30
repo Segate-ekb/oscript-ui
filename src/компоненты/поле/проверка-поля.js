@@ -55,16 +55,26 @@
 		return found ? found[1] : '';
 	}
 
-	// Пояснение не стирается, а прячется: ссылка на него остаётся, и скринридер прочтёт оба текста.
-	function describe(face, id) {
-		var ids = [id].concat((face.getAttribute('aria-describedby') || '').split(' ')).filter(function (one) {
-			return one && document.getElementById(one);
+	// Отказ слышен там же, где виден: id — его строка, пусто — отказа нет. У поля-списка об этом
+	// знают оба ввода: строка набора берёт связи у настоящего. Пояснение не стирается, а прячется:
+	// ссылка на него остаётся, и скринридер прочтёт оба текста.
+	function describe(input, id) {
+		new Set([input, faceOf(input)]).forEach(function (one) {
+			var ids = (one.getAttribute('aria-describedby') || '').split(' ').filter(function (other) {
+				return other && other !== id && document.getElementById(other);
+			});
+			if (id) {
+				ids.unshift(id);
+				one.setAttribute('aria-invalid', 'true');
+			} else {
+				one.removeAttribute('aria-invalid');
+			}
+			if (ids.length) {
+				one.setAttribute('aria-describedby', ids.join(' '));
+			} else {
+				one.removeAttribute('aria-describedby');
+			}
 		});
-		if (ids.length) {
-			face.setAttribute('aria-describedby', ids.join(' '));
-		} else {
-			face.removeAttribute('aria-describedby');
-		}
 	}
 
 	// Знак ошибки в конце поля — тот же, что печатает сервер; место занято — не нужен.
@@ -128,7 +138,6 @@
 
 	function showError(input) {
 		var host = hostOf(input);
-		var face = faceOf(input);
 		var reason = reasonOf(input);
 		var text = input.getAttribute('data-field-error-' + reason) || input.validationMessage;
 		var error = host.querySelector('[data-field-error]');
@@ -151,8 +160,7 @@
 			}
 			addSign(input);
 			host.classList.add(blockOf(input) + '--error');
-			face.setAttribute('aria-invalid', 'true');
-			describe(face, error.id);
+			describe(input, error.id);
 		}
 		error.setAttribute('data-field-error', reason);
 		if (error.textContent !== text) {
@@ -162,7 +170,6 @@
 
 	function clearError(input) {
 		var host = hostOf(input);
-		var face = faceOf(input);
 		var error = host.querySelector('[data-field-error]');
 		var note = noteOf(input);
 		var notes = partOf(host, 'field__notes');
@@ -180,8 +187,7 @@
 		}
 		removeSign(input);
 		host.classList.remove(blockOf(input) + '--error');
-		face.removeAttribute('aria-invalid');
-		describe(face, '');
+		describe(input, '');
 	}
 
 	document.addEventListener('invalid', function (event) {
@@ -235,6 +241,7 @@
 		var value = input.value;
 		checks.set(input, state);
 		clearTimeout(state.timer);
+		state.typed = value;
 		refuse(input, state.value === value ? state.refusal : '');
 		if (!value || state.value === value || state.pending === value) {
 			return;
@@ -289,7 +296,7 @@
 		});
 	}
 
-	// Прежний ответ сервера больше ничего не держит: форму сбросили либо страницу обновили на месте.
+	// Прежний ответ сервера больше ничего не держит: форму сбросили либо значение сменил сервер.
 	function forget(input) {
 		if (input.hasAttribute('data-field-check')) {
 			clearTimeout((checks.get(input) || {}).timer);
@@ -307,10 +314,43 @@
 		});
 	});
 
-	document.addEventListener('kit:update', function () {
-		document.querySelectorAll('[data-field-check]').forEach(function (input) {
-			if (!hasError(input)) {
-				forget(input);
+	// Форма ушла — отказ браузера своё сказал: в ответе будет отказ сервера либо ничего.
+	document.addEventListener('submit', function (event) {
+		Array.from(event.target.elements).filter(isOwn).forEach(function (input) {
+			if (hostOf(input).querySelector('[data-field-error]')) {
+				clearError(input);
+			}
+		});
+	});
+
+	// Страницу обновили на месте. Вопрос серверу и отказ живут, пока в поле то значение, о котором
+	// они: сервер мог поставить другое, а мог напечатать прежний отказ там, где его уже исправляют.
+	function revise(input, refused) {
+		var error = hostOf(input).querySelector('[data-field-error]');
+		var state = checks.get(input);
+		if (state && state.typed !== input.value) {
+			forget(input);
+		} else if (state && !state.refusal) {
+			state.value = null; // было свободно — а теперь, может быть, уже нет
+		}
+		if (error && error.getAttribute('data-field-error') === reasonOf(input)) {
+			describe(input, error.id);
+		} else if (error || (hasError(input) && !refused && isChanged(input))) {
+			clearError(input);
+		}
+	}
+
+	// Значение не то, что напечатал сервер. У выбора и файла напечатанного значения нет.
+	function isChanged(input) {
+		return isCheckbox(input) ? input.checked !== input.defaultChecked
+			: 'defaultValue' in input && !input.files && input.value !== input.defaultValue;
+	}
+
+	document.addEventListener('kit:update', function (event) {
+		var refused = event.detail && event.detail.refused;
+		document.querySelectorAll('input, select, textarea').forEach(function (input) {
+			if (isOwn(input)) {
+				revise(input, refused && input.form === refused);
 			}
 		});
 	});

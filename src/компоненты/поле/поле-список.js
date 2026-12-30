@@ -83,6 +83,33 @@
 		sync(input);
 	}
 
+	// Строка набора говорит за спрятанный ввод: его подпись, пояснение, ошибка — у неё. Сервер мог
+	// напечатать их заново, и номера в id сдвинулись, — поэтому связи ставятся при каждом включении.
+	function tie(input) {
+		var draft = draftOf(input);
+		var status = input.parentElement.querySelector('[data-field-status]');
+		var label = input.labels[0]; // подпись, уже отданная строке набора, здесь не видна
+		status.id = input.id + '-status';
+		draft.id = input.id + '-draft';
+		if (label) {
+			label.htmlFor = draft.id;
+		}
+		draft.setAttribute('aria-describedby',
+			[status.id, input.getAttribute('aria-describedby')].filter(Boolean).join(' '));
+		['aria-invalid', 'list', 'inputmode', 'autocapitalize'].forEach(function (attribute) {
+			if (input.hasAttribute(attribute)) {
+				draft.setAttribute(attribute, input.getAttribute(attribute));
+			} else {
+				draft.removeAttribute(attribute);
+			}
+		});
+		if (input.required) {
+			draft.setAttribute('aria-required', 'true');
+		} else {
+			draft.removeAttribute('aria-required');
+		}
+	}
+
 	function build(input) {
 		var area = document.createElement('span');
 		var list = document.createElement('span');
@@ -90,6 +117,7 @@
 		var status = document.createElement('span');
 		var label = input.labels[0];
 		var name = label ? label.textContent : input.getAttribute('aria-label');
+		var focused = document.activeElement === input; // окно, напечатанное открытым, уже отдало ему фокус
 
 		list.className = 'field__chip-list';
 		list.setAttribute('role', 'list');
@@ -97,25 +125,10 @@
 		status.className = 'visually-hidden';
 		status.setAttribute('role', 'status');
 		status.setAttribute('data-field-status', '');
-		status.id = input.id + '-status';
 
 		draft.className = 'field__input';
-		draft.id = input.id + '-draft';
 		draft.autocomplete = 'off';
 		draft.setAttribute('data-field-draft', '');
-		draft.setAttribute('aria-describedby',
-			[status.id, input.getAttribute('aria-describedby')].filter(Boolean).join(' '));
-		['aria-invalid', 'list', 'inputmode', 'autocapitalize'].forEach(function (attribute) {
-			if (input.hasAttribute(attribute)) {
-				draft.setAttribute(attribute, input.getAttribute(attribute));
-			}
-		});
-		if (input.required) {
-			draft.setAttribute('aria-required', 'true');
-		}
-		if (label) {
-			label.htmlFor = draft.id;
-		}
 		if (name) {
 			list.setAttribute('aria-label', name);
 			if (!label) {
@@ -127,15 +140,33 @@
 		area.append(list, draft, status);
 		input.before(area);
 		input.hidden = true;
+		tie(input);
+		if (focused) {
+			draft.focus();
+		}
+	}
+
+	// Поле закрыли для правки: снова обычная строка.
+	function dismantle(input) {
+		var label = draftOf(input).labels[0];
+		if (label) {
+			label.htmlFor = input.id;
+		}
+		draftOf(input).parentElement.remove();
+		input.hidden = false;
 	}
 
 	function enable() {
 		document.querySelectorAll('[data-field-list]').forEach(function (input) {
 			var draft = draftOf(input);
 			if (input.disabled || input.readOnly) {
+				if (draft) {
+					dismantle(input);
+				}
 				return; // строки хватает: менять в ней нечего
 			}
 			if (draft && input.hidden) {
+				tie(input);
 				// включено; строку могли заменить на месте — тогда плашки рисуются заново
 				if (valueOf(input) !== split(input.value).join(', ')) {
 					draw(input);

@@ -249,12 +249,19 @@
 		live.remove();
 	}
 
+	// Ошибку у поля человек мог уже снять правкой, а сервер напечатал её снова — точно такой же:
+	// в листах отличия нет, на экране есть.
+	function isErased(name, to, live) {
+		return name === 'class' ? /--error( |$)/.test(to)
+			: /^aria-(invalid|describedby)$/.test(name) && live.getAttribute(name) !== to;
+	}
+
 	function setAttributes(a, b, live) {
 		var names = new Set(a.getAttributeNames().concat(b.getAttributeNames()));
 		names.forEach(function (name) {
 			var from = a.getAttribute(name);
 			var to = b.getAttribute(name);
-			if (from === to || (name === 'open' && live.nodeName === 'DIALOG')) {
+			if ((from === to && !isErased(name, to, live)) || (name === 'open' && live.nodeName === 'DIALOG')) {
 				return; // открытые окна — в settleDialogs
 			}
 			if (name === 'class') { // классы, которые поставил скрипт, остаются
