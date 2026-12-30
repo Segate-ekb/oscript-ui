@@ -1,18 +1,33 @@
-/* Переключатель темы. Material 3, icon button: круг 40, значок 24, цель нажатия 48. */
+/* Переключатель темы. Material 3, icon button: круг 40, значок 24, цель нажатия 48: вокруг
+ * круга — невидимое поле 4.
+ *   .theme-toggle { --theme-toggle-size: 32px; --theme-toggle-icon: 20px; } */
 
 .theme-toggle {
+	--theme-toggle-size: 40px;
+	--theme-toggle-icon: var(--icon-size, 24px);
 	--_fg: var(--md-sys-color-on-surface-variant);
 
 	display: inline-grid;
 	flex: none;
 	place-items: center;
-	width: 48px;
-	height: 48px;
+	width: calc(var(--theme-toggle-size) + 8px);
+	height: calc(var(--theme-toggle-size) + 8px);
 	padding: 0;
+	overflow: visible;
 	border: 4px solid transparent;
 	border-radius: var(--md-sys-shape-corner-full);
 	background-clip: padding-box;
 }
+
+/* Цель нажатия 48 вокруг круга поменьше: невидима и места не занимает. */
+.theme-toggle::after {
+	content: "";
+	position: absolute;
+	inset: min(0px, (var(--theme-toggle-size) - 48px) / 2);
+}
+
+.theme-toggle__light,
+.theme-toggle__dark { width: var(--theme-toggle-icon); height: var(--theme-toggle-icon); }
 
 /* Значок называет текущую схему: солнце в светлой, луна в тёмной. */
 .theme-toggle__dark { display: none; }
