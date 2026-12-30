@@ -1,0 +1,74 @@
+/* Карточка. Material 3: форма medium (12), поля 16; elevated — surface-container-low
+ * и тень уровня 1, filled — surface-container-highest, outlined — контур outline-variant.
+ *   .card { --card-shape: var(--md-sys-shape-corner-large); --card-padding: 24px; } */
+
+.card {
+	--card-shape: var(--md-sys-shape-corner-medium);
+	--card-padding: 16px;
+	--_bg: var(--md-sys-color-surface-container-low);
+	--_fg: var(--md-sys-color-on-surface);
+
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	overflow: hidden;
+	border-radius: var(--card-shape);
+	color: var(--_fg);
+	background-color: var(--_bg);
+	text-decoration: none;
+}
+
+.card--elevated { box-shadow: var(--md-sys-elevation-level1); }
+.card--filled { --_bg: var(--md-sys-color-surface-container-highest); }
+.card--outlined {
+	--_bg: var(--md-sys-color-surface);
+	border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* Карточка-ссылка поднимается под указателем. */
+a.card--elevated:hover { box-shadow: var(--md-sys-elevation-level2); }
+a.card--filled:hover,
+a.card--outlined:hover { box-shadow: var(--md-sys-elevation-level1); }
+
+.card__media {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.card__header { padding: var(--card-padding) var(--card-padding) 0; }
+.card__header:last-child { padding-bottom: var(--card-padding); }
+
+.card__headline {
+	margin: 0;
+	font: var(--md-sys-typescale-title-large);
+	letter-spacing: var(--md-sys-typescale-title-large-tracking);
+	overflow-wrap: anywhere;
+}
+
+.card__subhead {
+	margin: 4px 0 0;
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+.card__body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	flex: 1;
+	padding: var(--card-padding);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+
+.card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 0 var(--card-padding) var(--card-padding);
+}
+.card__header + .card__actions { padding-top: var(--card-padding); }

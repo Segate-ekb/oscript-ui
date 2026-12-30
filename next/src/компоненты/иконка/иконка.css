@@ -1,0 +1,15 @@
+/* Иконка: строчный svg, красится цветом текста. Размер — переменной --icon-size. */
+
+.icon {
+	display: inline-block;
+	flex: none;
+	width: var(--icon-size, 24px);
+	height: var(--icon-size, 24px);
+	fill: currentColor;
+	vertical-align: middle;
+}
+
+.icon--18 { --icon-size: 18px; }
+.icon--20 { --icon-size: 20px; }
+.icon--40 { --icon-size: 40px; }
+.icon--48 { --icon-size: 48px; }

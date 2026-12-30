@@ -1,0 +1,66 @@
+/* Раскладка: ряд, столбец, сетка, контейнер. У узлов кита нет внешних отступов —
+ * расстояния между ними задают эти четыре. */
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	min-width: 0;
+}
+.row--nowrap { flex-wrap: nowrap; }
+
+.stack {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-cell, 280px), 100%), 1fr));
+	min-width: 0;
+}
+.grid--2, .grid--3, .grid--4, .grid--5, .grid--6 { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) {
+	.grid--2, .grid--3, .grid--4, .grid--5, .grid--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 840px) {
+	.grid--3, .grid--5, .grid--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+	.grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+	.grid--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+.container {
+	width: 100%;
+	max-width: var(--kit-content-width);
+	margin-inline: auto;
+	padding-inline: var(--kit-space-4);
+}
+@media (min-width: 600px) { .container { padding-inline: var(--kit-space-5); } }
+.container--small { max-width: 600px; }
+.container--medium { max-width: 840px; }
+.container--full { max-width: none; }
+
+/* Зазор между детьми ряда, столбца и сетки: шаг сетки отступов. */
+.gap-0 { gap: 0; }
+.gap-1 { gap: var(--kit-space-1); }
+.gap-2 { gap: var(--kit-space-2); }
+.gap-3 { gap: var(--kit-space-3); }
+.gap-4 { gap: var(--kit-space-4); }
+.gap-5 { gap: var(--kit-space-5); }
+.gap-6 { gap: var(--kit-space-6); }
+.gap-7 { gap: var(--kit-space-7); }
+.gap-8 { gap: var(--kit-space-8); }
+
+.align-start { align-items: flex-start; }
+.align-center { align-items: center; }
+.align-end { align-items: flex-end; }
+.align-stretch { align-items: stretch; }
+.align-baseline { align-items: baseline; }
+
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }

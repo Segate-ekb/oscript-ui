@@ -1,0 +1,215 @@
+/* Поле ввода. Material 3: высота 56, подпись body-large опускается на место значения
+ * в пустом поле и поднимается (body-small) при фокусе и при значении — правилом
+ * :placeholder-shown, без скрипта. Этими же классами рисуется список выбора (Кит.Выбор).
+ *   .field { --field-height: 48px; --field-shape: var(--md-sys-shape-corner-small); } */
+
+.field {
+	--field-height: 56px;
+	--field-shape: var(--md-sys-shape-corner-extra-small);
+	--_accent: var(--md-sys-color-primary);
+	--_line: var(--md-sys-color-outline);
+	--_label: var(--md-sys-color-on-surface-variant);
+	--_label-left: 16px;
+
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.field__box {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: var(--field-height);
+	padding: 0 16px;
+	border-radius: var(--field-shape);
+	color: var(--md-sys-color-on-surface);
+	cursor: text;
+}
+
+.field__input {
+	flex: 1;
+	min-width: 0;
+	align-self: stretch;
+	margin: 0;
+	padding: 16px 0;
+	border: 0;
+	outline: 0;
+	background: none;
+	color: inherit;
+	font: var(--md-sys-typescale-body-large);
+	letter-spacing: var(--md-sys-typescale-body-large-tracking);
+	caret-color: var(--_accent);
+}
+.field__input::placeholder { color: var(--md-sys-color-on-surface-variant); opacity: 1; }
+textarea.field__input { resize: vertical; min-height: var(--field-height); }
+select.field__input { appearance: none; cursor: pointer; }
+
+.field__icon { color: var(--md-sys-color-on-surface-variant); }
+.field--leading { --_label-left: 52px; }
+.field--leading .field__box { padding-left: 12px; }
+.field__icon--trailing { margin-right: -4px; pointer-events: none; }
+
+.field__affix {
+	font: var(--md-sys-typescale-body-large);
+	color: var(--md-sys-color-on-surface-variant);
+	white-space: nowrap;
+}
+
+/* Подпись: лежит на месте значения, пока поле пусто и не в фокусе. */
+.field__label {
+	position: absolute;
+	top: calc(var(--field-height) / 2);
+	left: var(--_label-left);
+	max-width: calc(100% - var(--_label-left) - 16px);
+	overflow: hidden;
+	color: var(--_label);
+	font: var(--md-sys-typescale-body-large);
+	letter-spacing: var(--md-sys-typescale-body-large-tracking);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	transform: translateY(-50%);
+	pointer-events: none;
+	transition: top var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+		left var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+		font-size var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+		color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+/* Подпись наверху: фокус, значение либо класс field--floated от сервера. */
+.field__input:focus ~ .field__label,
+.field__input:not(:placeholder-shown) ~ .field__label,
+.field__input:autofill ~ .field__label,
+.field--floated .field__label {
+	font: var(--md-sys-typescale-body-small);
+	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+.field__input:focus ~ .field__label { color: var(--_accent); }
+
+/* --- outlined: контур — fieldset, вырез под подпись — его легенда --- */
+
+.field__outline {
+	position: absolute;
+	inset: -5px 0 0;
+	min-width: 0;
+	margin: 0;
+	padding: 0 12px;
+	overflow: hidden;
+	border: 1px solid var(--_line);
+	border-radius: inherit;
+	pointer-events: none;
+}
+.field__notch {
+	display: block;
+	width: auto;
+	max-width: .01px;
+	height: 11px;
+	padding: 0;
+	overflow: hidden;
+	font: var(--md-sys-typescale-body-small);
+	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+	white-space: nowrap;
+	visibility: hidden;
+	transition: max-width var(--md-sys-motion-duration-short1) var(--md-sys-motion-easing-standard);
+}
+.field__notch > span { display: inline-block; padding: 0 4px; }
+
+.field--outlined .field__input:focus ~ .field__label,
+.field--outlined .field__input:not(:placeholder-shown) ~ .field__label,
+.field--outlined .field__input:autofill ~ .field__label,
+.field--outlined.field--floated .field__label {
+	top: 0;
+	left: 16px;
+	max-width: calc(100% - 32px);
+}
+.field--outlined .field__input:focus ~ .field__outline .field__notch,
+.field--outlined .field__input:not(:placeholder-shown) ~ .field__outline .field__notch,
+.field--outlined .field__input:autofill ~ .field__outline .field__notch,
+.field--outlined.field--floated .field__notch {
+	max-width: 100%;
+	transition-duration: var(--md-sys-motion-duration-short2);
+}
+
+.field--outlined .field__box:hover .field__outline { border-color: var(--md-sys-color-on-surface); }
+.field--outlined .field__input:focus ~ .field__outline {
+	border-width: 2px;
+	border-color: var(--_accent);
+	padding: 0 11px;
+}
+
+/* --- filled: заливка, верхние углы скруглены, снизу черта-индикатор --- */
+
+.field--filled .field__box {
+	border-radius: var(--field-shape) var(--field-shape) 0 0;
+	background-color: var(--md-sys-color-surface-container-highest);
+}
+.field--filled .field__box:hover {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--kit-state-hover),
+		var(--md-sys-color-surface-container-highest));
+}
+.field--filled .field__box::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0;
+	border-bottom: 1px solid var(--md-sys-color-on-surface-variant);
+	pointer-events: none;
+}
+.field--filled .field__box:focus-within::after { border-bottom: 2px solid var(--_accent); }
+.field--filled .field__box:has(.field__label) .field__input { padding: 24px 0 8px; }
+.field--filled .field__input:focus ~ .field__label,
+.field--filled .field__input:not(:placeholder-shown) ~ .field__label,
+.field--filled .field__input:autofill ~ .field__label,
+.field--filled.field--floated .field__label { top: 16px; }
+
+/* --- многострочное --- */
+
+.field--textarea .field__box { align-items: flex-start; }
+.field--textarea .field__icon,
+.field--textarea .field__affix { margin-top: 16px; }
+.field--textarea .field__label { top: 28px; }
+
+/* --- под полем: пояснение или ошибка и счётчик знаков --- */
+
+.field__notes {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 0 16px;
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-body-small);
+	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+.field__note { min-width: 0; overflow-wrap: anywhere; }
+.field__counter { flex: none; margin-left: auto; }
+/* Счётчик считает скрипт: без скрипта он показывал бы число на момент загрузки. */
+@media (scripting: none) { .field__counter { display: none; } }
+
+/* --- ошибка --- */
+
+.field--error {
+	--_accent: var(--md-sys-color-error);
+	--_line: var(--md-sys-color-error);
+	--_label: var(--md-sys-color-error);
+}
+.field--error .field__notes { color: var(--md-sys-color-error); }
+.field--error .field__icon--trailing { color: var(--md-sys-color-error); }
+.field--error.field--outlined .field__box:hover .field__outline { border-color: var(--md-sys-color-on-error-container); }
+.field--error.field--filled .field__box::after { border-bottom-color: var(--md-sys-color-error); }
+
+/* --- отключено --- */
+
+.field:has(.field__input:disabled) {
+	--_line: var(--kit-color-disabled-container);
+	--_label: var(--kit-color-disabled-content);
+	pointer-events: none;
+}
+.field:has(.field__input:disabled) .field__box,
+.field:has(.field__input:disabled) .field__icon,
+.field:has(.field__input:disabled) .field__affix,
+.field:has(.field__input:disabled) .field__notes { color: var(--kit-color-disabled-content); }
+.field--filled:has(.field__input:disabled) .field__box {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
+}
+.field--filled:has(.field__input:disabled) .field__box::after { border-bottom-color: var(--kit-color-disabled-content); }

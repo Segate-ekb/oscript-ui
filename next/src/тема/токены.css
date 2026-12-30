@@ -1,0 +1,138 @@
+/* Токены Material 3, которые от акцента не зависят: шрифт, формы, тени, состояния,
+ * движение. Роли цвета (--md-sys-color-*) печатает тема (КитТема).
+ *
+ * Имена --md-sys-* и --md-ref-* — как в спецификации m3.material.io. Токены, которых
+ * в спецификации нет, названы --kit-*.
+ *
+ * Любой токен приложение меняет у себя: правило вне слоёв кита побеждает его без !important.
+ *   :root { --md-sys-shape-corner-medium: 6px; --md-ref-typeface-plain: Inter, sans-serif; }
+ */
+
+:root {
+	/* Схема: light-dark() в ролях цвета берёт половину по color-scheme элемента */
+	color-scheme: light dark;
+
+	/* --- шрифт --- */
+	--md-ref-typeface-brand: Roboto, "Roboto Flex", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+	--md-ref-typeface-plain: Roboto, "Roboto Flex", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+	--md-ref-typeface-mono: "Roboto Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	/* Шкала: пятнадцать стилей. Токен стиля — вся запись font; трекинг — отдельным токеном.
+	   font: var(--md-sys-typescale-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); */
+	--md-sys-typescale-display-large: 400 3.5625rem/4rem var(--md-ref-typeface-brand);
+	--md-sys-typescale-display-large-tracking: -0.25px;
+	--md-sys-typescale-display-medium: 400 2.8125rem/3.25rem var(--md-ref-typeface-brand);
+	--md-sys-typescale-display-medium-tracking: 0px;
+	--md-sys-typescale-display-small: 400 2.25rem/2.75rem var(--md-ref-typeface-brand);
+	--md-sys-typescale-display-small-tracking: 0px;
+	--md-sys-typescale-headline-large: 400 2rem/2.5rem var(--md-ref-typeface-brand);
+	--md-sys-typescale-headline-large-tracking: 0px;
+	--md-sys-typescale-headline-medium: 400 1.75rem/2.25rem var(--md-ref-typeface-brand);
+	--md-sys-typescale-headline-medium-tracking: 0px;
+	--md-sys-typescale-headline-small: 400 1.5rem/2rem var(--md-ref-typeface-brand);
+	--md-sys-typescale-headline-small-tracking: 0px;
+	--md-sys-typescale-title-large: 400 1.375rem/1.75rem var(--md-ref-typeface-brand);
+	--md-sys-typescale-title-large-tracking: 0px;
+	--md-sys-typescale-title-medium: 500 1rem/1.5rem var(--md-ref-typeface-plain);
+	--md-sys-typescale-title-medium-tracking: 0.15px;
+	--md-sys-typescale-title-small: 500 0.875rem/1.25rem var(--md-ref-typeface-plain);
+	--md-sys-typescale-title-small-tracking: 0.1px;
+	--md-sys-typescale-body-large: 400 1rem/1.5rem var(--md-ref-typeface-plain);
+	--md-sys-typescale-body-large-tracking: 0.5px;
+	--md-sys-typescale-body-medium: 400 0.875rem/1.25rem var(--md-ref-typeface-plain);
+	--md-sys-typescale-body-medium-tracking: 0.25px;
+	--md-sys-typescale-body-small: 400 0.75rem/1rem var(--md-ref-typeface-plain);
+	--md-sys-typescale-body-small-tracking: 0.4px;
+	--md-sys-typescale-label-large: 500 0.875rem/1.25rem var(--md-ref-typeface-plain);
+	--md-sys-typescale-label-large-tracking: 0.1px;
+	--md-sys-typescale-label-medium: 500 0.75rem/1rem var(--md-ref-typeface-plain);
+	--md-sys-typescale-label-medium-tracking: 0.5px;
+	--md-sys-typescale-label-small: 500 0.6875rem/1rem var(--md-ref-typeface-plain);
+	--md-sys-typescale-label-small-tracking: 0.5px;
+
+	/* --- формы: шкала скруглений; --kit-shape-scale умножает всё, кроме none и full --- */
+	--kit-shape-scale: 1;
+	--md-sys-shape-corner-none: 0px;
+	--md-sys-shape-corner-extra-small: calc(4px * var(--kit-shape-scale));
+	--md-sys-shape-corner-small: calc(8px * var(--kit-shape-scale));
+	--md-sys-shape-corner-medium: calc(12px * var(--kit-shape-scale));
+	--md-sys-shape-corner-large: calc(16px * var(--kit-shape-scale));
+	--md-sys-shape-corner-large-increased: calc(20px * var(--kit-shape-scale));
+	--md-sys-shape-corner-extra-large: calc(28px * var(--kit-shape-scale));
+	--md-sys-shape-corner-extra-large-increased: calc(32px * var(--kit-shape-scale));
+	--md-sys-shape-corner-full: 9999px;
+
+	/* --- возвышение: тень из двух слоёв, ключевой и рассеянной --- */
+	--md-sys-elevation-level0: none;
+	--md-sys-elevation-level1: 0 1px 2px 0 rgb(0 0 0 / .3), 0 1px 3px 1px rgb(0 0 0 / .15);
+	--md-sys-elevation-level2: 0 1px 2px 0 rgb(0 0 0 / .3), 0 2px 6px 2px rgb(0 0 0 / .15);
+	--md-sys-elevation-level3: 0 1px 3px 0 rgb(0 0 0 / .3), 0 4px 8px 3px rgb(0 0 0 / .15);
+	--md-sys-elevation-level4: 0 2px 3px 0 rgb(0 0 0 / .3), 0 6px 10px 4px rgb(0 0 0 / .15);
+	--md-sys-elevation-level5: 0 4px 4px 0 rgb(0 0 0 / .3), 0 8px 12px 6px rgb(0 0 0 / .15);
+
+	/* --- слои состояний: содержимое поверх контейнера с этой прозрачностью.
+	   --kit-state-* — те же доли процентами, в которых их принимает color-mix() --- */
+	--md-sys-state-hover-state-layer-opacity: 0.08;
+	--md-sys-state-focus-state-layer-opacity: 0.1;
+	--md-sys-state-pressed-state-layer-opacity: 0.1;
+	--md-sys-state-dragged-state-layer-opacity: 0.16;
+	--kit-state-hover: 8%;
+	--kit-state-focus: 10%;
+	--kit-state-pressed: 10%;
+	--kit-state-dragged: 16%;
+	--kit-state-disabled-container: 12%;
+	--kit-state-disabled-content: 38%;
+
+	/* --- движение: кривые и длительности --- */
+	--md-sys-motion-easing-standard: cubic-bezier(.2, 0, 0, 1);
+	--md-sys-motion-easing-standard-accelerate: cubic-bezier(.3, 0, 1, 1);
+	--md-sys-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+	--md-sys-motion-easing-emphasized: cubic-bezier(.2, 0, 0, 1);
+	--md-sys-motion-easing-emphasized-accelerate: cubic-bezier(.3, 0, .8, .15);
+	--md-sys-motion-easing-emphasized-decelerate: cubic-bezier(.05, .7, .1, 1);
+	--md-sys-motion-easing-linear: cubic-bezier(0, 0, 1, 1);
+	--md-sys-motion-duration-short1: 50ms;
+	--md-sys-motion-duration-short2: 100ms;
+	--md-sys-motion-duration-short3: 150ms;
+	--md-sys-motion-duration-short4: 200ms;
+	--md-sys-motion-duration-medium1: 250ms;
+	--md-sys-motion-duration-medium2: 300ms;
+	--md-sys-motion-duration-medium3: 350ms;
+	--md-sys-motion-duration-medium4: 400ms;
+	--md-sys-motion-duration-long1: 450ms;
+	--md-sys-motion-duration-long2: 500ms;
+	--md-sys-motion-duration-long3: 550ms;
+	--md-sys-motion-duration-long4: 600ms;
+
+	/* --- шаги отступов: сетка 4dp --- */
+	--kit-space-1: 4px;
+	--kit-space-2: 8px;
+	--kit-space-3: 12px;
+	--kit-space-4: 16px;
+	--kit-space-5: 24px;
+	--kit-space-6: 32px;
+	--kit-space-7: 48px;
+	--kit-space-8: 64px;
+
+	/* --- раскладка: ширина колонки содержимого и точки перелома окна Material 3 ---
+	   compact < 600px ≤ medium < 840px ≤ expanded < 1200px ≤ large. В @media переменные
+	   не работают, поэтому числа 600, 840 и 1200 в листах компонентов пишутся явно. */
+	--kit-content-width: 1200px;
+
+	/* --- слои: что поверх чего. Диалоги, меню и подсказки живут в верхнем слое браузера
+	   (<dialog>, popover) и z-index не просят; он нужен только прилипшим частям каркаса. --- */
+	--kit-z-raised: 1;
+	--kit-z-bar: 10;
+	--kit-z-drawer: 20;
+	--kit-z-snackbar: 30;
+}
+
+/* Тема части страницы: data-theme на любом элементе переключает схему его поддерева. */
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+	/* Отключённое состояние: содержимое 38 % и контейнер 12 % цвета on-surface. */
+	--kit-color-disabled-content: color-mix(in srgb, var(--md-sys-color-on-surface) var(--kit-state-disabled-content), transparent);
+	--kit-color-disabled-container: color-mix(in srgb, var(--md-sys-color-on-surface) var(--kit-state-disabled-container), transparent);
+}

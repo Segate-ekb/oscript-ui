@@ -1,0 +1,106 @@
+/* Основа: сброс и то, что нужно странице до первого компонента — текст, ссылка, фокус. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+	margin: 0;
+	font: var(--md-sys-typescale-body-large);
+	letter-spacing: var(--md-sys-typescale-body-large-tracking);
+	color: var(--md-sys-color-on-surface);
+	background: var(--md-sys-color-surface);
+	-webkit-font-smoothing: antialiased;
+	-webkit-tap-highlight-color: transparent;
+}
+
+a { color: var(--md-sys-color-primary); }
+
+img, svg, video { max-width: 100%; }
+
+button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+
+[hidden] { display: none !important; }
+
+/* Индикатор фокуса Material: обводка 3px цветом secondary с зазором; идёт по форме элемента. */
+:focus-visible {
+	outline: 3px solid var(--md-sys-color-secondary);
+	outline-offset: 2px;
+}
+
+::selection {
+	color: var(--md-sys-color-on-primary-container);
+	background: var(--md-sys-color-primary-container);
+}
+
+/* Текст только для скринридера. */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Стили шкалы шрифта Material 3 классом: слово .Стиль("title-large") у текстовых узлов. */
+.type-display-large { font: var(--md-sys-typescale-display-large); letter-spacing: var(--md-sys-typescale-display-large-tracking); }
+.type-display-medium { font: var(--md-sys-typescale-display-medium); letter-spacing: var(--md-sys-typescale-display-medium-tracking); }
+.type-display-small { font: var(--md-sys-typescale-display-small); letter-spacing: var(--md-sys-typescale-display-small-tracking); }
+.type-headline-large { font: var(--md-sys-typescale-headline-large); letter-spacing: var(--md-sys-typescale-headline-large-tracking); }
+.type-headline-medium { font: var(--md-sys-typescale-headline-medium); letter-spacing: var(--md-sys-typescale-headline-medium-tracking); }
+.type-headline-small { font: var(--md-sys-typescale-headline-small); letter-spacing: var(--md-sys-typescale-headline-small-tracking); }
+.type-title-large { font: var(--md-sys-typescale-title-large); letter-spacing: var(--md-sys-typescale-title-large-tracking); }
+.type-title-medium { font: var(--md-sys-typescale-title-medium); letter-spacing: var(--md-sys-typescale-title-medium-tracking); }
+.type-title-small { font: var(--md-sys-typescale-title-small); letter-spacing: var(--md-sys-typescale-title-small-tracking); }
+.type-body-large { font: var(--md-sys-typescale-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
+.type-body-medium { font: var(--md-sys-typescale-body-medium); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
+.type-body-small { font: var(--md-sys-typescale-body-small); letter-spacing: var(--md-sys-typescale-body-small-tracking); }
+.type-label-large { font: var(--md-sys-typescale-label-large); letter-spacing: var(--md-sys-typescale-label-large-tracking); }
+.type-label-medium { font: var(--md-sys-typescale-label-medium); letter-spacing: var(--md-sys-typescale-label-medium-tracking); }
+.type-label-small { font: var(--md-sys-typescale-label-small); letter-spacing: var(--md-sys-typescale-label-small-tracking); }
+
+/* Интерактивная поверхность — всё, что нажимается: кнопка, чип, пункт списка, вкладка.
+   Компонент ставит на тег атрибут data-ripple и задаёт два цвета: --_bg (контейнер)
+   и --_fg (содержимое). Остальное общее и живёт здесь: слой состояния (наведение, фокус,
+   нажатие подмешивают содержимое в контейнер), отключённое состояние и рябь.
+   Свои color и background-color такой компонент не пишет. Отключённое состояние —
+   в состояния.css: оно общее и перекрывает правила компонентов. */
+[data-ripple] {
+	--_layer: 0%;
+	position: relative;
+	overflow: hidden;
+	color: var(--_fg, currentColor);
+	background-color: color-mix(in srgb, var(--_fg, currentColor) var(--_layer), var(--_bg, transparent));
+	cursor: pointer;
+	user-select: none;
+	transition: background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+		box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+[data-ripple]:hover { --_layer: var(--kit-state-hover); }
+[data-ripple]:focus-visible { --_layer: var(--kit-state-focus); }
+[data-ripple]:active { --_layer: var(--kit-state-pressed); }
+/* Рябь: круг от точки нажатия. Сам круг ставит скрипт (рябь.js); без скрипта остаётся
+   слой состояния. */
+.ripple {
+	position: absolute;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: var(--md-sys-state-pressed-state-layer-opacity);
+	transform: scale(0);
+	pointer-events: none;
+	animation: ripple-grow var(--md-sys-motion-duration-long1) var(--md-sys-motion-easing-standard) forwards;
+}
+.ripple--out {
+	opacity: 0;
+	transition: opacity var(--md-sys-motion-duration-medium1) linear;
+}
+@keyframes ripple-grow { to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 1ms !important;
+		transition-duration: 1ms !important;
+		scroll-behavior: auto !important;
+	}
+}

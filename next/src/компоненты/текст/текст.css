@@ -1,0 +1,16 @@
+/* Текст: абзац, надпись, заголовок и ссылка. Отступов нет — их задаёт раскладка. */
+
+.text {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+.text--muted { color: var(--md-sys-color-on-surface-variant); }
+
+.link {
+	color: var(--md-sys-color-primary);
+	text-decoration: underline;
+	text-decoration-thickness: from-font;
+	text-underline-offset: .2em;
+	border-radius: var(--md-sys-shape-corner-extra-small);
+}
+.link:hover { text-decoration-thickness: 2px; }

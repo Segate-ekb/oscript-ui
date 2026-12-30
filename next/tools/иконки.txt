@@ -1,0 +1,303 @@
+# Значки Material Symbols, которые кит везёт с собой: имя из каталога fonts.google.com/icons.
+# Звёздочка после имени — нужен и залитый вариант (имя-fill): им помечают выбранное.
+# Набор пополняет tools/иконки.sh: дописать строку и запустить.
+menu
+menu_open
+close
+arrow_back
+arrow_forward
+arrow_upward
+arrow_downward
+arrow_drop_down
+arrow_drop_up
+arrow_right
+arrow_left
+arrow_outward
+chevron_left
+chevron_right
+expand_more
+expand_less
+unfold_more
+unfold_less
+first_page
+last_page
+keyboard_arrow_down
+keyboard_arrow_up
+keyboard_double_arrow_left
+keyboard_double_arrow_right
+more_vert
+more_horiz
+apps
+home *
+search
+settings *
+tune
+filter_list
+sort
+refresh
+sync
+check
+check_circle *
+cancel *
+add
+add_circle *
+remove
+do_not_disturb_on *
+delete *
+edit *
+save *
+done_all
+undo
+redo
+content_copy
+content_paste
+download
+upload
+open_in_new
+link
+link_off
+share
+print
+login
+logout
+fullscreen
+fullscreen_exit
+zoom_in
+zoom_out
+drag_indicator
+drag_handle
+swap_horiz
+swap_vert
+info *
+warning *
+error *
+help *
+report *
+new_releases *
+verified *
+verified_user *
+shield *
+lock *
+lock_open
+key *
+password
+fingerprint
+visibility *
+visibility_off *
+notifications *
+notifications_off
+block
+pending *
+schedule *
+history
+update
+hourglass_empty
+bolt *
+flag *
+bookmark *
+favorite *
+star *
+star_half
+thumb_up *
+thumb_down *
+person *
+person_add *
+group *
+groups *
+account_circle *
+manage_accounts *
+badge *
+admin_panel_settings *
+support_agent
+mail *
+send *
+chat *
+chat_bubble *
+forum *
+comment *
+call *
+alternate_email
+rss_feed
+campaign *
+description *
+article *
+draft *
+note_add *
+folder *
+folder_open *
+create_new_folder *
+attach_file
+image *
+photo_camera *
+movie *
+music_note
+mic *
+videocam *
+inventory_2 *
+package_2 *
+deployed_code *
+code
+terminal
+data_object
+bug_report *
+build *
+extension *
+api
+webhook
+database *
+storage
+cloud *
+cloud_upload *
+cloud_download *
+cloud_done *
+dns *
+memory *
+hub *
+lan *
+token *
+integration_instructions *
+commit
+merge
+account_tree *
+format_bold
+format_italic
+format_list_bulleted
+format_list_numbered
+format_quote *
+title
+text_fields
+translate
+dashboard *
+space_dashboard *
+view_list *
+view_module *
+grid_view *
+table_rows *
+table_chart *
+list
+widgets *
+category *
+label *
+sell *
+tag
+light_mode *
+dark_mode *
+contrast
+palette *
+brightness_auto *
+calendar_month *
+calendar_today *
+event *
+today *
+timer *
+alarm *
+location_on *
+map *
+public
+language
+explore *
+shopping_cart *
+payments *
+credit_card *
+receipt_long *
+analytics *
+bar_chart
+show_chart
+pie_chart *
+trending_up
+trending_down
+monitoring
+leaderboard *
+query_stats
+speed
+computer
+smartphone
+devices
+keyboard
+wifi
+power_settings_new
+lightbulb *
+rocket_launch *
+school *
+menu_book *
+book *
+auto_stories *
+library_books *
+quiz *
+science *
+psychology *
+eco *
+coffee *
+work *
+apartment
+store *
+handshake *
+volunteer_activism *
+celebration
+emoji_events *
+workspace_premium *
+diamond *
+auto_awesome *
+brush *
+draw *
+construction
+handyman *
+play_arrow *
+pause *
+stop *
+skip_next *
+skip_previous *
+volume_up *
+volume_off *
+picture_as_pdf *
+folder_zip *
+file_copy *
+qr_code
+security
+policy *
+gavel
+balance
+license *
+copyright
+radio_button_checked
+radio_button_unchecked
+check_box *
+check_box_outline_blank
+indeterminate_check_box *
+toggle_on *
+toggle_off
+circle *
+stars *
+smart_toy *
+support *
+feedback *
+push_pin *
+archive *
+unarchive *
+inbox *
+drafts *
+mark_email_read *
+priority_high
+sticky_note_2 *
+task_alt
+checklist
+rule
+event_available *
+pending_actions
+calendar_add_on *
+keyboard_arrow_right
+keyboard_arrow_left
+toc
+done
+routine
+sunny
+bedtime
+tips_and_updates
+fork_right
+progress_activity
+side_navigation
+dock_to_right
+keyboard_command_key
+keyboard_return
+north_east
+book_2

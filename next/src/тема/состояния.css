@@ -1,0 +1,16 @@
+/* Состояния поверх компонентов: слой kit.states идёт последним, поэтому эти правила
+ * перекрывают любое правило компонента — отключённое выглядит отключённым у всех.
+ *
+ * Отключённая интерактивная поверхность (data-ripple): содержимое 38 % on-surface,
+ * контейнер 12 % — если он у компонента есть. Компонент с контейнером задаёт
+ * --_bg-disabled: var(--kit-color-disabled-container); у компонента без контейнера
+ * (текстовая кнопка, пункт списка) переменной нет. */
+
+[data-ripple]:disabled,
+[data-ripple][aria-disabled="true"] {
+	color: var(--kit-color-disabled-content);
+	background-color: var(--_bg-disabled, transparent);
+	box-shadow: none;
+	cursor: default;
+	pointer-events: none;
+}
