@@ -102,13 +102,18 @@
 .top-bar--large > .top-bar__title { padding-top: 28px; font: var(--md-sys-typescale-headline-medium); }
 
 /* Прилипшая панель меняет цвет вслед за прокруткой окна — анимацией, привязанной к ней.
-   Браузер, который так не умеет, оставляет цвет прежним. */
+   Браузер, который так не умеет, оставляет цвет прежним. Анимируется доля второго цвета,
+   а не сам цвет: цвет в анимации браузер запоминает и при смене схемы не пересчитывает. */
 .top-bar--sticky { position: sticky; top: 0; z-index: var(--kit-z-bar); }
 @supports (animation-timeline: scroll()) {
 	.top-bar--sticky {
+		--_scrolled: 0%;
+
+		background-color: color-mix(in srgb, var(--top-bar-color-scrolled) var(--_scrolled), var(--top-bar-color));
 		animation: top-bar-scrolled linear both;
 		animation-timeline: scroll(root);
 		animation-range: 0 48px;
 	}
 }
-@keyframes top-bar-scrolled { to { background-color: var(--top-bar-color-scrolled); } }
+@property --_scrolled { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@keyframes top-bar-scrolled { to { --_scrolled: 100%; } }
