@@ -53,7 +53,7 @@
 	.prose :hover > .anchor, .prose .anchor:focus-visible { opacity: 1; }
 }
 
-/* --- блок кода с чужим классом: его ставит сторонняя подсветка (<pre class="shiki" style="…">).
+/* --- блок кода с чужим классом: его ставит сторонняя подсветка (pre.shiki с атрибутом style).
    Цвета — её, поля и прокрутка — прозы. Веса у правил нет: лист подсветки сильнее. */
 :where(.prose pre[class]:not(.code-block__pre)) {
 	--code-bg: var(--md-sys-color-surface-container);
