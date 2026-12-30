@@ -42,7 +42,30 @@
 .expander__icon,
 .expander__arrow { color: var(--md-sys-color-on-surface-variant); }
 .expander__arrow { transition: rotate var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard); }
-.expander[open] > .expander__summary > .expander__arrow { rotate: 180deg; }
+.expander[open] > .expander__summary > .expander__arrow,
+.expander__details[open] > .expander__summary > .expander__arrow { rotate: 180deg; }
+
+.expander__start { display: flex; flex: none; align-items: center; color: var(--md-sys-color-on-surface-variant); }
+/* Тексты и конец шапки: рядом, а когда тесно — друг под другом. */
+.expander__main {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 16px;
+	min-width: 0;
+}
+.expander__main > .expander__text { flex: 1 1 160px; }
+.expander__end {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	min-width: 0;
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	color: var(--md-sys-color-on-surface-variant);
+}
 
 .expander__text {
 	display: flex;
@@ -70,11 +93,40 @@
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
 
+/* Действия стоят справа от шапки. Чтобы открытое содержимое занимало всю ширину, шапка и
+   содержимое встают в сетку обёртки сами; браузер, который ::details-content не знает,
+   держит содержимое под шапкой — рядом с действиями. */
+.expander--actions {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) fit-content(50%);
+	align-items: start;
+}
+.expander__details { min-width: 0; }
+.expander__actions {
+	display: flex;
+	grid-row: 1;
+	grid-column: 2;
+	flex-wrap: wrap;
+	align-items: center;
+	align-self: stretch;
+	justify-content: flex-end;
+	gap: 4px 8px;
+	min-height: 56px;
+	padding-inline-end: calc(var(--expander-padding) / 2);
+}
+@supports selector(::details-content) {
+	.expander__details { display: contents; }
+	.expander__details > .expander__summary { align-self: stretch; }
+	.expander__details::details-content { grid-column: 1 / -1; min-width: 0; }
+}
+
 /* Плавное раскрытие. Браузер, который ::details-content не знает, открывает сразу. */
-.expander::details-content {
+.expander::details-content,
+.expander__details::details-content {
 	height: 0;
 	overflow: clip;
 	transition: height var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized),
 		content-visibility var(--md-sys-motion-duration-medium2) allow-discrete;
 }
-.expander[open]::details-content { height: auto; }
+.expander[open]::details-content,
+.expander__details[open]::details-content { height: auto; }
