@@ -1,0 +1,194 @@
+/* Навигация. Material 3: выбранное — пилюля secondary-container; подпись строки ящика
+ * label-large, под значком рейки и панели — label-medium.
+ *   ящик   — строка 56, вложенная 48;
+ *   рейка  — ширина 96, пилюля вокруг значка 56×32;
+ *   панель — высота 64, пилюля та же.
+ *   .nav { --nav-item-height: 48px; --nav-item-shape: var(--md-sys-shape-corner-small);
+ *          --nav-rail-width: 80px; --nav-bar-height: 80px;
+ *          --nav-selected: var(--md-sys-color-primary-container);
+ *          --nav-on-selected: var(--md-sys-color-on-primary-container); } */
+
+.nav {
+	--nav-item-height: 56px;
+	--nav-item-shape: var(--md-sys-shape-corner-full);
+	--nav-rail-width: 96px;
+	--nav-bar-height: 64px;
+	--nav-selected: var(--md-sys-color-secondary-container);
+	--nav-on-selected: var(--md-sys-color-on-secondary-container);
+
+	min-width: 0;
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+.nav__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.nav__item { position: relative; min-width: 0; }
+
+.nav__link {
+	--_bg: transparent;
+	--_fg: var(--md-sys-color-on-surface-variant);
+
+	display: flex;
+	align-items: center;
+	width: 100%;
+	min-width: 0;
+	border: 0;
+	border-radius: var(--nav-item-shape);
+	text-decoration: none;
+}
+.nav__link[aria-current="page"] {
+	--_bg: var(--nav-selected);
+	--_fg: var(--nav-on-selected);
+}
+
+.nav__icon { display: inline-flex; flex: none; }
+.nav__trailing { display: inline-flex; flex: none; margin-left: auto; }
+
+/* --- ящик: строка со значком, подписью и счётчиком в конце --- */
+
+.nav--drawer,
+.nav--rail { display: flex; flex-direction: column; gap: var(--kit-space-3); }
+
+.nav--drawer .nav__link {
+	gap: 12px;
+	min-height: var(--nav-item-height);
+	padding: 8px 24px 8px 16px;
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+.nav--drawer .nav__label { overflow-wrap: anywhere; }
+.nav--drawer .nav__badge { flex: none; margin-left: auto; }
+.nav--drawer .nav__badge + .nav__trailing { margin-left: 0; }
+
+.nav__title {
+	padding: 16px;
+	border-radius: var(--nav-item-shape);
+	font: var(--md-sys-typescale-title-small);
+	letter-spacing: var(--md-sys-typescale-title-small-tracking);
+	color: var(--md-sys-color-on-surface);
+}
+/* Разделы отделены чертой — и друг от друга, и от назначений над ними. */
+.nav__item:not(:first-child) > .nav__section {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* Раскрывашки: сворачиваемый раздел и ветка вложенных назначений. */
+.nav__title--toggle,
+.nav__toggle { list-style: none; }
+.nav__title--toggle { --_fg: var(--md-sys-color-on-surface); }
+.nav__toggle { --_fg: var(--md-sys-color-on-surface-variant); }
+.nav__title--toggle::-webkit-details-marker,
+.nav__toggle::-webkit-details-marker { display: none; }
+
+.nav__title--toggle { display: flex; align-items: center; justify-content: space-between; }
+
+.nav__toggle {
+	position: absolute;
+	top: calc((var(--nav-item-height) - 48px) / 2);
+	right: 4px;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border-radius: var(--md-sys-shape-corner-full);
+}
+.nav__item:has(> .nav__more) > .nav__link { padding-right: 56px; }
+
+.nav__chevron { transition: rotate var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard); }
+[open] > summary > .nav__chevron { rotate: 180deg; }
+
+.nav__more > .nav__list { --nav-item-height: 48px; padding-left: 16px; }
+
+/* --- рейка и панель: значок в пилюле, подпись под ним ---
+   Нажимается весь пункт, а подсвечивается одна пилюля: фон слоя состояния переходит
+   со ссылки на значок (--_layer наследуется от data-ripple), рябь пункту не нужна. */
+
+.nav--rail .nav__link,
+.nav--bar .nav__link {
+	flex-direction: column;
+	justify-content: center;
+	gap: 4px;
+	height: 64px;
+	padding: 6px 4px;
+	border-radius: var(--md-sys-shape-corner-large);
+	background: none;
+	font: var(--md-sys-typescale-label-medium);
+	letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+	text-align: center;
+}
+.nav--rail .nav__icon,
+.nav--bar .nav__icon {
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 32px;
+	border-radius: var(--nav-item-shape);
+	background-color: color-mix(in srgb, var(--_fg) var(--_layer), var(--_bg));
+}
+.nav--rail .nav__label,
+.nav--bar .nav__label {
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.nav--rail [aria-current="page"] .nav__label,
+.nav--bar [aria-current="page"] .nav__label { color: var(--md-sys-color-secondary); }
+.nav--rail .ripple,
+.nav--bar .ripple { display: none; }
+
+/* Счётчик — на правом верхнем углу значка. */
+.nav--rail .nav__badge,
+.nav--bar .nav__badge {
+	position: absolute;
+	top: 6px;
+	left: calc(50% + 2px);
+	min-width: 16px;
+	padding: 0 4px;
+	border-radius: var(--md-sys-shape-corner-full);
+	font: var(--md-sys-typescale-label-small);
+	color: var(--md-sys-color-on-error);
+	background: var(--md-sys-color-error);
+}
+
+.nav--rail {
+	align-items: center;
+	width: var(--nav-rail-width);
+	padding: 16px 0;
+}
+.nav--rail .nav__list { display: grid; gap: 4px; width: 100%; padding: 0 4px; }
+.nav--rail .nav__start,
+.nav--rail .nav__end { display: grid; justify-items: center; gap: 8px; max-width: 100%; }
+
+/* Узел в конце прижат к нижнему краю, если навигации дали высоту. */
+.nav--rail .nav__end,
+.nav--drawer .nav__end { margin-top: auto; }
+
+.nav--bar {
+	min-height: var(--nav-bar-height);
+	padding-bottom: env(safe-area-inset-bottom);
+	background: var(--md-sys-color-surface-container);
+}
+.nav--bar .nav__list { display: flex; justify-content: center; }
+.nav--bar .nav__item { flex: 1 1 0; max-width: 168px; }
+.nav--bar .nav__link { height: var(--nav-bar-height); }
+
+/* --- ссылки верхней панели: ряд текстовых пилюль --- */
+
+.nav--links { overflow-x: auto; padding: 4px; scrollbar-width: none; }
+.nav--links .nav__list { display: flex; gap: 4px; }
+.nav--links .nav__item { flex: none; }
+.nav--links .nav__link {
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 12px;
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+.nav--links .nav__more { display: none; }

@@ -1,0 +1,105 @@
+/* Вкладки. Material 3: высота 48, со значком над подписью — 64, подпись title-small.
+ * primary — черта 3 px по ширине подписи, secondary — 2 px по ширине вкладки.
+ *   .tabs { --tabs-height: 40px; --tabs-indicator-color: var(--md-sys-color-tertiary); } */
+
+.tabs {
+	--tabs-height: 48px;
+	--tabs-active-color: var(--md-sys-color-primary);
+	--tabs-indicator-color: var(--md-sys-color-primary);
+	--_indicator-height: 3px;
+	--_indicator-inset: 0px;
+	--_indicator-shape: 3px 3px 0 0;
+	min-width: 0;
+}
+/* Черта вида secondary — во всю вкладку: выходит далеко за подпись, а вкладка её обрезает. */
+.tabs--secondary {
+	--tabs-active-color: var(--md-sys-color-on-surface);
+	--_indicator-height: 2px;
+	--_indicator-inset: -999px;
+	--_indicator-shape: 0;
+}
+
+/* Ряду тесно — он прокручивается вбок, вкладки не сжимаются. */
+.tabs__row {
+	display: flex;
+	overflow-x: auto;
+	scrollbar-width: none;
+	box-shadow: inset 0 -1px var(--md-sys-color-outline-variant);
+}
+
+.tabs__tab {
+	--_fg: var(--md-sys-color-on-surface-variant);
+
+	display: flex;
+	flex: none;
+	justify-content: center;
+	min-width: 90px;
+	min-height: var(--tabs-height);
+	padding: 0 16px;
+	font: var(--md-sys-typescale-title-small);
+	letter-spacing: var(--md-sys-typescale-title-small-tracking);
+	text-decoration: none;
+	white-space: nowrap;
+}
+.tabs--fixed .tabs__tab { flex: 1 0 auto; }
+
+.tabs__content {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+.tabs--primary .tabs__content:has(.tabs__icon) {
+	flex-wrap: wrap;
+	align-content: center;
+	column-gap: 4px;
+	row-gap: 2px;
+	min-height: 64px;
+}
+/* Значок над подписью: своя строка во всю ширину, рисунок по центру. */
+.tabs--primary .tabs__icon { flex: 0 0 100%; width: 24px; }
+
+.tabs__badge {
+	min-width: 16px;
+	padding: 0 4px;
+	border-radius: var(--md-sys-shape-corner-full);
+	font: var(--md-sys-typescale-label-small);
+	color: var(--md-sys-color-on-error);
+	text-align: center;
+	background: var(--md-sys-color-error);
+}
+
+/* Открытая вкладка: ссылка с aria-current либо отмеченный переключатель. */
+.tabs__tab[aria-current="page"],
+.tabs__tab:has(> .tabs__radio:checked) { --_fg: var(--tabs-active-color); }
+
+.tabs__tab[aria-current="page"] .tabs__content::after,
+.tabs__tab:has(> .tabs__radio:checked) .tabs__content::after {
+	content: "";
+	position: absolute;
+	inset: auto var(--_indicator-inset) 0;
+	height: var(--_indicator-height);
+	border-radius: var(--_indicator-shape);
+	background: var(--tabs-indicator-color);
+}
+
+/* Обводка фокуса — внутрь: ряд прокручивается и обрезал бы её снаружи. */
+.tabs__tab:focus-visible,
+.tabs__tab:has(:focus-visible) {
+	--_layer: var(--kit-state-focus);
+	outline: 3px solid var(--md-sys-color-secondary);
+	outline-offset: -3px;
+}
+
+/* Панель видна, когда отмечен переключатель с тем же номером. Панели идут после ряда,
+   поэтому первая панель — второй ребёнок. */
+.tabs__panel { display: none; padding-top: 16px; }
+.tabs:has(> .tabs__row > :nth-child(1) > :checked) > :nth-child(2),
+.tabs:has(> .tabs__row > :nth-child(2) > :checked) > :nth-child(3),
+.tabs:has(> .tabs__row > :nth-child(3) > :checked) > :nth-child(4),
+.tabs:has(> .tabs__row > :nth-child(4) > :checked) > :nth-child(5),
+.tabs:has(> .tabs__row > :nth-child(5) > :checked) > :nth-child(6),
+.tabs:has(> .tabs__row > :nth-child(6) > :checked) > :nth-child(7),
+.tabs:has(> .tabs__row > :nth-child(7) > :checked) > :nth-child(8),
+.tabs:has(> .tabs__row > :nth-child(8) > :checked) > :nth-child(9) { display: block; }
