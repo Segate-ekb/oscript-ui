@@ -5,7 +5,7 @@
 cd "$(dirname "$0")/.." || exit 1
 OVM="$HOME/.local/share/ovm/stable"
 if [ -d "$OVM/lib/oneunit" ]; then
-	MODULES="$(cd .. && pwd)/oscript_modules"
+	MODULES="$(pwd)/oscript_modules"
 	# В рабочем дереве git (worktree) каталога зависимостей нет — берём из основного.
 	[ -d "$MODULES" ] || MODULES="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)/oscript_modules"
 	OSCRIPT_CONFIG="lib.system=$OVM/lib;lib.additional=$MODULES" \

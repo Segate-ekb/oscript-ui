@@ -1,6 +1,15 @@
 {
   "$schema": "https://1c-syntax.github.io/bsl-language-server/configuration/schema.json",
   "language": "ru",
+  "excludePaths": [
+    "oscript_modules",
+    "документация/oscript_modules"
+  ],
+  "oscript": {
+    "libRoots": [
+      "oscript_modules"
+    ]
+  },
   "diagnostics": {
     "parameters": {
       "NestedFunctionInParameters": false,
