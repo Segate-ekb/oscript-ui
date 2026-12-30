@@ -5,7 +5,9 @@
  * Состояние кнопки — в aria-pressed: у пустого значения «включена тёмная», у названного —
  * «выбрано это». О смене схемы сообщает событие kit:theme.
  * Открытые рядом окна и рамки того же сайта встают в выбранную схему сами — кроме страниц,
- * где её закрепила тема: у них на <html> стоит data-theme-fixed. */
+ * где её назвали тема или приложение: у них на <html> стоит data-theme-fixed.
+ * Форма с атрибутом data-theme-form — переключатель, выбор которого хранит приложение: страница
+ * перекрашивается сразу, набранное в полях остаётся, а форма уходит на сервер в фоне. */
 (function () {
 	'use strict';
 
@@ -56,6 +58,29 @@
 			return;
 		}
 		choose(toggle.dataset.themeToggle || (current() === 'dark' ? 'light' : 'dark'));
+	});
+
+	// Отправки идут по очереди: последней до сервера дойдёт последняя. Не дошла — следующая
+	// страница придёт в прежней схеме, и это лучше перезагрузки посреди работы.
+	var sending = Promise.resolve();
+
+	document.addEventListener('submit', function (event) {
+		var form = event.target;
+		var button = event.submitter;
+		if (event.defaultPrevented || !button || !form.hasAttribute('data-theme-form')) {
+			return;
+		}
+		event.preventDefault();
+		var body = new URLSearchParams(new FormData(form, button));
+		sending = sending.then(function () {
+			return fetch(form.action, { method: 'POST', body: body, redirect: 'manual', keepalive: true });
+		}).catch(function () { /* см. выше */ });
+
+		var focused = document.activeElement === button;
+		show(button.value);
+		if (focused) { // нажатая кнопка спряталась, на её месте — парная
+			(button.nextElementSibling || button.previousElementSibling).focus();
+		}
 	});
 
 	// система сменила схему, а человек свою не выбирал

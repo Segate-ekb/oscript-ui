@@ -26,6 +26,7 @@
 	inset: min(0px, (var(--theme-toggle-size) - 48px) / 2);
 }
 
+.theme-toggle__icon,
 .theme-toggle__light,
 .theme-toggle__dark { width: var(--theme-toggle-icon); height: var(--theme-toggle-icon); }
 
@@ -38,4 +39,15 @@
 	:root:not([data-theme]) .theme-toggle__light { display: none; }
 }
 
-@media (scripting: none) { .theme-toggle { display: none; } }
+/* Форма: выбор хранит приложение. Видна та кнопка, которая называет текущую схему. */
+.theme-toggle-form { display: inline-flex; flex: none; }
+.container > .top-bar__actions > .theme-toggle-form:last-child { margin-right: -4px; }
+.theme-toggle--dark { display: none; }
+:root[data-theme="dark"] .theme-toggle--dark { display: inline-grid; }
+:root[data-theme="dark"] .theme-toggle--light { display: none; }
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) .theme-toggle--dark { display: inline-grid; }
+	:root:not([data-theme]) .theme-toggle--light { display: none; }
+}
+
+@media (scripting: none) { .theme-toggle[data-theme-toggle] { display: none; } }
