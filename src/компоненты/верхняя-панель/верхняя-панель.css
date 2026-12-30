@@ -39,6 +39,13 @@
 	margin-block: calc(-1 * var(--top-bar-padding));
 }
 .top-bar__actions { margin-left: auto; }
+
+/* Начало своей коробки не имеет: спрятали его узлы — не осталось и зазора после них. Между собой
+   они ближе, чем части строки. */
+.top-bar:not(.top-bar--center) .top-bar__start { display: contents; }
+.top-bar:not(.top-bar--center) .top-bar__start > * { flex: none; margin-block: calc(-1 * var(--top-bar-padding)); }
+.top-bar:not(.top-bar--center) .top-bar__start > * + * { margin-left: -4px; }
+
 /* Действие с отправкой («Выйти») — форма из одной кнопки: места ей столько же, сколько кнопке. */
 .top-bar__actions > .form { width: auto; }
 /* Значок прозрачен по краям, а у кнопки край виден: ей — поле 16. В колонке страницы поле не нужно:
@@ -55,7 +62,11 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-.top-bar__row:not(.container) > .top-bar__title:first-child { padding-left: 12px; }
+/* У края панели имени нужно поле. После видимого начала оно лишнее — его забирает узел перед именем. */
+.top-bar__row:not(.container) > .top-bar__title:first-child,
+.top-bar:not(.top-bar--center) > .top-bar__row:not(.container) > .top-bar__title { padding-left: 12px; }
+.top-bar:not(.top-bar--center) > .top-bar__row:not(.container)
+	> .top-bar__start:has(+ .top-bar__title) > :last-child { margin-right: -12px; }
 
 /* Имя сайта ссылкой: знак и слово одной строкой, без подчёркивания. */
 .top-bar__title .link {
@@ -103,7 +114,8 @@
 
 /* Содержимое в колонке страницы. Колонку держит .container; невидимое поле вокруг круглых
    кнопок выступает за неё — по краю колонки встаёт сам круг. */
-.container > .top-bar__start:has(> .top-bar__menu) { margin-left: -4px; }
+.top-bar:not(.top-bar--center) > .container > .top-bar__start > .top-bar__menu,
+.top-bar--center > .container > .top-bar__start:has(> .top-bar__menu) { margin-left: -4px; }
 .container > .top-bar__actions:has(> .theme-toggle:last-child) { margin-right: -4px; }
 .container > .top-bar__middle { padding-inline: 0; }
 

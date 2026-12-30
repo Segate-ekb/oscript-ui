@@ -157,6 +157,7 @@ html:has(.scaffold__drawer:popover-open) { overflow: hidden; }
 	.scaffold__links { display: none; }
 	.scaffold__links + * { margin-top: 0; padding-top: 0; border-top: 0; }
 	.scaffold:not(.scaffold--drawer) .top-bar__menu { display: none; }
+	.scaffold:not(.scaffold--drawer) .top-bar__menu + * { margin-left: 0; }
 }
 
 /* --- large: ящик стоит на странице постоянно --- */
@@ -164,6 +165,7 @@ html:has(.scaffold__drawer:popover-open) { overflow: hidden; }
 @media (min-width: 1200px) {
 	.scaffold--auto .scaffold__rail,
 	.scaffold .top-bar__menu { display: none; }
+	.scaffold .top-bar__menu + * { margin-left: 0; }
 
 	.scaffold--auto .scaffold__drawer,
 	.scaffold--drawer .scaffold__drawer {
