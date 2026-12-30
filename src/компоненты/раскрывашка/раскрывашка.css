@@ -11,8 +11,25 @@
 	border: 1px solid var(--md-sys-color-outline-variant);
 	border-radius: var(--expander-shape);
 }
-.accordion > .expander { border-width: 0; border-radius: 0; }
-.accordion > .expander + .expander { border-top-width: 1px; }
+.accordion > .expander,
+.accordion__item > .expander { border-width: 0; border-radius: 0; }
+.accordion > .expander + .expander,
+.accordion__item + .accordion__item > .expander { border-top-width: 1px; }
+
+/* Номер стоит в шапке перед значком и заголовком. */
+.accordion--numbered { margin: 0; padding: 0; list-style: none; counter-reset: accordion-number; }
+.accordion__item { counter-increment: accordion-number; }
+.accordion__item .expander__summary::before {
+	content: counter(accordion-number);
+	flex: none;
+	min-width: 24px;
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	text-align: center;
+	color: var(--md-sys-color-on-surface-variant);
+}
+/* Раскрывашка в содержимом — уже не запись списка. */
+.expander__body .expander__summary::before { content: none; }
 
 .expander {
 	--expander-padding: 16px;
