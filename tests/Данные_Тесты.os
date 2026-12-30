@@ -206,7 +206,8 @@
 	Ожидаем.Что(HTML, "кнопки строки — в углу")
 		.Содержит("<td class=""table__cell table__narrow table__corner""><div class=""table__value"">ф</div></td>");
 	Ожидаем.Что(HTML).Содержит("<td class=""table__cell"" data-label=""Код""><div class=""table__value"">1<");
-	Ожидаем.Что(HTML, "название без подписи").Содержит("<td class=""table__cell table__title""><div class=""table__value"">а<");
+	Ожидаем.Что(HTML, "название без подписи")
+		.Содержит("<td class=""table__cell table__title""><div class=""table__value"">а<");
 	Ожидаем.Что(HTML).Содержит("data-label=""Срок &amp; цена""><div class=""table__value"">б<");
 	Ожидаем.Что(HTML).Содержит("<td class=""table__cell""><div class=""table__value"">в<");
 	Ожидаем.Что(HTML).Содержит("table__corner""><div class=""table__value"">г<");
