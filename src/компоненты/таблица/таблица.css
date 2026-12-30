@@ -49,6 +49,8 @@
 }
 .table__cell { height: var(--table-row-height); }
 
+.table__dash { color: var(--md-sys-color-on-surface-variant); }
+
 /* --- колонки --- */
 
 .table__numeric { text-align: end; font-variant-numeric: tabular-nums; }
