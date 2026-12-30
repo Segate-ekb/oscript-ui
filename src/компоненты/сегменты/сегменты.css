@@ -114,8 +114,30 @@
 .segment:not(:has(> :checked), [aria-current]) > .segment__check { display: none; }
 .segment:is(:has(> :checked), [aria-current]) > .segment__icon { display: none; }
 .segment:not(:has(> :checked), [aria-current], :has(> .segment__icon)) { padding: 0 25px; }
-/* На телефоне место дороже: подпись важнее неподвижной ширины. */
+/* На телефоне место дороже: подпись важнее неподвижной ширины и не обрезается, а переносится. */
 @media (max-width: 599px) {
 	.segment,
-	.segment:not(:has(> :checked), [aria-current], :has(> .segment__icon)) { padding: 0 8px; gap: 4px; }
+	.segment:not(:has(> :checked), [aria-current], :has(> .segment__icon)) { padding: 4px 8px; gap: 4px; }
+	.segment { height: auto; min-height: var(--segments-height); }
+	.segment__label { white-space: normal; hyphens: auto; hyphenate-limit-chars: 6 3 3; }
+
+	/* Вариантов четыре и больше: места под галочку нет, выбранный обведён. */
+	.segments--many .segment,
+	.segments--many .segment:not(:has(> :checked), [aria-current], :has(> .segment__icon)) { padding-inline: 4px; }
+	.segments--many .segment:is(:has(> :checked), [aria-current]):not(:has(> .segment__icon)) {
+		box-shadow: inset 0 0 0 1px var(--_fg);
+	}
+	.segments--many .segment:not(:has(> .segment__icon)) > .segment__check { display: none; }
+
+	/* Столбцом: общий контур, скруглены верх первого и низ последнего. */
+	.segments--stack:not(.segments--compound),
+	.segments--stack > .segments__row { display: grid; grid-auto-flow: row; }
+	.segments--stack .segment {
+		--_corner: min(var(--segments-shape), var(--segments-height) / 2);
+		margin: -1px 0 0;
+		border-radius: 0;
+	}
+	.segments--stack .segment:first-child { margin: 0; border-radius: var(--_corner) var(--_corner) 0 0; }
+	.segments--stack .segment:last-child { border-radius: 0 0 var(--_corner) var(--_corner); }
+	.segments--stack .segment:only-child { border-radius: var(--_corner); }
 }
