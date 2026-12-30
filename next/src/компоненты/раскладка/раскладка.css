@@ -43,6 +43,8 @@
 .container--small { max-width: 600px; }
 .container--medium { max-width: 840px; }
 .container--full { max-width: none; }
+/* Контейнер прямо в странице — это её содержимое: ему нужны поля сверху и снизу. */
+body > .container { padding-block: var(--kit-space-6); }
 
 /* Зазор между детьми ряда, столбца и сетки: шаг сетки отступов. */
 .gap-0 { gap: 0; }
