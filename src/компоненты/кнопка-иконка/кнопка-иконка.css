@@ -76,3 +76,15 @@
 	--icon-btn-icon-color: var(--md-sys-color-inverse-on-surface);
 	--_bg-disabled: var(--kit-color-disabled-container);
 }
+
+/* Опасное действие: те же виды в ролях error. */
+.icon-btn--danger { --icon-btn-icon-color: var(--md-sys-color-error); }
+.icon-btn--filled.icon-btn--danger {
+	--icon-btn-color: var(--md-sys-color-error);
+	--icon-btn-icon-color: var(--md-sys-color-on-error);
+}
+.icon-btn--tonal.icon-btn--danger {
+	--icon-btn-color: var(--md-sys-color-error-container);
+	--icon-btn-icon-color: var(--md-sys-color-on-error-container);
+}
+.icon-btn--outlined.icon-btn--danger { --icon-btn-border-color: var(--md-sys-color-error); }
