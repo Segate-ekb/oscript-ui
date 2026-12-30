@@ -11,6 +11,14 @@
 	--progress-track: var(--md-sys-color-secondary-container);
 	--_value: var(--progress-value, 0);
 }
+.progress--warning {
+	--progress-color: var(--md-sys-color-warning);
+	--progress-track: var(--md-sys-color-warning-container);
+}
+.progress--error {
+	--progress-color: var(--md-sys-color-error);
+	--progress-track: var(--md-sys-color-error-container);
+}
 
 /* --- линия: ::before — сделанное, ::after — остаток дорожки с точкой в конце --- */
 
@@ -55,11 +63,37 @@
 	100% { left: 107%; right: -8%; }
 }
 
+/* Линия с пояснением: полоса — у верхнего края, текст под ней. */
+.progress--linear.progress--captioned {
+	height: auto;
+	padding-top: calc(var(--progress-thickness) + 4px);
+	border-radius: 0;
+}
+.progress--linear.progress--captioned::before,
+.progress--linear.progress--captioned::after {
+	bottom: auto;
+	height: var(--progress-thickness);
+	border-radius: calc(var(--progress-thickness) / 2);
+}
+.progress--linear.progress--captioned.progress--indeterminate {
+	background: linear-gradient(var(--progress-track) 0 0) top / 100% var(--progress-thickness) no-repeat;
+}
+.progress__caption {
+	display: block;
+	font: var(--md-sys-typescale-body-small);
+	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+	color: var(--md-sys-color-on-surface-variant);
+	overflow-wrap: anywhere;
+}
+
 /* --- кольцо: дуги отмерены в сотых длины окружности (pathLength="100") --- */
 
 .progress--circular { display: inline-block; flex: none; width: var(--progress-size); height: var(--progress-size); vertical-align: middle; }
 
 .progress__ring { display: block; width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
+
+.progress--circular.progress--captioned { display: inline-flex; align-items: center; gap: 12px; width: auto; max-width: 100%; height: auto; }
+.progress--captioned > .progress__ring { flex: none; width: var(--progress-size); height: var(--progress-size); }
 
 .progress__track,
 .progress__indicator {
