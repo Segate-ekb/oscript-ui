@@ -1,0 +1,20 @@
+/* Клавиша; так же выглядит <kbd> внутри прозы.
+ *   .key { --key-shape: var(--md-sys-shape-corner-small); } */
+
+.key,
+:where(.prose) kbd:not([class]) {
+	--key-shape: var(--md-sys-shape-corner-extra-small);
+
+	display: inline-block;
+	min-width: 1.75em;
+	padding: 0 .4em;
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-bottom-width: 2px;
+	border-radius: var(--key-shape);
+	font: 500 .8125em/1.6 var(--md-ref-typeface-plain);
+	letter-spacing: 0;
+	text-align: center;
+	white-space: nowrap;
+	color: var(--md-sys-color-on-surface-variant);
+	background: var(--md-sys-color-surface-container);
+}
