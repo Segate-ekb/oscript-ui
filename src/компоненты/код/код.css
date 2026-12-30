@@ -161,6 +161,23 @@
 .copyable__copy[data-copied] { --_fg: var(--md-sys-color-success); }
 .copyable__copy[data-copied] > .copyable__copy-icon { display: none; }
 .copyable__copy[data-copied] > .copyable__copied-icon { display: block; }
+/* Кнопка со словом. Обе подписи лежат в одном месте — от нажатия ширина не прыгает. */
+.copyable__copy--labeled {
+	--_fg: var(--md-sys-color-primary);
+
+	display: grid;
+	grid-template-columns: auto auto;
+	column-gap: 6px;
+	width: auto;
+	padding: 0 12px 0 8px;
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	white-space: nowrap;
+}
+.copyable__copy-label, .copyable__copied-label { grid-area: 1 / 2; justify-self: start; }
+.copyable__copied-label,
+.copyable__copy[data-copied] > .copyable__copy-label { visibility: hidden; }
+.copyable__copy[data-copied] > .copyable__copied-label { visibility: visible; }
 @media (scripting: none) { .copyable__copy { display: none; } }
 
 /* Подсветка: классы ставит КитПодсветка. */
