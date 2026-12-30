@@ -2,6 +2,7 @@
  * значок primary в его строке, пояснение body-medium приглушённо.
  *   .panel { --panel-shape: var(--md-sys-shape-corner-medium); --panel-padding: 20px;
  *            --panel-gap: 24px; --panel-header-gap: 12px; --panel-text-gap: 8px; --panel-icon-color: currentColor; }
+ *   .panel { --panel-shadow: var(--md-sys-elevation-level1); --panel-border-color: transparent; }
  *   .panel--outlined { --panel-color: var(--md-sys-color-surface-container-lowest);
  *                      --panel-border-color: transparent; } */
 
@@ -13,6 +14,7 @@
 	--panel-text-gap: 4px;                  /* между заголовком и пояснением */
 	--panel-color: transparent;
 	--panel-border-color: var(--md-sys-color-outline-variant);
+	--panel-shadow: none;
 	--panel-title-color: var(--md-sys-color-on-surface);
 	--panel-icon-color: var(--md-sys-color-primary);
 
@@ -25,6 +27,7 @@
 	border-radius: var(--panel-shape);
 	color: var(--md-sys-color-on-surface);
 	background: var(--panel-color);
+	box-shadow: var(--panel-shadow);
 }
 @media (min-width: 600px) { .panel { --panel-padding: var(--kit-space-5); } }
 
