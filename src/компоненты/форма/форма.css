@@ -1,6 +1,9 @@
 /* Форма и группа полей. Зазор между полями — классы gap-* раскладки.
  *   .form { --form-width-medium: 720px; }
- *   .form__actions { --form-actions-color: var(--md-sys-color-surface-container); --form-actions-bottom: 80px; }
+ *   .form__actions { --form-actions-color: var(--md-sys-color-surface-container); --form-actions-bottom: 80px;
+ *                    --form-actions-justify: flex-start; }
+ *   .panel .form__actions { --form-actions-padding: 16px; --form-actions-border-color: transparent;
+ *                           --form-actions-shape: var(--md-sys-shape-corner-large); }
  *   .fieldset__legend { font: var(--md-sys-typescale-title-small); } */
 
 .form {
@@ -18,9 +21,11 @@
 [class*="__actions"] > .form { width: auto; }
 
 .form__actions {
+	--form-actions-justify: flex-end;
+
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: flex-end;
+	justify-content: var(--form-actions-justify);
 	gap: 8px;
 	padding-top: 8px;
 }
@@ -40,13 +45,17 @@
    он в цвет поверхности, на которой стоит форма; отступ снизу — высота нижней панели, если есть. */
 .form__actions--sticky {
 	--form-actions-color: var(--md-sys-color-surface);
+	--form-actions-border-color: var(--md-sys-color-outline-variant);
+	--form-actions-shape: 0px;
+	--form-actions-padding: 0px;
 	--form-actions-bottom: 0px;
 
 	position: sticky;
 	bottom: var(--form-actions-bottom);
 	z-index: var(--kit-z-raised);
-	padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
-	border-top: 1px solid var(--md-sys-color-outline-variant);
+	padding: 12px var(--form-actions-padding) calc(12px + env(safe-area-inset-bottom));
+	border-top: 1px solid var(--form-actions-border-color);
+	border-radius: var(--form-actions-shape);
 	background: var(--form-actions-color);
 }
 
