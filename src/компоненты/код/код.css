@@ -1,13 +1,15 @@
 /* Код в тексте, блок кода, копируемое значение и цвета подсветки. Так же выглядят code и pre внутри прозы.
- *   .code-block { --code-bg: #1e1e1e; --code-shape: 0; }
- *   .copyable { --copyable-color: transparent; --copyable-shape: 0; --copyable-button-size: 28px; }
+ *   .code-block { --code-bg: #1e1e1e; --code-shape: 0; --code-size: .875rem; }
+ *   .copyable { --copyable-size: .875rem; --copyable-color: transparent; --copyable-shape: 0; --copyable-button-size: 28px; }
  *   .tok-keyword { color: #c586c0; } */
 
 .code,
 :where(.prose) :not(pre) > code {
+	--code-size: .875em;
+
 	padding: .125em .375em;
 	border-radius: var(--md-sys-shape-corner-extra-small);
-	font: .875em/1.4 var(--md-ref-typeface-mono);
+	font: var(--code-size)/1.4 var(--md-ref-typeface-mono);
 	letter-spacing: 0;
 	overflow-wrap: anywhere;
 	-webkit-box-decoration-break: clone;
@@ -20,6 +22,8 @@
 :where(.prose) pre:not([class]) {
 	--code-bg: var(--md-sys-color-surface-container);
 	--code-shape: var(--md-sys-shape-corner-medium);
+	--code-size: .8125rem;
+	--_leading: 1.53847; /* 13 на 20: строка растёт вместе с буквами */
 
 	color: var(--md-sys-color-on-surface);
 	background: var(--code-bg);
@@ -30,7 +34,7 @@
 	margin: 0;
 	padding: 16px 0;
 	overflow-x: auto;
-	font: .8125rem/1.25rem var(--md-ref-typeface-mono);
+	font: var(--code-size)/var(--_leading) var(--md-ref-typeface-mono);
 	letter-spacing: 0;
 	tab-size: 4;
 }
@@ -115,6 +119,7 @@
 	--copyable-color: var(--md-sys-color-surface-container);
 	--copyable-shape: var(--md-sys-shape-corner-small);
 	--copyable-button-size: 32px;
+	--copyable-size: .875em;
 
 	display: inline-flex;
 	align-items: center;
@@ -123,8 +128,10 @@
 	max-width: 100%;
 	vertical-align: middle;
 }
-.copyable__text { min-width: 0; white-space: pre-wrap; }
+.copyable__text { min-width: 0; font-size: var(--copyable-size); white-space: pre-wrap; }
 .copyable--filled {
+	--copyable-size: .8125rem;
+
 	display: flex;
 	gap: 8px;
 	width: 100%;
@@ -135,7 +142,7 @@
 .copyable--filled > .copyable__text {
 	flex: 1;
 	padding: 0;
-	font: .8125rem/1.25rem var(--md-ref-typeface-mono);
+	line-height: 1.53847;
 	background: none;
 }
 
