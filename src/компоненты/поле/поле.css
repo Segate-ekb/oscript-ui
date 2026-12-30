@@ -1,6 +1,7 @@
 /* Поле ввода. Material 3: высота 56, подпись body-large опускается на место значения
  * в пустом поле и поднимается (body-small) при фокусе и при значении — правилом
  * :placeholder-shown, без скрипта. Этими же классами рисуется список выбора (Кит.Выбор).
+ * Фокус в поле-списке (поле-список.css) — внутри .field__chips.
  *   .field { --field-height: 48px; --field-shape: var(--md-sys-shape-corner-small); } */
 
 .field {
@@ -119,14 +120,14 @@ select.field__input { appearance: none; cursor: pointer; }
 }
 
 /* Подпись наверху: фокус, значение либо класс field--floated от сервера. */
-.field__input:focus ~ .field__label,
+:is(.field__input:focus, .field__chips:focus-within) ~ .field__label,
 .field__input:not(:placeholder-shown) ~ .field__label,
 .field__input:autofill ~ .field__label,
 .field--floated .field__label {
 	font: var(--md-sys-typescale-body-small);
 	letter-spacing: var(--md-sys-typescale-body-small-tracking);
 }
-.field__input:focus ~ .field__label { color: var(--_accent); }
+:is(.field__input:focus, .field__chips:focus-within) ~ .field__label { color: var(--_accent); }
 
 /* --- outlined: контур — fieldset, вырез под подпись — его легенда --- */
 
@@ -156,7 +157,7 @@ select.field__input { appearance: none; cursor: pointer; }
 }
 .field__notch > span { display: inline-block; padding: 0 4px; }
 
-.field--outlined .field__input:focus ~ .field__label,
+.field--outlined :is(.field__input:focus, .field__chips:focus-within) ~ .field__label,
 .field--outlined .field__input:not(:placeholder-shown) ~ .field__label,
 .field--outlined .field__input:autofill ~ .field__label,
 .field--outlined.field--floated .field__label {
@@ -164,7 +165,7 @@ select.field__input { appearance: none; cursor: pointer; }
 	left: 16px;
 	max-width: calc(100% - 32px);
 }
-.field--outlined .field__input:focus ~ .field__outline .field__notch,
+.field--outlined :is(.field__input:focus, .field__chips:focus-within) ~ .field__outline .field__notch,
 .field--outlined .field__input:not(:placeholder-shown) ~ .field__outline .field__notch,
 .field--outlined .field__input:autofill ~ .field__outline .field__notch,
 .field--outlined.field--floated .field__notch {
@@ -173,7 +174,7 @@ select.field__input { appearance: none; cursor: pointer; }
 }
 
 .field--outlined .field__box:hover .field__outline { border-color: var(--md-sys-color-on-surface); }
-.field--outlined .field__input:focus ~ .field__outline {
+.field--outlined :is(.field__input:focus, .field__chips:focus-within) ~ .field__outline {
 	border-width: 2px;
 	border-color: var(--_accent);
 	padding: 0 11px;
@@ -198,7 +199,7 @@ select.field__input { appearance: none; cursor: pointer; }
 }
 .field--filled .field__box:focus-within::after { border-bottom: 2px solid var(--_accent); }
 .field--filled .field__box:has(.field__label) .field__input { padding: 24px 0 8px; }
-.field--filled .field__input:focus ~ .field__label,
+.field--filled :is(.field__input:focus, .field__chips:focus-within) ~ .field__label,
 .field--filled .field__input:not(:placeholder-shown) ~ .field__label,
 .field--filled .field__input:autofill ~ .field__label,
 .field--filled.field--floated .field__label { top: 16px; }

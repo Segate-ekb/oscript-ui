@@ -1,0 +1,25 @@
+/* Поле-список: плашки и строка набора вместо одной строки. Разметку внутри .field__chips создаёт
+ * скрипт; без него поле остаётся обычным, со значением через запятую. Плашки — чипы, их облик
+ * меняется переменными чипа:
+ *   .field .chip { --chip-height: 28px; } */
+
+.field__chips {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	padding: calc((var(--field-height) - 32px) / 2) 0;
+}
+/* Плашки стоят в одном ряду со строкой набора, а список нужен скринридеру. */
+.field__chip-list { display: contents; }
+.field__chips .field__input { flex: 1 1 80px; align-self: center; padding: 4px 0; }
+/* Строка набора растёт с текстом: пустой хватает места в хвосте ряда, длинная уходит на новый. */
+@supports (field-sizing: content) {
+	.field__chips .field__input { flex-basis: auto; min-width: 40px; max-width: 100%; field-sizing: content; }
+}
+
+/* У заливки подпись стоит над плашками; пустое поле — обычной высоты. */
+.field--filled .field__box:has(.field__label) .field__chips { padding: 24px 0 8px; }
+.field--filled .field__box:has(.field__label) .field__chips .field__input { padding: 0; }
