@@ -1,5 +1,6 @@
 /* Площадка выбора файла (data-file-drop): принимает перетащенное в любом своём месте
- * и подсвечивается, пока файл несут над ней. */
+ * и подсвечивается, пока файл несут над ней. Выбор одной кнопкой (data-file-name): рядом
+ * с кнопкой стоят имена выбранных файлов. */
 (function () {
 	'use strict';
 
@@ -40,5 +41,26 @@
 		}
 		input.files = files;
 		input.dispatchEvent(new Event('change', { bubbles: true }));
+	});
+
+	function showName(input) {
+		var place = input.closest('.file__compact');
+		place = place && place.querySelector('[data-file-name]');
+		if (place) {
+			place.textContent = Array.from(input.files).map(function (file) { return file.name; }).join(', ');
+		}
+	}
+
+	document.addEventListener('change', function (event) {
+		if (event.target.type === 'file') {
+			showName(event.target);
+		}
+	});
+
+	/* Значения сбрасываются после события, а не до него. */
+	document.addEventListener('reset', function (event) {
+		setTimeout(function () {
+			event.target.querySelectorAll('input[type="file"]').forEach(showName);
+		});
 	});
 })();

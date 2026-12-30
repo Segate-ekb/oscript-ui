@@ -1,9 +1,10 @@
 /* Выбор файла: кнопка tonal с именем файла либо площадка для перетаскивания. Кнопка —
  * родная часть <input type="file"> (::file-selector-button), имя файла рядом пишет браузер.
- *   .file { --file-zone-shape: var(--md-sys-shape-corner-large); } */
+ *   .file { --file-zone-shape: var(--md-sys-shape-corner-large); --file-button-height: 32px; } */
 
 .file {
 	--file-zone-shape: var(--md-sys-shape-corner-medium);
+	--file-button-height: 40px;
 	--_line: var(--md-sys-color-outline);
 	--_layer: 0%;
 
@@ -30,7 +31,7 @@
 	cursor: pointer;
 }
 .file__input::file-selector-button {
-	height: 40px;
+	height: var(--file-button-height);
 	margin: 0 16px 0 0;
 	padding: 0 24px;
 	border: 0;
@@ -56,6 +57,61 @@
 	left: 16px;
 	color: var(--md-sys-color-on-secondary-container);
 	pointer-events: none;
+}
+
+/* --- compact: одна кнопка, ввод лежит на ней прозрачным --- */
+
+.file__compact { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
+.file__button {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	min-height: var(--file-button-height);
+	padding: 0 24px 0 16px;
+	border-radius: var(--md-sys-shape-corner-full);
+	color: var(--md-sys-color-on-secondary-container);
+	background-color: color-mix(in srgb, var(--md-sys-color-on-secondary-container) var(--_layer),
+		var(--md-sys-color-secondary-container));
+	cursor: pointer;
+}
+.file__button:hover { --_layer: var(--kit-state-hover); }
+.file__button:active { --_layer: var(--kit-state-pressed); }
+.file__button:has(.file__input:focus-visible) {
+	outline: 3px solid var(--md-sys-color-secondary);
+	outline-offset: 2px;
+}
+.file__button-icon { --icon-size: 18px; flex: none; }
+.file__button .file__label {
+	color: inherit;
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+.file__name {
+	min-width: 0;
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	overflow-wrap: anywhere;
+}
+.file__name:empty { display: none; }
+/* Цель нажатия — не меньше 48 px: ввод выступает за край кнопки и места не занимает. */
+@media not (scripting: none) {
+	.file__button .file__input {
+		position: absolute;
+		inset: min(0px, (var(--file-button-height) - 48px) / 2) 0;
+		width: 100%;
+		opacity: 0;
+		font-size: 0;
+	}
+	.file__button .file__input::file-selector-button { width: 100%; height: 100%; }
+}
+@media (scripting: none) {
+	.file .file__button,
+	.file .file__button:has(:disabled) { flex-direction: column; align-items: start; padding: 0; border-radius: 0; background: none; }
+	.file__button .file__button-icon { display: none; }
+	.file__button .file__label { color: var(--md-sys-color-on-surface); }
 }
 
 /* --- zone --- */
@@ -96,7 +152,7 @@
 .file > .field__notes { padding: 0; }
 .file--error { --_line: var(--md-sys-color-error); }
 .file--error .field__notes,
-.file--error .file__label { color: var(--md-sys-color-error); }
+.file--error .file__label:not(.file__button *) { color: var(--md-sys-color-error); }
 
 .file:has(.file__input:disabled) {
 	--_line: var(--kit-color-disabled-container);
@@ -107,6 +163,8 @@
 .file:has(.file__input:disabled) .file__label,
 .file:has(.file__input:disabled) .file__hint,
 .file:has(.file__input:disabled) .file__icon,
+.file:has(.file__input:disabled) .file__button,
 .file:has(.file__input:disabled) .file__zone-icon,
 .file:has(.file__input:disabled) .field__notes { color: var(--kit-color-disabled-content); }
+.file__button:has(.file__input:disabled),
 .file__input:disabled::file-selector-button { background-color: var(--kit-color-disabled-container); }
