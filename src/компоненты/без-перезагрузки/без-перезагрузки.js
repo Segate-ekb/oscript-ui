@@ -720,7 +720,7 @@
 		if (dialog && guests.has(dialog)) {
 			if (here) {
 				resolveAddresses(twin, response.url);
-				twin.removeAttribute('data-close-href');
+				settleIn(twin);
 				refused = refused || Boolean(wrongIn(twin));
 				ids = { was: response.url, now: response.url };
 				update(guests.get(dialog), twin, dialog, { fresh: false, forced: forced, after: reset });
@@ -813,9 +813,15 @@
 		});
 	}
 
+	// Чужое окно закрывается на месте: адрес вкладки не менялся, а само окно после закрытия убирают.
+	function settleIn(dialog) {
+		dialog.removeAttribute('data-close-href');
+		dialog.removeAttribute('data-close-leave');
+	}
+
 	function receive(dialog, url) {
 		resolveAddresses(dialog, url);
-		dialog.removeAttribute('data-close-href'); // адрес вкладки не менялся
+		settleIn(dialog);
 		dialog.setAttribute('open', '');
 		var live = graft(dialog);
 		guests.set(live, dialog);

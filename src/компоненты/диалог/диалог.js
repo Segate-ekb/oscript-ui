@@ -1,11 +1,13 @@
 /* Диалог и листы (dialog[data-modal]). Открывает, закрывает и держит фокус сам браузер;
- * скрипт нужен трём вещам:
+ * скрипт нужен четырём вещам:
  *   — слой, напечатанный открытым, становится модальным: фокус внутри, страница под ним замерла;
  *     с адресом закрытия (data-close-href) этот адрес после закрытия встаёт в строку браузера —
  *     обновление страницы слой снова не откроет. То же со слоем, который появился на странице
  *     позже: о нём говорит событие kit:update;
  *   — ссылка с data-dialog-open или data-dialog-close открывает и закрывает слой на месте;
  *     без скрипта она ведёт на страницу, где слой уже открыт или его нет;
+ *   — слой с data-close-leave закрывается уходом: ссылки в нём ведут на свой адрес, туда же уводит
+ *     Esc, и к странице, на которую вернулись кнопкой «Назад», содержимое слоя не возвращается;
  *   — подстраховка там, где нет command/commandfor или closedby. */
 (function () {
 	'use strict';
@@ -35,8 +37,9 @@
 		}
 		var opens = link.hasAttribute('data-dialog-open');
 		var dialog = document.getElementById(link.getAttribute(opens ? 'data-dialog-open' : 'data-dialog-close'));
-		if (!(dialog instanceof HTMLDialogElement) || dialog.open === opens) {
-			return; // слоя на странице нет — переход
+		if (!(dialog instanceof HTMLDialogElement) || dialog.open === opens
+			|| (!opens && dialog.hasAttribute('data-close-leave'))) {
+			return; // слоя на странице нет либо закрыть его значит уйти — переход
 		}
 		event.preventDefault();
 		if (opens) {
@@ -44,6 +47,32 @@
 		} else {
 			dialog.close();
 		}
+	});
+
+	var left = null; // слой, из которого уходят
+
+	function leave(dialog) {
+		left = dialog;
+		location.assign(dialog.getAttribute('data-close-href'));
+	}
+
+	// Esc: событие cancel не всплывает — ловится по пути вниз. Слой стоит, пока не придёт страница.
+	document.addEventListener('cancel', function (event) {
+		var dialog = event.target;
+		if (dialog instanceof HTMLDialogElement && dialog.hasAttribute('data-close-leave')
+			&& dialog.getAttribute('closedby') !== 'none') {
+			event.preventDefault();
+			leave(dialog);
+		}
+	}, true);
+
+	// Страницу браузер может отложить целиком и вернуть по кнопке «Назад» — уже без этого слоя.
+	window.addEventListener('pagehide', function () {
+		document.querySelectorAll('dialog[data-close-leave]').forEach(function (dialog) {
+			if (dialog.open || dialog === left) {
+				dialog.remove();
+			}
+		});
 	});
 
 	if (!('command' in HTMLButtonElement.prototype)) {
@@ -78,10 +107,13 @@
 		document.addEventListener('pointerdown', function (event) { pressed = outside(event); });
 		document.addEventListener('click', function (event) {
 			if (pressed && pressed === outside(event)) {
-				pressed.close();
+				if (pressed.hasAttribute('data-close-leave')) {
+					leave(pressed);
+				} else {
+					pressed.close();
+				}
 			}
 		});
-		// Esc: событие cancel не всплывает — ловится по пути вниз.
 		document.addEventListener('cancel', function (event) {
 			if (event.target instanceof HTMLDialogElement && event.target.getAttribute('closedby') === 'none') {
 				event.preventDefault();
