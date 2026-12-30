@@ -1,0 +1,48 @@
+/* Секция: поля сверху и снизу 48, от 840 — 64; заголовок headline, под ним вводный абзац.
+ *   .section { --section-padding: 96px; --section-color: var(--md-sys-color-surface-bright); } */
+
+.section {
+	--section-padding: var(--kit-space-7);
+	--section-color: transparent;
+	--section-on-color: var(--md-sys-color-on-surface);
+	--section-text-color: var(--md-sys-color-on-surface-variant);
+
+	color: var(--section-on-color);
+	background: var(--section-color);
+}
+@media (min-width: 840px) { .section { --section-padding: var(--kit-space-8); } }
+
+.section--container { --section-color: var(--md-sys-color-surface-container); }
+.section--primary {
+	--section-color: var(--md-sys-color-primary-container);
+	--section-on-color: var(--md-sys-color-on-primary-container);
+	--section-text-color: var(--md-sys-color-on-primary-container);
+}
+
+.section__inner { display: flex; flex-direction: column; gap: var(--kit-space-6); padding-block: var(--section-padding); }
+.section__header { display: flex; flex-direction: column; gap: 8px; }
+
+.section__overline {
+	margin: 0;
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	color: var(--md-sys-color-primary);
+}
+.section--primary .section__overline { color: inherit; }
+
+.section__title {
+	margin: 0;
+	font: var(--md-sys-typescale-headline-medium);
+	letter-spacing: var(--md-sys-typescale-headline-medium-tracking);
+	overflow-wrap: break-word;
+	text-wrap: balance;
+}
+@media (min-width: 840px) {
+	.section__title {
+		font: var(--md-sys-typescale-headline-large);
+		letter-spacing: var(--md-sys-typescale-headline-large-tracking);
+	}
+}
+.section__text { max-width: 70ch; margin: 0; color: var(--section-text-color); }
+
+.section--center .section__header { align-items: center; text-align: center; }
