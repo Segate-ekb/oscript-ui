@@ -78,6 +78,19 @@ select.field__input { appearance: none; cursor: pointer; }
 	input:has(~ [data-clear])::-webkit-search-cancel-button { display: none; }
 }
 
+/* «?» справки — последней в поле; подпись, которая лежит на месте значения, до неё не доходит. */
+.field__box > .help { margin: -8px -16px -8px -12px; }
+.field__box:has(> .help) .field__label { max-width: calc(100% - var(--_label-left) - 48px); }
+
+/* Цвет: браузер рисует образец — на всю строку значения. */
+.field__input[type="color"] { height: 56px; border-radius: 0; cursor: pointer; }
+.field__input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.field__input[type="color"]::-webkit-color-swatch,
+.field__input[type="color"]::-moz-color-swatch {
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
 .field__affix {
 	font: var(--md-sys-typescale-body-large);
 	color: var(--md-sys-color-on-surface-variant);
@@ -194,7 +207,8 @@ select.field__input { appearance: none; cursor: pointer; }
 .field--textarea .field__box { align-items: flex-start; }
 .field--textarea .field__icon,
 .field--textarea .field__affix { margin-top: 16px; }
-.field--textarea .field__button { margin-top: 4px; }
+.field--textarea .field__button,
+.field--textarea .field__box > .help { margin-top: 4px; }
 .field--textarea .field__label { top: 28px; }
 
 /* --- под полем: пояснение или ошибка и счётчик знаков --- */

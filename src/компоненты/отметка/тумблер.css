@@ -82,6 +82,11 @@
 	justify-content: space-between;
 	gap: 16px;
 }
+/* «?» — колонкой слева от тумблера: тумблеры соседних строк стоят ровно, есть справка или нет. */
+.switch--label-start .choice__line { position: relative; }
+.switch--label-start .choice__line > .choice__row { flex: 1; }
+.switch--label-start .choice__line .choice__label { padding-right: 48px; }
+.switch--label-start .choice__line > .help { position: absolute; top: 0; right: calc(var(--_control) + 8px); }
 .switch--label-start .choice__note { padding: 0 calc(var(--_control) + 16px) 8px 0; }
 
 .switch:has(.switch__input:disabled) {

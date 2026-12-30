@@ -22,6 +22,10 @@
 	cursor: pointer;
 }
 
+/* Строка с «?»: справка стоит рядом с подписью и отметку не переключает. */
+.choice__line { display: flex; align-items: flex-start; max-width: 100%; }
+.choice__line > .help { --help-icon: 20px; margin-left: -4px; }
+
 .choice__control {
 	--_bg: transparent;
 	--_fg: var(--md-sys-color-on-surface);

@@ -28,6 +28,9 @@
 	font: var(--md-sys-typescale-body-large);
 	letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
+.field--select:not(.field--floated) .field__box:has(> .help) .field__input:not(:focus):has(option[value=""]:checked) ~ .field__label {
+	max-width: calc(100% - var(--_label-left) - 88px);
+}
 .field--select:not(.field--floated) .field__input:not(:focus):has(option[value=""]:checked) ~ .field__outline .field__notch {
 	max-width: .01px;
 }
