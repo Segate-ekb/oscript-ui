@@ -41,6 +41,9 @@
 	flex-direction: column;
 	padding-top: 16px;
 }
+/* Группа из одних отметок (радио, флажки, тумблеры) стоит плотно: у каждой отметки
+   и так цель нажатия 48 px. */
+.fieldset__body:has(> .choice):not(:has(> .field)) { gap: 0; padding-top: var(--kit-space-1); }
 .fieldset__body--row { flex-flow: row wrap; align-items: flex-start; }
 .fieldset__body--row > .field { flex: 1 1 200px; }
 
