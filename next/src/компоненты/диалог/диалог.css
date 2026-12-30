@@ -1,0 +1,186 @@
+/* Диалог. Material 3: форма extra-large (28), поля 24, ширина 280…560, surface-container-high,
+ * тень уровня 3, затемнение 32 %.
+ *   .dialog { --dialog-width: 720px; --dialog-shape: var(--md-sys-shape-corner-large); }
+ *
+ * Первая половина файла — .modal, общее у диалога и обоих листов (лист.css): <dialog>
+ * поверх страницы, затемнение, появление и уход, крестик. */
+
+/* --- модальный слой ---
+ * Тег с data-modal живёт поверх страницы, без него (слово .ВПотоке) это обычный блок.
+ * Открытым он бывает двумя путями: :modal — открыт браузером; [open] без :modal — напечатан
+ * открытым, а скрипта нет: тогда затемнение рисует тень. */
+
+.modal {
+	--_scrim: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent);
+	--_away: none; /* откуда слой появляется и куда уходит */
+
+	position: static;
+	flex-direction: column;
+	width: auto;
+	max-width: 100%;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	color: var(--md-sys-color-on-surface);
+}
+.modal[open] { display: flex; }
+/* Фокус на самом слое — когда внутри нечего выбрать: обводить всё окно незачем. */
+.modal:focus-visible { outline: none; }
+
+.modal[data-modal] {
+	position: fixed;
+	inset: 0;
+	z-index: var(--kit-z-snackbar);
+	overscroll-behavior: contain;
+	opacity: 0;
+	transform: var(--_away);
+	transition: opacity var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-linear),
+		transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized-accelerate),
+		display var(--md-sys-motion-duration-short4) allow-discrete,
+		overlay var(--md-sys-motion-duration-short4) allow-discrete;
+}
+.modal[data-modal][open] {
+	opacity: 1;
+	transform: none;
+	transition-duration: var(--md-sys-motion-duration-short4), var(--md-sys-motion-duration-medium4);
+	transition-timing-function: var(--md-sys-motion-easing-linear), var(--md-sys-motion-easing-emphasized-decelerate);
+}
+@starting-style {
+	.modal[data-modal][open] { opacity: 0; transform: var(--_away); }
+}
+.modal[data-modal][open]:not(:modal) { box-shadow: 0 0 0 100vmax var(--_scrim); }
+
+.modal::backdrop {
+	overflow: hidden;
+	overscroll-behavior: contain;
+	background: var(--_scrim);
+	opacity: 0;
+	transition: opacity var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-linear),
+		display var(--md-sys-motion-duration-short4) allow-discrete,
+		overlay var(--md-sys-motion-duration-short4) allow-discrete;
+}
+.modal[open]::backdrop { opacity: 1; }
+@starting-style {
+	.modal[open]::backdrop { opacity: 0; }
+}
+
+/* Страница под слоем не прокручивается: колесо гасит затемнение, палец — сама страница.
+   На экране с мышью её не запираем: пропала бы полоса прокрутки и содержимое дёрнулось бы. */
+@media (pointer: coarse) {
+	:root:has(.modal:modal) { overflow: hidden; }
+}
+
+.modal__close {
+	--_fg: var(--md-sys-color-on-surface-variant);
+
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+}
+
+/* --- диалог --- */
+
+.dialog {
+	--dialog-width: 560px;
+	--dialog-shape: var(--md-sys-shape-corner-extra-large);
+	--_away: translateY(-50px);
+
+	max-width: min(var(--dialog-width), 100%);
+	border-radius: var(--dialog-shape);
+	background: var(--md-sys-color-surface-container-high);
+	box-shadow: var(--md-sys-elevation-level3);
+}
+.dialog[data-modal] {
+	width: fit-content;
+	min-width: min(280px, 100% - 48px);
+	max-width: min(var(--dialog-width), 100% - 48px);
+	height: fit-content;
+	max-height: calc(100dvh - 48px);
+	margin: auto;
+}
+
+.dialog__header {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 16px;
+	padding: 24px 24px 0;
+}
+.dialog__header:last-child { padding-bottom: 24px; }
+.dialog__header .modal__close { display: none; }
+
+.dialog__icon { align-self: center; color: var(--md-sys-color-secondary); }
+
+.dialog__headline {
+	margin: 0;
+	font: var(--md-sys-typescale-headline-small);
+	letter-spacing: var(--md-sys-typescale-headline-small-tracking);
+	overflow-wrap: anywhere;
+}
+.dialog--icon .dialog__headline { text-align: center; }
+
+.dialog__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 16px;
+	min-height: 0;
+	padding: 24px;
+	overflow-y: auto;
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+/* 16 между заголовком и телом, но не вплотную к краю прокрутки: там живёт поднятая подпись поля. */
+.dialog__header + .dialog__body { padding-top: 16px; }
+
+.dialog__actions {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 0 24px 24px;
+}
+.dialog__header + .dialog__actions { padding-top: 24px; }
+
+/* --- во весь экран: на телефоне; на широком экране — окно полной ширины под форму --- */
+
+.dialog--fullscreen[data-modal] { width: 100%; }
+
+@media (max-width: 599.98px) {
+	.dialog--fullscreen { --_away: translateY(100%); }
+	.dialog--fullscreen[data-modal] {
+		max-width: none;
+		height: 100dvh;
+		max-height: none;
+		border-radius: 0;
+		background: var(--md-sys-color-surface);
+	}
+	.dialog--fullscreen .dialog__header {
+		flex-direction: row;
+		align-items: center;
+		gap: 4px;
+		min-height: 56px;
+		padding: 4px 16px 4px 4px;
+	}
+	.dialog--fullscreen .modal__close { display: inline-flex; }
+	.dialog--fullscreen .dialog__icon { display: none; }
+	.dialog--fullscreen .dialog__headline {
+		font: var(--md-sys-typescale-title-large);
+		letter-spacing: var(--md-sys-typescale-title-large-tracking);
+		text-align: start;
+	}
+	.dialog--fullscreen .dialog__actions {
+		padding: 12px 24px;
+		border-top: 1px solid var(--md-sys-color-outline-variant);
+	}
+}

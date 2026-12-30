@@ -1,0 +1,104 @@
+/* Меню. Material 3: surface-container, тень уровня 2, форма extra-small (4), ширина 112…280,
+ * пункт высотой 48 с полями 12, подпись label-large, значок 24.
+ *   .menu { --menu-width: 360px; --menu-shape: var(--md-sys-shape-corner-medium); }
+ *   .menu { --menu-item-height: 40px; } */
+
+.menu {
+	--menu-width: 280px;
+	--menu-shape: var(--md-sys-shape-corner-extra-small);
+	--menu-item-height: 48px;
+
+	display: inline-flex;
+	min-width: 0;
+	/* Имя якоря видно только внутри своего меню: панель находит свою кнопку, а не соседнюю. */
+	anchor-scope: --menu;
+}
+.menu > :first-child { anchor-name: --menu; }
+
+.menu__panel {
+	min-width: 112px;
+	max-width: min(var(--menu-width), 100vw - 16px);
+	padding: 8px 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 0;
+	border-radius: var(--menu-shape);
+	color: var(--md-sys-color-on-surface);
+	background: var(--md-sys-color-surface-container);
+	box-shadow: var(--md-sys-elevation-level2);
+}
+.menu--inline { display: block; width: fit-content; max-width: 100%; }
+
+/* --- панель у кнопки ---
+   Браузер, который не знает привязки к якорю, покажет её по центру окна. */
+
+.menu__panel[popover] {
+	max-height: calc(100dvh - 16px);
+	opacity: 0;
+	transform: scale(.9);
+	transition: opacity var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-linear),
+		transform var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard-accelerate),
+		display var(--md-sys-motion-duration-short2) allow-discrete,
+		overlay var(--md-sys-motion-duration-short2) allow-discrete;
+}
+.menu__panel[popover]:popover-open {
+	opacity: 1;
+	transform: none;
+	transition-duration: var(--md-sys-motion-duration-short2), var(--md-sys-motion-duration-short4);
+	transition-timing-function: var(--md-sys-motion-easing-linear), var(--md-sys-motion-easing-standard-decelerate);
+}
+@starting-style {
+	.menu__panel[popover]:popover-open { opacity: 0; transform: scale(.9); }
+}
+
+@supports (position-area: block-end) {
+	.menu__panel[popover] {
+		position-anchor: --menu;
+		position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+		inset: auto;
+		margin: 4px 0;
+	}
+	.menu--bottom-start > .menu__panel { position-area: block-end span-inline-end; transform-origin: top left; }
+	.menu--bottom-end > .menu__panel { position-area: block-end span-inline-start; transform-origin: top right; }
+	.menu--top-start > .menu__panel { position-area: block-start span-inline-end; transform-origin: bottom left; }
+	.menu--top-end > .menu__panel { position-area: block-start span-inline-start; transform-origin: bottom right; }
+}
+
+/* --- пункт --- */
+
+.menu__item {
+	--_fg: var(--md-sys-color-on-surface);
+	--_icon: var(--md-sys-color-on-surface-variant);
+
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	min-height: var(--menu-item-height);
+	padding: 4px 12px;
+	border: 0;
+	font: var(--md-sys-typescale-label-large);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	text-align: start;
+	text-decoration: none;
+}
+.menu__item:focus-visible { outline-offset: -3px; }
+.menu__item[aria-current] {
+	--_bg: var(--md-sys-color-secondary-container);
+	--_fg: var(--md-sys-color-on-secondary-container);
+	--_icon: var(--md-sys-color-on-secondary-container);
+}
+
+.menu__icon,
+.menu__end { flex: none; color: var(--_icon); }
+.menu__label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.menu__end { padding-left: 12px; }
+
+.menu__item:disabled,
+.menu__item[aria-disabled="true"] { --_icon: currentColor; }
+
+.menu__divider {
+	height: 1px;
+	margin: 8px 0;
+	background: var(--md-sys-color-outline-variant);
+}

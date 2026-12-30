@@ -1,0 +1,76 @@
+/* Снекбар. Material 3: inverse-surface, форма extra-small (4), тень уровня 3, высота от 48,
+ * текст body-medium, действие inverse-primary; на телефоне во всю ширину с полями 16.
+ *   .snackbar { --snackbar-width: 480px; }
+ *   :root { --snackbar-offset: 80px; }   отступ снизу: высота нижней панели навигации, чтобы
+ *                                        сообщение встало над ней, а не поверх */
+
+.snackbar {
+	--snackbar-width: 600px;
+
+	position: fixed;
+	bottom: calc(var(--snackbar-offset, 0px) + env(safe-area-inset-bottom) + 16px);
+	left: 16px;
+	right: 16px;
+	z-index: var(--kit-z-snackbar);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	min-height: 48px;
+	padding: 0 4px 0 16px;
+	border-radius: var(--md-sys-shape-corner-extra-small);
+	color: var(--md-sys-color-inverse-on-surface);
+	background: var(--md-sys-color-inverse-surface);
+	box-shadow: var(--md-sys-elevation-level3);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	animation: snackbar-in var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized-decelerate) backwards;
+}
+@media (min-width: 600px) {
+	.snackbar {
+		width: fit-content;
+		min-width: 344px;
+		max-width: min(var(--snackbar-width), 100% - 48px);
+		margin-inline: auto;
+	}
+}
+
+.snackbar--inline {
+	position: static;
+	width: auto;
+	margin: 0;
+	animation: none;
+}
+
+/* Уход — анимацией листа, без скрипта: в конце сообщение невидимо и не нажимается. */
+.snackbar--leaving {
+	animation: snackbar-in var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized-decelerate) backwards,
+		snackbar-out var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized-accelerate) var(--snackbar-hold, 5s) forwards;
+}
+.snackbar--leaving:hover,
+.snackbar--leaving:focus-within { animation-play-state: paused; }
+
+@keyframes snackbar-in { from { opacity: 0; transform: translateY(100%); } }
+@keyframes snackbar-out { to { opacity: 0; visibility: hidden; } }
+
+.snackbar__text { flex: 1 1 160px; min-width: 0; padding: 14px 12px 14px 0; overflow-wrap: anywhere; }
+
+/* Кнопка внутри — любого вида: здесь она всегда текстовая, цветом inverse-primary. */
+.snackbar__action { --_fg: var(--md-sys-color-inverse-primary); }
+.snackbar__action > * { --_fg: inherit; --_bg: transparent; }
+
+.snackbar__close {
+	--_fg: var(--md-sys-color-inverse-on-surface);
+
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+}
+/* Крестик работает скриптом; без него он обманывал бы. */
+@media (scripting: none) { .snackbar__close { display: none; } }

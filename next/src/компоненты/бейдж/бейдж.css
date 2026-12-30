@@ -1,0 +1,47 @@
+/* Бейдж. Material 3: цвет error, с числом — высота 16, поля 4, label-small; точка — 6.
+ * Поверх узла: точка — в самом углу, число заходит на узел на 12 по ширине и на 14 по высоте.
+ *   .badge { --badge-color: var(--md-sys-color-primary); --badge-text: var(--md-sys-color-on-primary); }
+ *   .badge-host { --badge-inset: 8px; }   узел с полями (кнопка со значком): сдвинуть внутрь */
+
+.badge {
+	--badge-color: var(--md-sys-color-error);
+	--badge-text: var(--md-sys-color-on-error);
+
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	min-width: 16px;
+	height: 16px;
+	padding: 0 4px;
+	border-radius: 8px;
+	color: var(--badge-text);
+	background: var(--badge-color);
+	font: var(--md-sys-typescale-label-small);
+	letter-spacing: 0;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+.badge--dot { min-width: 6px; width: 6px; height: 6px; padding: 0; }
+
+.badge-host {
+	--badge-inset: 0px;
+
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	vertical-align: middle;
+}
+.badge-host > .badge {
+	position: absolute;
+	bottom: calc(100% - 14px - var(--badge-inset));
+	left: calc(100% - 12px - var(--badge-inset));
+	pointer-events: none;
+}
+.badge-host > .badge--dot {
+	top: var(--badge-inset);
+	right: var(--badge-inset);
+	bottom: auto;
+	left: auto;
+}

@@ -1,0 +1,34 @@
+/* Скелет: брусок цвета surface-container-highest, по нему бежит блик.
+ *   .skeleton { --skeleton-color: var(--md-sys-color-surface-container-high); }
+ * Размер одного скелета — словами .Ширина и .Высота: --skeleton-width и --skeleton-height. */
+
+.skeleton {
+	--skeleton-color: var(--md-sys-color-surface-container-highest);
+	--_glow: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, var(--skeleton-color));
+
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: var(--skeleton-width, 100%);
+	max-width: 100%;
+}
+
+.skeleton__bone {
+	height: var(--skeleton-height, 12px);
+	border-radius: var(--md-sys-shape-corner-extra-small);
+	background: var(--skeleton-color) linear-gradient(90deg, transparent 30%, var(--_glow) 50%, transparent 70%)
+		no-repeat 200% 0 / 200% 100%;
+	animation: skeleton-glow 1.8s var(--md-sys-motion-easing-linear) infinite;
+}
+/* Строка вместе с просветом занимает место строки body-medium: 4 + 12 + 4. */
+.skeleton--text { padding: 4px 0; }
+.skeleton--text .skeleton__bone:last-child:not(:first-child) { width: 60%; }
+
+.skeleton--rect .skeleton__bone { height: var(--skeleton-height, 120px); border-radius: var(--md-sys-shape-corner-medium); }
+
+.skeleton--circle { flex: none; width: var(--skeleton-width, 40px); }
+.skeleton--circle .skeleton__bone { height: auto; aspect-ratio: 1; border-radius: 50%; }
+
+@keyframes skeleton-glow { to { background-position: -100% 0; } }
+
+@media (prefers-reduced-motion: reduce) { .skeleton__bone { animation-name: none; } }
