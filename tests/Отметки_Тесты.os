@@ -90,6 +90,18 @@
 КонецПроцедуры
 
 &Тест
+Процедура ТумблерСловоСостоянияИмениНеМеняет() Экспорт
+
+	HTML = Кит.Тумблер("п", "Профиль").Состояния("Виден <всем>", "Скрыт").Пояснение("п").Рендер();
+
+	Ожидаем.Что(HTML).Содержит(" aria-labelledby=""switch-2-label"" aria-describedby=""switch-2 choice-1-note""");
+	Ожидаем.Что(HTML).Содержит("<span class=""choice__label"" id=""switch-2-label"">Профиль</span>"
+		+ "<span class=""switch__state"" id=""switch-2""><span class=""switch__state-on"">Виден &lt;всем&gt;</span>"
+		+ "<span class=""switch__state-off"">Скрыт</span></span></label>");
+
+КонецПроцедуры
+
+&Тест
 Процедура СправкаОтметкиСтоитВнеПодписи() Экспорт
 
 	Узлы = Новый Массив;

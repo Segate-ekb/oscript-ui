@@ -71,6 +71,17 @@
 .switch:has(:checked) .switch__icon--off,
 .switch:not(:has(:checked)) .switch__icon--on { display: none; }
 
+/* Слово состояния: печатаются оба, видно своё. */
+.switch__state {
+	padding: 10px 0;
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	overflow-wrap: anywhere;
+}
+.switch:has(:checked) .switch__state-off,
+.switch:not(:has(:checked)) .switch__state-on { display: none; }
+
 /* Нажимается вся дорожка: input живёт в едущем кружке и сдвинут на столько же обратно. */
 .switch__input { inset: -4px auto auto calc(-1 * var(--_x)); width: 52px; }
 .switch__input::before, .switch__input::after { display: none; }
@@ -82,11 +93,16 @@
 	justify-content: space-between;
 	gap: 16px;
 }
+/* Слово состояния — между подписью и тумблером, у самого тумблера. */
+.switch--label-start .choice__label:has(+ .switch__state) { flex: 1; order: 1; }
+.switch--label-start .switch__state { max-width: 40%; text-align: end; }
 /* «?» — колонкой слева от тумблера: тумблеры соседних строк стоят ровно, есть справка или нет. */
 .switch--label-start .choice__line { position: relative; }
 .switch--label-start .choice__line > .choice__row { flex: 1; }
 .switch--label-start .choice__line .choice__label { padding-right: 48px; }
 .switch--label-start .choice__line > .help { position: absolute; top: 0; right: calc(var(--_control) + 8px); }
+.switch--label-start .choice__line .choice__label:has(+ .switch__state) { padding-right: 0; }
+.switch--label-start .choice__line .switch__state { margin-right: 44px; }
 .switch--label-start .choice__note { padding: 0 calc(var(--_control) + 16px) 8px 0; }
 
 .switch:has(.switch__input:disabled) {
@@ -101,3 +117,4 @@
 	--_knob: var(--md-sys-color-surface);
 	--_icon: var(--kit-color-disabled-content);
 }
+.switch:has(.switch__input:disabled) .switch__state { color: var(--kit-color-disabled-content); }
