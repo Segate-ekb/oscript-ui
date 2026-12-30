@@ -52,6 +52,32 @@ select.field__input { appearance: none; cursor: pointer; }
 .field--leading .field__box { padding-left: 12px; }
 .field__icon--trailing { margin-right: -4px; pointer-events: none; }
 
+/* Кнопка внутри поля (очистить, показать пароль): круг 40 виден, цель нажатия — 48:
+   разницу держит прозрачная рамка. Отрицательные отступы ставят значок на место обычного
+   значка в конце и не дают кнопке раздвинуть поле. */
+.field__button {
+	--_fg: var(--md-sys-color-on-surface-variant);
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	margin: -8px -16px -8px -12px;
+	padding: 0;
+	border: 4px solid transparent;
+	border-radius: var(--md-sys-shape-corner-full);
+	background-clip: padding-box;
+}
+.field__button:focus-visible { outline-offset: -6px; }
+.field__button[aria-pressed="false"] > .icon + .icon,
+.field__button[aria-pressed="true"] > .icon:first-child { display: none; }
+/* Крестик — только у заполненного; родной крестик type="search" при нём лишний. */
+:placeholder-shown ~ [data-clear] { display: none; }
+@media (scripting: none) { .field__button { display: none; } }
+@media (scripting: enabled) {
+	input:has(~ [data-clear])::-webkit-search-cancel-button { display: none; }
+}
+
 .field__affix {
 	font: var(--md-sys-typescale-body-large);
 	color: var(--md-sys-color-on-surface-variant);
@@ -168,6 +194,7 @@ select.field__input { appearance: none; cursor: pointer; }
 .field--textarea .field__box { align-items: flex-start; }
 .field--textarea .field__icon,
 .field--textarea .field__affix { margin-top: 16px; }
+.field--textarea .field__button { margin-top: 4px; }
 .field--textarea .field__label { top: 28px; }
 
 /* --- под полем: пояснение или ошибка и счётчик знаков --- */
