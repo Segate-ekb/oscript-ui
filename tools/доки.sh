@@ -13,7 +13,7 @@ COMMAND="$1"
 shift
 case "$COMMAND" in
 	dev) set -- dev docs "$@" ;;
-	build) set -- build docs --out "$SITE" "$@"; rm -rf "$SITE" ;;
+	build) set -- build docs --out "$SITE" "$@" ;;
 	check) set -- check docs "$@" ;;
 	preview) set -- preview "$SITE" "$@" ;;
 	*) sed -n '2,9s/^# \{0,1\}//p' tools/доки.sh; exit 1 ;;

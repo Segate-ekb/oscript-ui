@@ -92,5 +92,6 @@
 	.Название("oscript-ui")
 	.Описание("UI-фреймворк для веб-приложений на OneScript: компоненты Material 3, тема из одного цвета, каркасы страниц")
 	.Ссылка("GitHub", "https://github.com/Segate-ekb/oscript-ui")
+	.АдресПравки("https://github.com/Segate-ekb/oscript-ui/edit/material/docs")
 	.Стиль("образцы.css")
 	.ПередПечатью("СОбразцами");
