@@ -1,7 +1,8 @@
 /* Отказ проверки под полем вместо пузыря браузера: у полей формы с data-field-errors и у поля,
  * которое несёт этот признак само. Проверяет по-прежнему браузер: негодную форму он не
  * отправляет, а скрипт переносит его отказ на место пояснения и ставит фокус в первое негодное
- * поле. Свои слова вместо слов браузера поле приносит в data-field-error-<ограничение>.
+ * поле. Свои слова вместо слов браузера поле приносит в data-field-error-<ограничение>, а слова
+ * приложения, общие для всех полей, — в таких же атрибутах шаблон знака ошибки: первый на странице.
  *
  * data-field-check="адрес" — значение судит ещё и сервер, пока его набирают: GET
  * адрес?имя=значение, ответ 409 — отказ, его текст — в теле; 2xx — годится. Всё прочее и сбой
@@ -53,6 +54,23 @@
 	function reasonOf(input) {
 		var found = REASONS.find(function (pair) { return input.validity[pair[0]]; });
 		return found ? found[1] : '';
+	}
+
+	// Слово приложения из настроек; «%1» в нём — предел, который стоит на самом поле. Пустой список
+	// просят выбрать, а не заполнить, о негодном значении говорят по типу поля: эти слова — по типу.
+	function commonWord(input, reason) {
+		var picked = /^(select|checkbox|file)/.exec(input.type);
+		var kind = picked ? picked[0] : reason === 'type' && input.type;
+		var text = [kind, reason].reduce(function (found, one) {
+			var name = 'data-field-error-' + one;
+			var words = !found && one && document.querySelector('template[data-field-error-icon][' + name + ']');
+			return words ? words.getAttribute(name) : found;
+		}, '');
+		return text.replace('%1', function () {
+			var limit = input.getAttribute(reason) || '';
+			return input.type === 'date' && limit
+				? new Date(limit + 'T00:00').toLocaleDateString(document.documentElement.lang || undefined) : limit;
+		});
 	}
 
 	// Отказ слышен там же, где виден: id — его строка, пусто — отказа нет. У поля-списка об этом
@@ -139,7 +157,7 @@
 	function showError(input) {
 		var host = hostOf(input);
 		var reason = reasonOf(input);
-		var text = input.getAttribute('data-field-error-' + reason) || input.validationMessage;
+		var text = input.getAttribute('data-field-error-' + reason) || commonWord(input, reason) || input.validationMessage;
 		var error = host.querySelector('[data-field-error]');
 
 		if (!error) {
