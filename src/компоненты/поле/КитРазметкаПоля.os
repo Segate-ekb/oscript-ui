@@ -133,8 +133,8 @@
 			Слова = Слова + КитРазметка.Атр("data-field-error-" + Отказ, Печать.Текст(Ключ, Неопределено));
 		КонецЦикла;
 	КонецЕсли;
-	Возврат "<template data-field-error-icon" + Слова + ">" + КитИконки.Разметка("error", "field__icon field__icon--trailing")
-		+ "</template>";
+	Возврат "<template data-field-error-icon" + Слова + ">"
+		+ КитИконки.Разметка("error", "field__icon field__icon--trailing") + "</template>";
 
 КонецФункции
 
