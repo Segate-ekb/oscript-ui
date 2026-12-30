@@ -47,3 +47,7 @@
 	.pagination__status { display: none; }
 	.pagination__item { min-width: var(--pagination-size); height: var(--pagination-size); }
 }
+
+/* Всего страниц неизвестно: «Назад», номер текущей, «Вперёд» — словами на любой ширине. */
+.pagination--open .pagination__status { display: block; }
+.pagination--open .pagination__item { gap: 4px; padding: 0 12px; }
