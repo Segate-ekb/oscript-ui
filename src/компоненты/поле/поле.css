@@ -2,11 +2,13 @@
  * в пустом поле и поднимается (body-small) при фокусе и при значении — правилом
  * :placeholder-shown, без скрипта. Этими же классами рисуется список выбора (Кит.Выбор).
  * Фокус в поле-списке (поле-список.css) — внутри .field__chips.
- *   .field { --field-height: 48px; --field-shape: var(--md-sys-shape-corner-small); } */
+ *   .field { --field-height: 48px; --field-shape: var(--md-sys-shape-corner-small);
+ *            --field-example-color: color-mix(in srgb, currentColor 65%, transparent); }  — пример бледнее */
 
 .field {
 	--field-height: 56px;
 	--field-shape: var(--md-sys-shape-corner-extra-small);
+	--field-example-color: var(--md-sys-color-on-surface-variant);
 	--_accent: var(--md-sys-color-primary);
 	--_line: var(--md-sys-color-outline);
 	--_label: var(--md-sys-color-on-surface-variant);
@@ -45,7 +47,7 @@
 	letter-spacing: var(--md-sys-typescale-body-large-tracking);
 	caret-color: var(--_accent);
 }
-.field__input::placeholder { color: var(--md-sys-color-on-surface-variant); opacity: 1; }
+.field__input::placeholder { color: var(--field-example-color); opacity: 1; }
 textarea.field__input { resize: vertical; min-height: var(--field-height); }
 select.field__input { appearance: none; cursor: pointer; }
 
