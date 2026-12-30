@@ -3,7 +3,8 @@
  *   .prose { --prose-width: 80ch; --prose-gap: 20px; --prose-scroll-offset: 24px; }
  *
  * :where(.prose) веса селектору не добавляет: узел кита внутри прозы (карточка, список)
- * оформлен своими классами, а не тегом. */
+ * оформлен своими классами, а не тегом. Чего его класс не задаёт, прозе тоже трогать нельзя,
+ * поэтому такие правила пишутся с :not([class]). */
 
 .prose {
 	--prose-width: 72ch;
@@ -19,9 +20,9 @@
 .prose--wide { max-width: none; }
 
 /* --- ритм --- */
-:where(.prose) :is(p, ul, ol, dl, pre, table, blockquote, figure, details) { margin: 0 0 var(--prose-gap); }
+:where(.prose) :is(p, ul, ol, dl, pre, blockquote, figure) { margin: 0 0 var(--prose-gap); }
 :where(.prose) :is(ul, ol, dl) :is(ul, ol, dl) { margin-bottom: 0; }
-:where(.prose) :is(blockquote, li, dl, dd, td, details, div, section) > :last-child { margin-bottom: 0; }
+:where(.prose) :is(blockquote, li, dl, dd, td, details, div, section) > :last-child:not([class]) { margin-bottom: 0; }
 /* узел кита и блок с классом своих отступов не имеют — им даёт их проза */
 .prose > [class] { margin-bottom: var(--prose-gap); }
 .prose > :last-child { margin-bottom: 0; }
@@ -69,11 +70,11 @@
 
 /* --- списки --- */
 :where(.prose) :is(ul, ol):not([class]) { padding-inline-start: 24px; }
-:where(.prose) li:not([class]) { margin-block: 4px; }
-:where(.prose) li:not([class])::marker { color: var(--md-sys-color-on-surface-variant); }
+:where(.prose) :is(ul, ol):not([class]) > li { margin-block: 4px; }
+:where(.prose) :is(ul, ol):not([class]) > li::marker { color: var(--md-sys-color-on-surface-variant); }
 /* пункт списка задач: флажок стоит на месте маркера */
-:where(.prose) li:has(> input[type="checkbox"], > p > input[type="checkbox"]) { list-style: none; }
-:where(.prose) li input[type="checkbox"] {
+:where(.prose) li:has(> input[type="checkbox"]:not([class]), > p > input[type="checkbox"]:not([class])) { list-style: none; }
+:where(.prose) li input[type="checkbox"]:not([class]) {
 	width: 16px;
 	height: 16px;
 	margin: 0 4px 0 -22px;
@@ -81,7 +82,7 @@
 	accent-color: var(--md-sys-color-primary);
 }
 :where(.prose) dt { font-weight: 500; }
-:where(.prose) dd { margin: 0 0 12px; padding-inline-start: 24px; color: var(--md-sys-color-on-surface-variant); }
+:where(.prose) dd:not([class]) { margin: 0 0 12px; padding-inline-start: 24px; color: var(--md-sys-color-on-surface-variant); }
 
 /* --- блоки --- */
 :where(.prose) blockquote {
@@ -95,13 +96,14 @@
 	border-top: 1px solid var(--md-sys-color-outline-variant);
 }
 :where(.prose) img:not([class]) { height: auto; border-radius: var(--md-sys-shape-corner-medium); }
-:where(.prose) figcaption {
+:where(.prose) figcaption:not([class]) {
 	margin-top: 8px;
 	font: var(--md-sys-typescale-body-small);
 	letter-spacing: var(--md-sys-typescale-body-small-tracking);
 	color: var(--md-sys-color-on-surface-variant);
 }
 :where(.prose) details:not([class]) {
+	margin-bottom: var(--prose-gap);
 	padding: 12px 16px;
 	border: 1px solid var(--md-sys-color-outline-variant);
 	border-radius: var(--md-sys-shape-corner-medium);
@@ -111,6 +113,7 @@
 
 /* --- таблица: не помещается — листается вбок сама, а не вся страница --- */
 :where(.prose) table:not([class]) {
+	margin-bottom: var(--prose-gap);
 	display: block;
 	width: fit-content;
 	max-width: 100%;
