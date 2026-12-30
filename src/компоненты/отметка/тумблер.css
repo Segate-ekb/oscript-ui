@@ -77,8 +77,10 @@
 	color: var(--md-sys-color-on-surface-variant);
 	font: var(--md-sys-typescale-body-medium);
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
-	overflow-wrap: anywhere;
 }
+/* Тесно — подпись и состояние переносятся по словам, а не посередине слова. */
+.switch__state,
+.switch .choice__label:has(+ .switch__state) { min-width: min-content; overflow-wrap: break-word; }
 .switch:has(:checked) .switch__state-off,
 .switch:not(:has(:checked)) .switch__state-on { display: none; }
 
@@ -104,6 +106,39 @@
 .switch--label-start .choice__line .choice__label:has(+ .switch__state) { padding-right: 0; }
 .switch--label-start .choice__line .switch__state { margin-right: 44px; }
 .switch--label-start .choice__note { padding: 0 calc(var(--_control) + 16px) 8px 0; }
+
+/* Узкий экран: слово состояния — под подписью, во всю её ширину. */
+@media (max-width: 599px) {
+	.switch .choice__row:has(> .choice__label + .switch__state) {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		gap: 0 var(--_gap);
+	}
+	.switch--label-start .choice__row:has(> .choice__label + .switch__state) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 16px;
+	}
+	.switch .choice__label + .switch__state {
+		grid-area: 2 / 2;
+		max-width: none;
+		min-width: 0;
+		margin: 0;
+		padding: 0 0 8px;
+		overflow-wrap: anywhere;
+		text-align: start;
+	}
+	.switch .choice__label:has(+ .switch__state) {
+		min-width: 0;
+		padding-bottom: 0;
+		overflow-wrap: anywhere;
+	}
+	.switch .switch__track:has(~ .switch__state) { grid-area: 1 / 1 / 3; }
+	.switch--label-start .switch__track:has(~ .switch__state) { grid-area: 1 / 2 / 3; }
+	.switch--label-start .choice__label:has(+ .switch__state) { grid-area: 1 / 1; }
+	.switch--label-start .choice__label + .switch__state { grid-area: 2 / 1; }
+	.switch--label-start .choice__line .choice__label:has(+ .switch__state) { padding-right: 48px; }
+}
 
 .switch:has(.switch__input:disabled) {
 	--_track: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 12%, transparent);
