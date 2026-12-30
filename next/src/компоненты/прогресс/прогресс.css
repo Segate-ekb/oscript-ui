@@ -1,0 +1,105 @@
+/* Прогресс. Material 3: индикатор primary, дорожка secondary-container, толщина 4, концы
+ * скруглены, между индикатором и дорожкой просвет 4, в конце линии точка; кольцо — 40.
+ *   .progress { --progress-thickness: 8px; --progress-size: 64px; }
+ *   .progress { --progress-color: var(--md-sys-color-tertiary); }
+ * Сколько сделано — переменной --progress-value (0…100) на самом теге. */
+
+.progress {
+	--progress-thickness: 4px;
+	--progress-size: 40px;
+	--progress-color: var(--md-sys-color-primary);
+	--progress-track: var(--md-sys-color-secondary-container);
+	--_value: var(--progress-value, 0);
+}
+
+/* --- линия: ::before — сделанное, ::after — остаток дорожки с точкой в конце --- */
+
+.progress--linear {
+	position: relative;
+	width: 100%;
+	height: var(--progress-thickness);
+	overflow: hidden;
+	border-radius: calc(var(--progress-thickness) / 2);
+}
+.progress--linear::before,
+.progress--linear::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	transition: right var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
+		left var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+.progress--linear::before { right: calc(100% - var(--_value) * 1%); background: var(--progress-color); }
+.progress--linear::after {
+	left: calc(var(--_value) * 1% + min(var(--_value) * 1px, 4px));
+	background: radial-gradient(circle at calc(100% - 2px) 50%, var(--progress-color) 2px, transparent 2.5px) var(--progress-track);
+}
+
+/* Конца не видно: две полосы одна за другой бегут по дорожке. */
+.progress--linear.progress--indeterminate { background: var(--progress-track); }
+.progress--linear.progress--indeterminate::before,
+.progress--linear.progress--indeterminate::after {
+	background: var(--progress-color);
+	transition: none;
+	animation: progress-long 2s var(--md-sys-motion-easing-linear) infinite;
+}
+.progress--linear.progress--indeterminate::after { animation-name: progress-short; }
+
+@keyframes progress-long {
+	0% { left: -40%; right: 100%; }
+	60%, 100% { left: 100%; right: -90%; }
+}
+@keyframes progress-short {
+	0%, 40% { left: -100%; right: 100%; }
+	100% { left: 107%; right: -8%; }
+}
+
+/* --- кольцо: дуги отмерены в сотых длины окружности (pathLength="100") --- */
+
+.progress--circular { display: inline-block; flex: none; width: var(--progress-size); height: var(--progress-size); vertical-align: middle; }
+
+.progress__ring { display: block; width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
+
+.progress__track,
+.progress__indicator {
+	cx: 50%;
+	cy: 50%;
+	r: calc((var(--progress-size) - var(--progress-thickness)) / 2);
+	fill: none;
+	stroke-width: var(--progress-thickness);
+	stroke-linecap: round;
+	transition: stroke-dasharray var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
+		stroke-dashoffset var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+.progress__indicator { stroke: var(--progress-color); stroke-dasharray: calc(var(--_value) * 1px) 100px; }
+/* Дорожка начинается за сделанным: 7 — просвет вместе со скруглёнными концами дуг. */
+.progress__track {
+	stroke: var(--progress-track);
+	stroke-dasharray: max(0px, 86px - var(--_value) * 1px) 200px;
+	stroke-dashoffset: calc(-7px - var(--_value) * 1px);
+}
+
+/* Конца не видно: дуга растёт и сжимается, кольцо вращается. */
+.progress--circular.progress--indeterminate .progress__track { display: none; }
+.progress--circular.progress--indeterminate .progress__ring { animation: progress-rotate 1.6s linear infinite; }
+.progress--circular.progress--indeterminate .progress__indicator {
+	stroke-dasharray: 60px 100px;
+	animation: progress-dash 1.6s var(--md-sys-motion-easing-standard) infinite;
+}
+@keyframes progress-rotate { to { transform: rotate(270deg); } }
+@keyframes progress-dash {
+	0% { stroke-dasharray: 2px 200px; stroke-dashoffset: 0; }
+	50% { stroke-dasharray: 75px 200px; stroke-dashoffset: -12px; }
+	100% { stroke-dasharray: 2px 200px; stroke-dashoffset: -98px; }
+}
+
+/* Без движения: индикатор стоит на месте, а не мелькает. */
+@media (prefers-reduced-motion: reduce) {
+	.progress.progress--indeterminate { --_value: 40; }
+	.progress.progress--indeterminate::before,
+	.progress.progress--indeterminate::after,
+	.progress.progress--indeterminate .progress__ring,
+	.progress.progress--indeterminate .progress__indicator { animation-name: none; }
+	.progress--linear.progress--indeterminate::after { background: none; }
+}

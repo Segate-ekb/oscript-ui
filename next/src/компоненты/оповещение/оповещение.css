@@ -1,0 +1,99 @@
+/* Оповещение: форма medium (12), поля 16, текст body-medium, заголовок title-medium.
+ * Цвета — семейства ролей info, success, warning, error.
+ *   .alert { --alert-shape: var(--md-sys-shape-corner-small); --alert-padding: 12px; } */
+
+.alert {
+	--alert-shape: var(--md-sys-shape-corner-medium);
+	--alert-padding: 16px;
+
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	min-width: 0;
+	padding: var(--alert-padding);
+	border: 1px solid transparent;
+	border-radius: var(--alert-shape);
+	color: var(--_fg);
+	background: var(--_bg);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+
+/* --- вид: какое семейство ролей --- */
+
+.alert--info {
+	--_main: var(--md-sys-color-info);
+	--_on-main: var(--md-sys-color-on-info);
+	--_container: var(--md-sys-color-info-container);
+	--_on-container: var(--md-sys-color-on-info-container);
+}
+.alert--success {
+	--_main: var(--md-sys-color-success);
+	--_on-main: var(--md-sys-color-on-success);
+	--_container: var(--md-sys-color-success-container);
+	--_on-container: var(--md-sys-color-on-success-container);
+}
+.alert--warning {
+	--_main: var(--md-sys-color-warning);
+	--_on-main: var(--md-sys-color-on-warning);
+	--_container: var(--md-sys-color-warning-container);
+	--_on-container: var(--md-sys-color-on-warning-container);
+}
+.alert--error {
+	--_main: var(--md-sys-color-error);
+	--_on-main: var(--md-sys-color-on-error);
+	--_container: var(--md-sys-color-error-container);
+	--_on-container: var(--md-sys-color-on-error-container);
+}
+
+/* --- тон: куда эти роли идут --- */
+
+.alert--tonal { --_bg: var(--_container); --_fg: var(--_on-container); --_accent: var(--_on-container); }
+.alert--filled { --_bg: var(--_main); --_fg: var(--_on-main); --_accent: var(--_on-main); }
+.alert--outlined {
+	--_bg: transparent;
+	--_fg: var(--md-sys-color-on-surface);
+	--_accent: var(--_main);
+	border-color: var(--_main);
+}
+
+/* --- части --- */
+
+.alert__icon { color: var(--_accent); }
+.alert__content { flex: 1; min-width: 0; padding: 2px 0; overflow-wrap: anywhere; }
+
+.alert__title {
+	margin-bottom: 4px;
+	font: var(--md-sys-typescale-title-medium);
+	letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+}
+
+.alert__text a { color: inherit; }
+.alert__text > :first-child { margin-top: 0; }
+.alert__text > :last-child { margin-bottom: 0; }
+
+/* Кнопки внутри — цветом сообщения: primary на цветной заливке читался бы плохо. */
+.alert__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0 -8px -12px;
+}
+.alert__actions > * { --_fg: var(--_accent); --_bg: transparent; }
+
+.alert__close {
+	--_bg: transparent;
+
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	margin: -12px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+}
+/* Крестик работает скриптом; без него он обманывал бы. */
+@media (scripting: none) { .alert__close { display: none; } }

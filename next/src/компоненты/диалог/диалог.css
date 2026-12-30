@@ -26,6 +26,8 @@
 	color: var(--md-sys-color-on-surface);
 }
 .modal[open] { display: flex; }
+/* Фокус на самом слое — когда внутри нечего выбрать: обводить всё окно незачем. */
+.modal:focus-visible { outline: none; }
 
 .modal[data-modal] {
 	position: fixed;
