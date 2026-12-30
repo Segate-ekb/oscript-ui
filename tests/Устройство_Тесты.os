@@ -182,7 +182,7 @@
 
 	Лист = Кит.Статика().Css();
 	Переменные = "empty-color: transparent|empty-shape: 0px|empty-icon-color: transparent|empty-icon-padding: 0px"
-		+ "|expander-height: 56px";
+		+ "|expander-height: 56px|link-line: underline|link-line-hover: underline";
 	Для Каждого Переменная Из СтрРазделить(Переменные, "|") Цикл
 		Имя = СтрРазделить(Переменная, ":")[0];
 		Ожидаем.Что(Лист, "значение по умолчанию").Содержит("	--" + Переменная + ";");

@@ -1,5 +1,7 @@
 /* Текст: абзац, надпись, заголовок и ссылка. Отступов нет — их задаёт раскладка.
  *   .link { --link-color: var(--md-sys-color-tertiary); }
+ *   .table .link { --link-line: none; }      — подчёркнута только под указателем
+ *   .link { --link-line: underline dotted; --link-line-hover: underline dotted; }
  * Ссылку в имени верхней панели и в колонках подвала переменная не красит: они цвета своего текста. */
 
 .text {
@@ -10,11 +12,14 @@
 
 .link {
 	--link-color: var(--md-sys-color-primary);
+	--link-line: underline;
+	--link-line-hover: underline;
+	--_line: var(--link-line);
 
 	color: var(--link-color);
-	text-decoration: underline;
+	text-decoration: var(--_line);
 	text-decoration-thickness: from-font;
 	text-underline-offset: .2em;
 	border-radius: var(--md-sys-shape-corner-extra-small);
 }
-.link:hover { text-decoration-thickness: 2px; }
+.link:hover { --_line: var(--link-line-hover); text-decoration-thickness: 2px; }
