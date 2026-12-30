@@ -53,6 +53,24 @@
 	.prose :hover > .anchor, .prose .anchor:focus-visible { opacity: 1; }
 }
 
+/* --- блок кода с чужим классом: его ставит сторонняя подсветка (<pre class="shiki" style="…">).
+   Цвета — её, поля и прокрутка — прозы. Веса у правил нет: лист подсветки сильнее. */
+:where(.prose pre[class]:not(.code-block__pre)) {
+	--code-bg: var(--md-sys-color-surface-container);
+	--code-shape: var(--md-sys-shape-corner-medium);
+	--code-size: .8125rem;
+
+	padding: 16px;
+	overflow-x: auto;
+	border-radius: var(--code-shape);
+	font: var(--code-size)/1.53847 var(--md-ref-typeface-mono);
+	letter-spacing: 0;
+	tab-size: 4;
+	color: var(--md-sys-color-on-surface);
+	background: var(--code-bg);
+}
+:where(.prose pre[class]:not(.code-block__pre) > code) { font: inherit; }
+
 /* --- строчное --- */
 :where(.prose) a:not([class]) {
 	color: var(--md-sys-color-primary);
