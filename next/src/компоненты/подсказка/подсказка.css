@@ -1,0 +1,82 @@
+/* Подсказка. Material 3: plain — inverse-surface, форма extra-small (4), body-small, ширина
+ * до 200; rich — surface-container, форма medium (12), тень уровня 2, ширина до 320.
+ *   .tooltip { --tooltip-width: 280px; }
+ *
+ * Показывает её сам лист: указатель над узлом либо фокус с клавиатуры внутри него.
+ * position: fixed и якорь держат подсказку у узла и не дают обрезать её краем контейнера. */
+
+.tooltip {
+	--tooltip-width: 200px;
+
+	display: inline-flex;
+	min-width: 0;
+	/* Имя якоря видно только внутри своей подсказки: она находит свой узел, а не соседний. */
+	anchor-scope: --tooltip;
+}
+.tooltip > :first-child { anchor-name: --tooltip; }
+
+.tooltip__text {
+	position: fixed;
+	position-anchor: --tooltip;
+	position-try-fallbacks: flip-block, flip-inline;
+	z-index: var(--kit-z-snackbar);
+	width: max-content;
+	max-width: min(var(--tooltip-width), 100vw - 16px);
+	margin: 4px;
+	padding: 4px 8px;
+	border-radius: var(--md-sys-shape-corner-extra-small);
+	color: var(--md-sys-color-inverse-on-surface);
+	background: var(--md-sys-color-inverse-surface);
+	font: var(--md-sys-typescale-body-small);
+	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+	overflow-wrap: anywhere;
+	/* Спрятанной подсказки в раскладке нет: место у якоря выбирается заново при каждом показе.
+	   Прячется она с задержкой — указатель успевает перейти с узла на саму подсказку. */
+	display: none;
+	opacity: 0;
+	transition: opacity var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-linear),
+		display var(--md-sys-motion-duration-short2) allow-discrete;
+	transition-delay: var(--md-sys-motion-duration-short4);
+}
+.tooltip--top > .tooltip__text { position-area: top; }
+.tooltip--bottom > .tooltip__text { position-area: bottom; }
+.tooltip--left > .tooltip__text { position-area: left; }
+.tooltip--right > .tooltip__text { position-area: right; }
+
+/* Простая подсказка на сенсорном экране не нужна: палец закрыл бы её собой. */
+@media (hover: hover) {
+	.tooltip:hover > .tooltip__text {
+		display: block;
+		opacity: 1;
+		transition-delay: var(--md-sys-motion-duration-medium2), 0s;
+	}
+}
+.tooltip:has(:focus-visible) > .tooltip__text,
+.tooltip--rich:hover > .tooltip__text { display: block; opacity: 1; transition-delay: 0s; }
+@starting-style {
+	.tooltip:hover > .tooltip__text,
+	.tooltip:has(:focus-visible) > .tooltip__text { opacity: 0; }
+}
+
+/* Esc убирает подсказку, пока указатель и фокус не ушли (подсказка.js); под открытым
+   меню того же узла она лишняя. */
+.tooltip[data-dismissed] > .tooltip__text,
+.tooltip:has(:popover-open) > .tooltip__text { display: none; }
+
+.tooltip--rich { --tooltip-width: 320px; }
+.tooltip--rich > .tooltip__text {
+	padding: 12px 16px;
+	border-radius: var(--md-sys-shape-corner-medium);
+	color: var(--md-sys-color-on-surface-variant);
+	background: var(--md-sys-color-surface-container);
+	box-shadow: var(--md-sys-elevation-level2);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+.tooltip__title {
+	display: block;
+	margin-bottom: 4px;
+	font: var(--md-sys-typescale-title-small);
+	letter-spacing: var(--md-sys-typescale-title-small-tracking);
+}
+.tooltip__actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 -4px -12px; }
