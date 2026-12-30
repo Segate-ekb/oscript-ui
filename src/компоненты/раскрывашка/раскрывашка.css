@@ -94,6 +94,29 @@
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
 
+/* Действия стоят справа от шапки, а когда ей остаётся меньше 240 — строкой под ней. Чтобы открытое
+   содержимое занимало всю ширину, шапка и содержимое встают в ряд обёртки сами; браузер, который
+   ::details-content не знает, держит содержимое под шапкой — рядом с действиями. */
+.expander--actions { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.expander__details { flex: 1 1 240px; min-width: 0; }
+.expander__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	align-self: stretch;
+	justify-content: flex-end;
+	gap: 4px 8px;
+	min-width: 0;
+	margin-inline-start: auto;
+	padding-block: 4px;
+	padding-inline-end: calc(var(--expander-padding) / 2);
+}
+@supports selector(::details-content) {
+	.expander__details { display: contents; }
+	.expander__details > .expander__summary { flex: 1 1 240px; align-self: stretch; min-width: 0; }
+	.expander__details::details-content { flex: 0 0 100%; order: 1; min-width: 0; }
+}
+
 /* Строка со стрелкой: рамки и полей нет, стрелка — сразу за текстом, раскрытое — под ним вровень.
    Подсветка выступает за текст на 4 с боков, цель нажатия — 48 в высоту. */
 .expander--text {
@@ -108,7 +131,7 @@
 .expander--text > .expander__details > .expander__summary {
 	--_fg: var(--md-sys-color-on-surface-variant);
 
-	justify-self: start;
+	flex: 0 1 auto;
 	gap: 4px;
 	width: fit-content;
 	max-width: 100%;
@@ -124,33 +147,7 @@
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
 .expander--text .expander__body { padding-bottom: 8px; }
-
-/* Действия стоят справа от шапки. Чтобы открытое содержимое занимало всю ширину, шапка и
-   содержимое встают в сетку обёртки сами; браузер, который ::details-content не знает,
-   держит содержимое под шапкой — рядом с действиями. */
-.expander--actions {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) fit-content(50%);
-	align-items: start;
-}
-.expander__details { min-width: 0; }
-.expander__actions {
-	display: flex;
-	grid-row: 1;
-	grid-column: 2;
-	flex-wrap: wrap;
-	align-items: center;
-	align-self: stretch;
-	justify-content: flex-end;
-	gap: 4px 8px;
-	min-height: var(--expander-height);
-	padding-inline-end: calc(var(--expander-padding) / 2);
-}
-@supports selector(::details-content) {
-	.expander__details { display: contents; }
-	.expander__details > .expander__summary { align-self: stretch; }
-	.expander__details::details-content { grid-column: 1 / -1; min-width: 0; }
-}
+.expander--text > .expander__actions { padding-block: 0; }
 
 /* Плавное раскрытие. Браузер, который ::details-content не знает, открывает сразу. */
 .expander::details-content,
