@@ -1,0 +1,80 @@
+/* Раскрывашка и аккордеон: контур outline-variant, шапка не ниже 56, стрелка справа.
+ *   .expander, .accordion { --expander-shape: var(--md-sys-shape-corner-large); }
+ *   .expander { --expander-padding: 24px; } */
+
+.expander,
+.accordion {
+	--expander-shape: var(--md-sys-shape-corner-medium);
+
+	min-width: 0;
+	overflow: hidden;
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--expander-shape);
+}
+.accordion > .expander { border-width: 0; border-radius: 0; }
+.accordion > .expander + .expander { border-top-width: 1px; }
+
+.expander {
+	--expander-padding: 16px;
+
+	/* высота «по содержимому» участвует в плавном раскрытии */
+	interpolate-size: allow-keywords;
+}
+
+.expander__summary {
+	--_bg: transparent;
+	--_fg: var(--md-sys-color-on-surface);
+
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-height: 56px;
+	padding: 8px var(--expander-padding);
+	list-style: none;
+}
+.expander__summary::-webkit-details-marker { display: none; }
+/* Шапка тянется от края до края, поэтому обводка фокуса идёт внутри неё. */
+.expander__summary:focus-visible {
+	outline-offset: -3px;
+	border-radius: var(--expander-shape);
+}
+
+.expander__icon,
+.expander__arrow { color: var(--md-sys-color-on-surface-variant); }
+.expander__arrow { transition: rotate var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard); }
+.expander[open] > .expander__summary > .expander__arrow { rotate: 180deg; }
+
+.expander__text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.expander__title {
+	font: var(--md-sys-typescale-title-medium);
+	letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+}
+.expander__supporting {
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+.expander__body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 4px var(--expander-padding) var(--expander-padding);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+
+/* Плавное раскрытие. Браузер, который ::details-content не знает, открывает сразу. */
+.expander::details-content {
+	height: 0;
+	overflow: clip;
+	transition: height var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized),
+		content-visibility var(--md-sys-motion-duration-medium2) allow-discrete;
+}
+.expander[open]::details-content { height: auto; }
