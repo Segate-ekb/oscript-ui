@@ -235,6 +235,12 @@
 		+ "|segments-padding: 12px"
 		+ "|segments-gap: 8px"
 		+ "|segments-font: var(--md-sys-typescale-label-large)"
+		+ "|expander-summary-padding: 8px"
+		+ "|expander-body-gap: 4px"
+		+ "|expander-title-font: var(--md-sys-typescale-title-medium)"
+		+ "|expander-text-flex: 1 1 160px"
+		+ "|expander-actions-width: auto"
+		+ "|expander-actions-justify: flex-end"
 		+ "";
 	ПеременныеЗаданы(Кит.Статика().Css(), Переменные);
 

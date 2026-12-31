@@ -1,6 +1,10 @@
 /* Раскрывашка и аккордеон: контур outline-variant, шапка не ниже 56, стрелка справа.
  *   .expander, .accordion { --expander-shape: var(--md-sys-shape-corner-large); }
- *   .expander { --expander-padding: 24px; --expander-height: 48px; }   — поля и наименьшая высота шапки */
+ *   .expander { --expander-padding: 24px; --expander-height: 48px; }   — поля и наименьшая высота шапки
+ *   .expander { --expander-summary-padding: 4px; --expander-body-gap: 12px;
+ *               --expander-title-font: var(--md-sys-typescale-body-large); --expander-text-flex: 0 1 auto; }
+ *   .expander { --expander-actions-width: 100%; --expander-actions-justify: flex-start;
+ *               --expander-actions-padding: 0 16px 8px; }   — действия своей строкой у начала */
 
 .expander,
 .accordion {
@@ -34,6 +38,13 @@
 .expander {
 	--expander-padding: 16px;
 	--expander-height: 56px;
+	--expander-summary-padding: 8px;    /* у шапки сверху и снизу */
+	--expander-body-gap: 4px;           /* между шапкой и содержимым */
+	--expander-title-font: var(--md-sys-typescale-title-medium);
+	--expander-text-flex: 1 1 160px;    /* 0 1 auto — конец шапки сразу за текстом, а не у стрелки */
+	--expander-actions-width: auto;
+	--expander-actions-justify: flex-end;
+	--expander-actions-padding: 4px calc(var(--expander-padding) / 2) 4px 0;
 
 	/* высота «по содержимому» участвует в плавном раскрытии */
 	interpolate-size: allow-keywords;
@@ -47,7 +58,7 @@
 	align-items: center;
 	gap: 16px;
 	min-height: var(--expander-height);
-	padding: 8px var(--expander-padding);
+	padding: var(--expander-summary-padding) var(--expander-padding);
 	list-style: none;
 }
 .expander__summary::-webkit-details-marker { display: none; }
@@ -73,7 +84,7 @@
 	gap: 4px 16px;
 	min-width: 0;
 }
-.expander__main > .expander__text { flex: 1 1 160px; }
+.expander__main > .expander__text { flex: var(--expander-text-flex); }
 .expander__end {
 	display: flex;
 	flex-wrap: wrap;
@@ -93,7 +104,7 @@
 	overflow-wrap: anywhere;
 }
 .expander__title {
-	font: var(--md-sys-typescale-title-medium);
+	font: var(--expander-title-font);
 	letter-spacing: var(--md-sys-typescale-title-medium-tracking);
 }
 .expander__supporting {
@@ -106,7 +117,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
-	padding: 4px var(--expander-padding) var(--expander-padding);
+	padding: var(--expander-body-gap) var(--expander-padding) var(--expander-padding);
 	font: var(--md-sys-typescale-body-medium);
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
@@ -118,15 +129,15 @@
 .expander__details { flex: 1 1 240px; min-width: 0; }
 .expander__actions {
 	display: flex;
+	flex: 0 1 var(--expander-actions-width);
 	flex-wrap: wrap;
 	align-items: center;
 	align-self: stretch;
-	justify-content: flex-end;
+	justify-content: var(--expander-actions-justify);
 	gap: 4px 8px;
 	min-width: 0;
 	margin-inline-start: auto;
-	padding-block: 4px;
-	padding-inline-end: calc(var(--expander-padding) / 2);
+	padding: var(--expander-actions-padding);
 }
 @supports selector(::details-content) {
 	.expander__details { display: contents; }
@@ -140,6 +151,7 @@
 	--expander-padding: 0px;
 	--expander-height: 32px;
 	--expander-shape: var(--md-sys-shape-corner-small);
+	--expander-title-font: var(--md-sys-typescale-body-medium);
 
 	overflow: visible;
 	border: 0;
@@ -151,7 +163,7 @@
 	flex: 0 1 auto;
 	gap: 4px;
 	width: fit-content;
-	max-width: 100%;
+	max-width: calc(100% + 8px);  /* поля выступают за место строки: слову достаётся вся его ширина */
 	margin-inline: -4px;
 	padding: 0 4px;
 	overflow: visible;
@@ -160,7 +172,7 @@
 .expander--text > .expander__summary::after,
 .expander--text > .expander__details > .expander__summary::after { content: ""; position: absolute; inset: -8px 0; }
 .expander--text .expander__title {
-	font: var(--md-sys-typescale-body-medium);
+	font: var(--expander-title-font);
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
 .expander--text .expander__body { padding-bottom: 8px; }
