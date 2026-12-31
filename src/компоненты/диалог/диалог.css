@@ -1,6 +1,11 @@
 /* Диалог. Material 3: форма extra-large (28), поля 24, ширина 280…560, surface-container-high,
  * тень уровня 3, затемнение 32 %.
- *   .dialog { --dialog-width: 720px; --dialog-shape: var(--md-sys-shape-corner-large); }
+ *   .dialog { --dialog-width: 720px; --dialog-shape: var(--md-sys-shape-corner-large);
+ *             --dialog-padding: 20px; --dialog-margin: 16px; --dialog-close-inset: 8px; }
+ *   .dialog { --dialog-title-color: var(--md-sys-color-error); --dialog-text-gap: 8px;
+ *             --dialog-text-color: var(--md-sys-color-on-surface);
+ *             --dialog-text-font: var(--md-sys-typescale-body-large);
+ *             --dialog-text-tracking: var(--md-sys-typescale-body-large-tracking); }   — заголовок и пояснение
  *
  * Первая половина файла — .modal, общее у диалога и обоих листов (лист.css): <dialog>
  * поверх страницы, затемнение, появление и уход, крестик. */
@@ -91,6 +96,14 @@
 .dialog {
 	--dialog-width: 560px;
 	--dialog-shape: var(--md-sys-shape-corner-extra-large);
+	--dialog-padding: 24px;            /* внутри: у шапки, тела и ряда действий */
+	--dialog-margin: 24px;             /* от края экрана */
+	--dialog-close-inset: 16px 12px;   /* крестик .СКрестиком от верхнего и правого края */
+	--dialog-title-color: var(--md-sys-color-on-surface);
+	--dialog-text-gap: 16px;           /* между заголовком и пояснением */
+	--dialog-text-color: var(--md-sys-color-on-surface-variant);
+	--dialog-text-font: var(--md-sys-typescale-body-medium);
+	--dialog-text-tracking: var(--md-sys-typescale-body-medium-tracking);
 	--_away: translateY(-50px);
 
 	max-width: min(var(--dialog-width), 100%);
@@ -100,10 +113,10 @@
 }
 .dialog[data-modal] {
 	width: fit-content;
-	min-width: min(280px, 100% - 48px);
-	max-width: min(var(--dialog-width), 100% - 48px);
+	min-width: min(280px, 100% - 2 * var(--dialog-margin));
+	max-width: min(var(--dialog-width), 100% - 2 * var(--dialog-margin));
 	height: fit-content;
-	max-height: calc(100dvh - 48px);
+	max-height: calc(100dvh - 2 * var(--dialog-margin));
 	margin: auto;
 }
 
@@ -112,23 +125,24 @@
 	flex: none;
 	flex-direction: column;
 	gap: 16px;
-	padding: 24px 24px 0;
+	padding: var(--dialog-padding) var(--dialog-padding) 0;
 }
-.dialog__header:last-child { padding-bottom: 24px; }
+.dialog__header:last-child { padding-bottom: var(--dialog-padding); }
 .dialog__header .modal__close { display: none; }
 
 /* Крестик слова .СКрестиком стоит последним в разметке, чтобы первым фокус получало поле,
    а место его — в верхнем углу, на строке заголовка. */
 .dialog--closable { position: relative; }
-.dialog--closable > .modal__close { position: absolute; top: 16px; right: 12px; }
-.dialog--closable .dialog__header { padding-right: 64px; }
-.dialog--closable.dialog--icon .dialog__header { padding-left: 64px; }
+.dialog--closable > .modal__close { position: absolute; inset: 0 0 auto auto; margin: var(--dialog-close-inset); }
+.dialog--closable .dialog__header { padding-right: calc(var(--dialog-padding) + 40px); }
+.dialog--closable.dialog--icon .dialog__header { padding-left: calc(var(--dialog-padding) + 40px); }
 .dialog--closable:not(:has(> .dialog__header)) { padding-top: 40px; }
 
 .dialog__icon { align-self: center; color: var(--md-sys-color-secondary); }
 
 .dialog__headline {
 	margin: 0;
+	color: var(--dialog-title-color);
 	font: var(--md-sys-typescale-headline-small);
 	letter-spacing: var(--md-sys-typescale-headline-small-tracking);
 	overflow-wrap: anywhere;
@@ -141,7 +155,7 @@
 	flex-direction: column;
 	gap: 16px;
 	min-height: 0;
-	padding: 24px;
+	padding: var(--dialog-padding);
 	overflow-y: auto;
 	color: var(--md-sys-color-on-surface-variant);
 	font: var(--md-sys-typescale-body-medium);
@@ -150,8 +164,16 @@
 /* 16 между заголовком и телом, но не вплотную к краю прокрутки: там живёт поднятая подпись поля. */
 .dialog__header + .dialog__body,
 .dialog__header + .dialog__form > .dialog__body { padding-top: 16px; }
+.dialog__header + .dialog__body:has(> .dialog__note:first-child),
+.dialog__header + .dialog__form > .dialog__body:has(> .dialog__note:first-child) { padding-top: var(--dialog-text-gap); }
 
-.dialog__note { margin: 0; overflow-wrap: anywhere; }
+.dialog__note {
+	margin: 0;
+	color: var(--dialog-text-color);
+	font: var(--dialog-text-font);
+	letter-spacing: var(--dialog-text-tracking);
+	overflow-wrap: anywhere;
+}
 
 /* Форма обнимает тело и действия: тело прокручивается, действия остаются на виду. */
 .dialog__form {
@@ -167,11 +189,11 @@
 	flex-wrap: wrap;
 	justify-content: flex-end;
 	gap: 8px;
-	padding: 0 24px 24px;
+	padding: 0 var(--dialog-padding) var(--dialog-padding);
 }
 .dialog__actions-start { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-end: auto; }
 .dialog__header + .dialog__actions,
-.dialog__header + .dialog__form > .dialog__actions:not(.dialog__body + .dialog__actions) { padding-top: 24px; }
+.dialog__header + .dialog__form > .dialog__actions:not(.dialog__body + .dialog__actions) { padding-top: var(--dialog-padding); }
 
 /* Поля своей ширины не имеют: диалог с формой занимает всю --dialog-width, а не ширину заголовка. */
 .dialog[data-modal]:has(> .dialog__form) { width: 100%; }
@@ -180,6 +202,8 @@
 
 .dialog--fullscreen[data-modal] { width: 100%; }
 
+/* Шапка bar — строка с крестиком слева, как у верхней панели; кнопки прижаты к низу экрана. С шапкой plain
+   (класс dialog--plain) меняется только размер: внутри всё, как у окна, и кнопки — сразу под полями. */
 @media (max-width: 599.98px) {
 	.dialog--fullscreen { --_away: translateY(100%); }
 	.dialog--fullscreen[data-modal] {
@@ -187,26 +211,28 @@
 		height: 100dvh;
 		max-height: none;
 		border-radius: 0;
-		background: var(--md-sys-color-surface);
 	}
-	.dialog--fullscreen .dialog__header {
+	.dialog--fullscreen.dialog--plain .dialog__body { flex-grow: 0; }
+
+	.dialog--fullscreen:where(:not(.dialog--plain))[data-modal] { background: var(--md-sys-color-surface); }
+	.dialog--fullscreen:where(:not(.dialog--plain)) .dialog__header {
 		flex-direction: row;
 		align-items: center;
 		gap: 4px;
 		min-height: 56px;
 		padding: 4px 16px 4px 4px;
 	}
-	.dialog--fullscreen .modal__close { display: inline-flex; }
-	.dialog--fullscreen.dialog--closable > .modal__close { top: 4px; right: auto; left: 4px; }
-	.dialog--fullscreen.dialog--closable .dialog__header { padding-left: 56px; }
-	.dialog--fullscreen .dialog__icon { display: none; }
-	.dialog--fullscreen .dialog__headline {
+	.dialog--fullscreen:where(:not(.dialog--plain)) .modal__close { display: inline-flex; }
+	.dialog--fullscreen.dialog--closable:where(:not(.dialog--plain)) > .modal__close { inset: 4px auto auto 4px; margin: 0; }
+	.dialog--fullscreen.dialog--closable:where(:not(.dialog--plain)) .dialog__header { padding-left: 56px; }
+	.dialog--fullscreen:where(:not(.dialog--plain)) .dialog__icon { display: none; }
+	.dialog--fullscreen:where(:not(.dialog--plain)) .dialog__headline {
 		font: var(--md-sys-typescale-title-large);
 		letter-spacing: var(--md-sys-typescale-title-large-tracking);
 		text-align: start;
 	}
-	.dialog--fullscreen .dialog__actions {
-		padding: 12px 24px;
+	.dialog--fullscreen:where(:not(.dialog--plain)) .dialog__actions {
+		padding: 12px var(--dialog-padding);
 		border-top: 1px solid var(--md-sys-color-outline-variant);
 	}
 }
