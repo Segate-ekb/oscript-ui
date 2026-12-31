@@ -231,6 +231,10 @@
 		+ "|form-actions-position: sticky"
 		+ "|form-unsaved-order: 0"
 		+ "|form-unsaved-width: auto"
+		+ "|segments-label-wrap: nowrap"
+		+ "|segments-padding: 12px"
+		+ "|segments-gap: 8px"
+		+ "|segments-font: var(--md-sys-typescale-label-large)"
 		+ "";
 	ПеременныеЗаданы(Кит.Статика().Css(), Переменные);
 

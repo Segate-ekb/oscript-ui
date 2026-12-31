@@ -1,10 +1,17 @@
 /* Сегменты. Material 3: высота 40, общий контур, крайние скруглены полностью, выбранный —
  * secondary-container с галочкой.
- *   .segments { --segments-height: 48px; --segments-shape: var(--md-sys-shape-corner-small); } */
+ *   .segments { --segments-height: 48px; --segments-shape: var(--md-sys-shape-corner-small); }
+ *   .segments { --segments-label-wrap: normal; }   — длинная подпись переносится, а не обрывается
+ *   .segments { --segments-height: 32px; --segments-padding: 8px; --segments-gap: 4px;
+ *               --segments-font: var(--md-sys-typescale-label-medium); }   — мелкие */
 
 .segments {
 	--segments-height: 40px;
 	--segments-shape: var(--md-sys-shape-corner-full);
+	--segments-padding: 12px;          /* слева и справа в сегменте; на телефоне поля свои */
+	--segments-gap: 8px;
+	--segments-font: var(--md-sys-typescale-label-large);
+	--segments-label-wrap: nowrap;     /* normal — переносить; на телефоне подпись переносится всегда */
 
 	display: inline-grid;
 	grid-auto-flow: column;
@@ -63,18 +70,18 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 8px;
+	gap: var(--segments-gap);
 	min-width: 48px;
-	height: var(--segments-height);
+	min-height: var(--segments-height);
 	margin-left: -1px;
-	padding: 0 12px;
+	padding: 3px var(--segments-padding);
 	overflow: visible;
 	border: 1px solid var(--md-sys-color-outline);
-	font: var(--md-sys-typescale-label-large);
+	font: var(--segments-font);
 	letter-spacing: var(--md-sys-typescale-label-large-tracking);
 	text-align: center;
 	text-decoration: none;
-	white-space: nowrap;
+	white-space: var(--segments-label-wrap);
 }
 .segment:first-child {
 	margin-left: 0;
@@ -107,19 +114,20 @@
 .segment[aria-disabled="true"] { border-color: var(--kit-color-disabled-container); }
 
 .segment__check, .segment__icon, .segment__glyph { width: 18px; height: 18px; }
-.segment__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.segment__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; hyphens: auto; hyphenate-limit-chars: 6 3 3; }
 
 /* Галочка видна у выбранного и заменяет его значок. Сегменту без своего значка место под
-   неё (18 и зазор 8) отведено полями — от выбора ширина ряда не прыгает. */
+   неё (18 и зазор) отведено полями — от выбора ширина ряда не прыгает. */
 .segment:not(:has(> :checked), [aria-current]) > .segment__check { display: none; }
 .segment:is(:has(> :checked), [aria-current]) > .segment__icon { display: none; }
-.segment:not(:has(> :checked), [aria-current], :has(> .segment__icon)) { padding: 0 25px; }
+.segment:not(:has(> :checked), [aria-current], :has(> .segment__icon)) {
+	padding-inline: calc(var(--segments-padding) + (18px + var(--segments-gap)) / 2);
+}
 /* На телефоне место дороже: подпись важнее неподвижной ширины и не обрезается, а переносится. */
 @media (max-width: 599px) {
 	.segment,
 	.segment:not(:has(> :checked), [aria-current], :has(> .segment__icon)) { padding: 4px 8px; gap: 4px; }
-	.segment { height: auto; min-height: var(--segments-height); }
-	.segment__label { white-space: normal; hyphens: auto; hyphenate-limit-chars: 6 3 3; }
+	.segment__label { white-space: normal; }
 
 	/* Вариантов четыре и больше: места под галочку нет, выбранный обведён. */
 	.segments--many .segment,
