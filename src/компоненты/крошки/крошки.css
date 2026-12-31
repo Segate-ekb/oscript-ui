@@ -1,6 +1,9 @@
-/* Крошки: подпись body-medium, ссылки приглушённые, открытая страница — цветом текста. */
+/* Крошки: подпись body-medium, ссылки приглушённые, открытая страница — цветом текста.
+ *   .breadcrumbs { --breadcrumbs-current-color: var(--md-sys-color-on-surface-variant); } */
 
 .breadcrumbs {
+	--breadcrumbs-current-color: var(--md-sys-color-on-surface);
+
 	min-width: 0;
 	font: var(--md-sys-typescale-body-medium);
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
@@ -17,6 +20,7 @@
 
 .breadcrumbs__item { display: flex; align-items: center; min-width: 0; }
 .breadcrumbs__separator { --icon-size: 18px; margin-inline: 4px; }
+.breadcrumbs__separator--text { margin-inline: 8px; }
 
 /* Цель нажатия 48 по высоте, а сама строка пути остаётся лёгкой. */
 .breadcrumbs__link,
@@ -27,7 +31,7 @@
 	text-decoration: none;
 }
 .breadcrumbs__link:hover { color: var(--md-sys-color-on-surface); text-decoration: underline; }
-.breadcrumbs__current { color: var(--md-sys-color-on-surface); }
+.breadcrumbs__current { color: var(--breadcrumbs-current-color); }
 
 /* Плотные: строка пути высотой в свой текст. Цель нажатия те же 48 — невидимое поле вокруг ссылки:
    места не занимает и лежит под текстом соседней строки, если путь перенёсся. */
@@ -37,8 +41,8 @@
 .breadcrumbs--dense .breadcrumbs__link { position: relative; }
 .breadcrumbs--dense .breadcrumbs__link::after { content: ""; position: absolute; inset: -14px 0; z-index: -1; }
 
-/* На телефоне — «… / родитель / страница»: шаги раньше двух последних спрятаны. */
+/* На телефоне — «… / родитель / страница»: шаги раньше двух последних спрятаны, если путь не .Целиком. */
 @media (max-width: 599.98px) {
-	.breadcrumbs__item:not(:nth-last-child(-n + 2)) { display: none; }
-	.breadcrumbs__item:nth-last-child(2):not(:first-child)::before { content: "…"; }
+	.breadcrumbs:where(:not(.breadcrumbs--whole)) .breadcrumbs__item:not(:nth-last-child(-n + 2)) { display: none; }
+	.breadcrumbs:where(:not(.breadcrumbs--whole)) .breadcrumbs__item:nth-last-child(2):not(:first-child)::before { content: "…"; }
 }

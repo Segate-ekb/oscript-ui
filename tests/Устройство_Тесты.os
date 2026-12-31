@@ -215,6 +215,7 @@
 		+ "|choice-note-font: var(--md-sys-typescale-body-medium)"
 		+ "|switch-state-color: var(--md-sys-color-on-surface-variant)"
 		+ "|switch-state-font: var(--md-sys-typescale-body-medium)"
+		+ "|breadcrumbs-current-color: var(--md-sys-color-on-surface)"
 		+ "";
 	ПеременныеЗаданы(Кит.Статика().Css(), Переменные);
 
