@@ -4,6 +4,8 @@
  *                    --form-actions-justify: flex-start; }
  *   .panel .form__actions { --form-actions-padding: 16px; --form-actions-border-color: transparent;
  *                           --form-actions-shape: var(--md-sys-shape-corner-large); }
+ *   @media (max-width: 599.98px) { .form__actions { --form-actions-position: static; --form-unsaved-width: 100%; } }
+ *   .form--dirty .form__actions { --form-actions-text-color: var(--md-sys-color-on-secondary-container); }
  *   .fieldset { --fieldset-gap: 8px; }   — у всех групп один зазор, каким бы его ни назвал экран
  *   .fieldset__legend { font: var(--md-sys-typescale-title-small); } */
 
@@ -23,9 +25,14 @@
 
 .form__actions {
 	--form-actions-justify: flex-end;
+	--form-actions-align: stretch;
+	--form-actions-text-color: var(--md-sys-color-on-surface-variant);   /* слово о несохранённом, приглушённый текст */
+	--form-unsaved-order: 0;      /* 1 — слово о несохранённом после кнопок, если в начале ряда ничего нет */
+	--form-unsaved-width: auto;   /* 100% — своей строкой */
 
 	display: flex;
 	flex-wrap: wrap;
+	align-items: var(--form-actions-align);
 	justify-content: var(--form-actions-justify);
 	gap: 8px;
 	padding-top: 8px;
@@ -33,10 +40,12 @@
 /* Кнопки в стороне от главной и слово о несохранённом — у начала ряда. */
 .form__actions-start { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-end: auto; }
 .form__actions-start:has(+ .form__unsaved) { margin-inline-end: 0; }
-.form__unsaved { align-self: center; min-width: 0; margin-inline-end: auto; }
+.form__actions-start > .text--muted { color: var(--form-actions-text-color); }
+.form__unsaved { flex: 0 1 var(--form-unsaved-width); align-self: center; min-width: 0; margin-inline-end: auto; }
+.form__unsaved:first-child { order: var(--form-unsaved-order); }
 .form__unsaved-text {
 	display: none;
-	color: var(--md-sys-color-on-surface-variant);
+	color: var(--form-actions-text-color);
 	font: var(--md-sys-typescale-body-medium);
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
@@ -50,8 +59,9 @@
 	--form-actions-shape: 0px;
 	--form-actions-padding: 0px;
 	--form-actions-bottom: 0px;
+	--form-actions-position: sticky;
 
-	position: sticky;
+	position: var(--form-actions-position);
 	bottom: var(--form-actions-bottom);
 	z-index: var(--kit-z-raised);
 	padding: 12px var(--form-actions-padding) calc(12px + env(safe-area-inset-bottom));

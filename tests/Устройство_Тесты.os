@@ -226,6 +226,11 @@
 		+ "|prose-h1-font: var(--md-sys-typescale-headline-large)"
 		+ "|prose-h2-font: var(--md-sys-typescale-headline-small)"
 		+ "|prose-h3-font: var(--md-sys-typescale-title-large)"
+		+ "|form-actions-align: stretch"
+		+ "|form-actions-text-color: var(--md-sys-color-on-surface-variant)"
+		+ "|form-actions-position: sticky"
+		+ "|form-unsaved-order: 0"
+		+ "|form-unsaved-width: auto"
 		+ "";
 	ПеременныеЗаданы(Кит.Статика().Css(), Переменные);
 
