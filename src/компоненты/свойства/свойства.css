@@ -1,10 +1,14 @@
 /* Свойства: название body-small приглушённо, значение body-large; в ряд — оба body-medium.
  *   .props { --props-gap: 20px; --props-name-width: 240px; }
- *   .props { --props-name-width: max-content; }   — по самому длинному названию */
+ *   .props { --props-name-width: max-content; }   — по самому длинному названию
+ *   .props { --props-name-font: var(--md-sys-typescale-body-medium); --props-value-color: var(--md-sys-color-on-surface); } */
 
 .props {
 	--props-gap: 16px;
 	--props-name-width: 200px;
+	--props-name-font: var(--md-sys-typescale-body-small);
+	--props-name-tracking: var(--md-sys-typescale-body-small-tracking);
+	--props-value-color: currentColor;   /* цвет текста вокруг */
 	display: flex;
 	flex-direction: column;
 	gap: var(--props-gap);
@@ -15,11 +19,12 @@
 
 .props__name {
 	color: var(--md-sys-color-on-surface-variant);
-	font: var(--md-sys-typescale-body-small);
-	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+	font: var(--props-name-font);
+	letter-spacing: var(--props-name-tracking);
 }
 .props__value {
 	margin: 0;
+	color: var(--props-value-color);
 	font: var(--md-sys-typescale-body-large);
 	letter-spacing: var(--md-sys-typescale-body-large-tracking);
 	overflow-wrap: anywhere;
@@ -32,6 +37,8 @@
 @media (min-width: 600px) {
 	/* Колонки — у всего списка, пары стоят в них: ширина названия у всех строк одна. */
 	.props--row {
+		--props-name-font: var(--md-sys-typescale-body-medium);
+		--props-name-tracking: var(--md-sys-typescale-body-medium-tracking);
 		display: grid;
 		grid-template-columns: minmax(0, var(--props-name-width)) minmax(0, 1fr);
 		gap: var(--props-gap) 16px;
@@ -42,7 +49,6 @@
 		grid-column: 1 / -1;
 		align-items: baseline;
 	}
-	.props--row .props__name,
 	.props--row .props__value {
 		font: var(--md-sys-typescale-body-medium);
 		letter-spacing: var(--md-sys-typescale-body-medium-tracking);

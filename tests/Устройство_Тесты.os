@@ -219,6 +219,8 @@
 		+ "|footer-padding: var(--kit-space-6)"
 		+ "|nav-links-gap: 4px"
 		+ "|nav-links-height: 40px"
+		+ "|props-name-font: var(--md-sys-typescale-body-small)"
+		+ "|props-value-color: currentColor"
 		+ "";
 	ПеременныеЗаданы(Кит.Статика().Css(), Переменные);
 
