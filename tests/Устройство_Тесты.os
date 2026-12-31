@@ -217,6 +217,8 @@
 		+ "|switch-state-font: var(--md-sys-typescale-body-medium)"
 		+ "|breadcrumbs-current-color: var(--md-sys-color-on-surface)"
 		+ "|footer-padding: var(--kit-space-6)"
+		+ "|nav-links-gap: 4px"
+		+ "|nav-links-height: 40px"
 		+ "";
 	ПеременныеЗаданы(Кит.Статика().Css(), Переменные);
 

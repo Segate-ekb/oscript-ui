@@ -10,7 +10,8 @@
  *   .nav { --nav-item-gap: 2px; --nav-item-padding: 8px 16px; --nav-icon-gap: 8px;    — строки ящика
  *          --nav-title-padding: 12px 16px 4px; --nav-title-color: var(--md-sys-color-on-surface-variant);
  *          --nav-section-gap: 4px; --nav-section-line: none; }                         — рубрики
- *   .nav--text { --nav-links-gap: 20px; }    — ссылки верхней панели словами */
+ *   .nav--links { --nav-links-gap: 12px; --nav-links-height: 36px; }    — ссылки верхней панели
+ *   .nav--text { --nav-links-gap: 20px; }    — они же словами */
 
 .nav {
 	--nav-item-height: 56px;
@@ -201,12 +202,18 @@
 
 /* --- ссылки верхней панели: ряд текстовых пилюль --- */
 
-.nav--links { overflow-x: auto; padding: 4px; scrollbar-width: none; }
-.nav--links .nav__list { display: flex; gap: 4px; }
+.nav--links {
+	--nav-links-gap: 4px;
+	--nav-links-height: 40px;
+	overflow-x: auto;
+	padding: 4px;
+	scrollbar-width: none;
+}
+.nav--links .nav__list { display: flex; gap: var(--nav-links-gap); }
 .nav--links .nav__item { flex: none; }
 .nav--links .nav__link {
 	gap: 8px;
-	min-height: 40px;
+	min-height: var(--nav-links-height);
 	padding: 0 12px;
 	font: var(--md-sys-typescale-label-large);
 	letter-spacing: var(--md-sys-typescale-label-large-tracking);
@@ -217,6 +224,7 @@
    Цель нажатия больше слова на половину зазора, но не дальше 12: соседние не пересекаются. */
 .nav--text {
 	--nav-links-gap: 24px;
+	--nav-links-height: 0px;
 	--nav-selected: transparent;
 	--nav-on-selected: var(--md-sys-color-primary);
 
@@ -226,7 +234,6 @@
 .nav--text .nav__list { flex-wrap: wrap; gap: var(--nav-links-gap); }
 .nav--text .nav__link {
 	--kit-ripple: none;
-	min-height: 0;
 	padding: 0;
 	overflow: visible;
 	border-radius: var(--md-sys-shape-corner-extra-small);
