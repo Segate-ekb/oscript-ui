@@ -3,6 +3,7 @@
  *   .panel { --panel-shape: var(--md-sys-shape-corner-medium); --panel-padding: 20px;
  *            --panel-gap: 24px; --panel-header-gap: 12px; --panel-text-gap: 8px; --panel-icon-color: currentColor; }
  *   .panel { --panel-shadow: var(--md-sys-elevation-level1); --panel-border-color: transparent; }
+ *   .panel { --panel-text-font: var(--md-sys-typescale-body-large); --panel-icon-size: 20px; }
  *   .panel--outlined { --panel-color: var(--md-sys-color-surface-container-lowest);
  *                      --panel-border-color: transparent; } */
 
@@ -17,6 +18,10 @@
 	--panel-shadow: none;
 	--panel-title-color: var(--md-sys-color-on-surface);
 	--panel-icon-color: var(--md-sys-color-primary);
+	--panel-icon-size: var(--icon-size, 24px);
+	--panel-text-font: var(--md-sys-typescale-body-medium);
+	--panel-text-tracking: var(--md-sys-typescale-body-medium-tracking);
+	--panel-actions-width: auto;            /* 100% — каждое действие своей строкой во всю ширину */
 
 	display: flex;
 	flex-direction: column;
@@ -49,7 +54,8 @@
 	gap: 12px 16px;
 }
 .panel__heading { flex: 1 1 240px; min-width: 0; }
-.panel__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.panel__actions { display: flex; flex: 0 1 var(--panel-actions-width); flex-wrap: wrap; align-items: center; gap: 8px; }
+.panel__actions > * { flex-basis: var(--panel-actions-width); }
 
 .panel__title {
 	display: flex;
@@ -61,12 +67,12 @@
 	color: var(--panel-title-color);
 	overflow-wrap: anywhere;
 }
-.panel__icon { color: var(--panel-icon-color); }
+.panel__icon { --icon-size: var(--panel-icon-size); color: var(--panel-icon-color); }
 .panel__text {
 	max-width: 70ch;
 	margin: var(--panel-text-gap) 0 0;
-	font: var(--md-sys-typescale-body-medium);
-	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	font: var(--panel-text-font);
+	letter-spacing: var(--panel-text-tracking);
 	color: var(--md-sys-color-on-surface-variant);
 }
 

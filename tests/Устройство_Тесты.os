@@ -205,6 +205,9 @@
 		+ "|chip-color: transparent"
 		+ "|chip-text-color: var(--md-sys-color-on-surface-variant)"
 		+ "|chip-border-color: var(--md-sys-color-outline-variant)"
+		+ "|panel-icon-size: var(--icon-size, 24px)"
+		+ "|panel-text-font: var(--md-sys-typescale-body-medium)"
+		+ "|panel-actions-width: auto"
 		+ "";
 	ПеременныеЗаданы(Кит.Статика().Css(), Переменные);
 
