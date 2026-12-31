@@ -242,6 +242,7 @@
 		+ "|expander-actions-width: auto"
 		+ "|expander-actions-justify: flex-end"
 		+ "|pagination-compact-size: 48px"
+		+ "|field-font: var(--md-sys-typescale-body-large)"
 		+ "";
 	ПеременныеЗаданы(Кит.Статика().Css(), Переменные);
 

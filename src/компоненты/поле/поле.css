@@ -4,12 +4,14 @@
  * Вид boxed — не из Material 3: контур, заливка и подпись внутри; хорош и при высоте 44.
  * Фокус в поле-списке (поле-список.css) — внутри .field__chips.
  *   .field { --field-height: 48px; --field-shape: var(--md-sys-shape-corner-small);
- *            --field-example-color: color-mix(in srgb, currentColor 65%, transparent); }  — пример бледнее */
+ *            --field-example-color: color-mix(in srgb, currentColor 65%, transparent); }  — пример бледнее
+ *   .code-value { --field-font: 400 1rem/1.5rem var(--md-ref-typeface-mono); }  — значение моноширинным */
 
 .field {
 	--field-height: 56px;
 	--field-shape: var(--md-sys-shape-corner-extra-small);
 	--field-example-color: var(--md-sys-color-on-surface-variant);
+	--field-font: var(--md-sys-typescale-body-large);
 	--_accent: var(--md-sys-color-primary);
 	--_line: var(--md-sys-color-outline);
 	--_label: var(--md-sys-color-on-surface-variant);
@@ -44,7 +46,7 @@
 	outline: 0;
 	background: none;
 	color: inherit;
-	font: var(--md-sys-typescale-body-large);
+	font: var(--field-font);
 	letter-spacing: var(--md-sys-typescale-body-large-tracking);
 	caret-color: var(--_accent);
 }
