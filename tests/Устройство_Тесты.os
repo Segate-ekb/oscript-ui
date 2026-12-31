@@ -241,6 +241,7 @@
 		+ "|expander-text-flex: 1 1 160px"
 		+ "|expander-actions-width: auto"
 		+ "|expander-actions-justify: flex-end"
+		+ "|pagination-compact-size: 48px"
 		+ "";
 	ПеременныеЗаданы(Кит.Статика().Css(), Переменные);
 

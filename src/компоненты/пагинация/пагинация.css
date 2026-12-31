@@ -1,9 +1,11 @@
 /* Пагинация: круглые ссылки 40, текущая — secondary-container. На телефоне остаются
  * стрелки (48) и «3 из 12».
- *   .pagination { --pagination-size: 36px; --pagination-shape: var(--md-sys-shape-corner-small); } */
+ *   .pagination { --pagination-size: 36px; --pagination-shape: var(--md-sys-shape-corner-small); }
+ *   .pagination { --pagination-compact-size: 40px; }   — стрелки на телефоне */
 
 .pagination {
 	--pagination-size: 40px;
+	--pagination-compact-size: 48px;   /* уже 600 */
 	--pagination-shape: var(--md-sys-shape-corner-full);
 	color: var(--md-sys-color-on-surface-variant);
 	font: var(--md-sys-typescale-label-large);
@@ -25,8 +27,8 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-width: 48px;
-	height: 48px;
+	min-width: var(--pagination-compact-size);
+	height: var(--pagination-compact-size);
 	padding: 0 8px;
 	border-radius: var(--pagination-shape);
 	text-decoration: none;
