@@ -1,7 +1,12 @@
 /* Тумблер. Material 3: дорожка 52×32 с контуром 2, ручка 16 у выключенного, 24 у включённого
- * и у ручки со значком, 28 под нажатием. Кружок состояния едет вместе с ручкой. */
+ * и у ручки со значком, 28 под нажатием. Кружок состояния едет вместе с ручкой.
+ *   .switch { --switch-state-font: var(--md-sys-typescale-body-small); --choice-note-padding: 0px; }
+ *   .switch--state-below { --choice-height: 24px; }  — слово состояния под подписью, вся строка — 40 */
 
 .switch {
+	--switch-state-color: var(--md-sys-color-on-surface-variant);
+	--switch-state-font: var(--md-sys-typescale-body-medium);
+	--switch-state-tracking: var(--md-sys-typescale-body-medium-tracking);
 	--_control: 52px;
 	--_gap: 12px;
 	--_track: var(--md-sys-color-surface-container-highest);
@@ -33,6 +38,7 @@
 	box-shadow: inset 0 0 0 2px var(--_line);
 	transition: background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
 }
+.choice__row > .switch__track { margin: min(4px, (var(--choice-height) - 32px) / 2) 0; }
 /* В фокусе обводится весь тумблер, а не кружок ручки. */
 .switch__track:has(:focus-visible) {
 	outline: 3px solid var(--md-sys-color-secondary);
@@ -73,10 +79,10 @@
 
 /* Слово состояния: печатаются оба, видно своё. */
 .switch__state {
-	padding: 10px 0;
-	color: var(--md-sys-color-on-surface-variant);
-	font: var(--md-sys-typescale-body-medium);
-	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	padding: min(10px, (var(--choice-height) - 1lh) / 2) 0;
+	color: var(--switch-state-color);
+	font: var(--switch-state-font);
+	letter-spacing: var(--switch-state-tracking);
 }
 /* Тесно — подпись и состояние переносятся по словам, а не посередине слова. */
 .switch__state,
@@ -89,7 +95,7 @@
 .switch__input::before, .switch__input::after { display: none; }
 
 /* Строка настроек: подпись слева, тумблер у правого края. */
-.switch--label-start { display: flex; align-items: stretch; }
+.switch--label-start { --choice-note-padding: 0 calc(var(--_control) + 16px) 8px 0; display: flex; align-items: stretch; }
 .switch--label-start .choice__row {
 	flex-direction: row-reverse;
 	justify-content: space-between;
@@ -105,7 +111,6 @@
 .switch--label-start .choice__line > .help { position: absolute; top: 0; right: calc(var(--_control) + 8px); }
 .switch--label-start .choice__line .choice__label:has(+ .switch__state) { padding-right: 0; }
 .switch--label-start .choice__line .switch__state { margin-right: 44px; }
-.switch--label-start .choice__note { padding: 0 calc(var(--_control) + 16px) 8px 0; }
 
 /* Узкий экран: слово состояния — под подписью, во всю её ширину. */
 @media (max-width: 599px) {
@@ -124,7 +129,7 @@
 		max-width: none;
 		min-width: 0;
 		margin: 0;
-		padding: 0 0 8px;
+		padding: 0 0 var(--_label);
 		overflow-wrap: anywhere;
 		text-align: start;
 	}
@@ -140,6 +145,36 @@
 	.switch--label-start .choice__line .choice__label:has(+ .switch__state) { padding-right: 48px; }
 }
 
+/* То же на любой ширине — слово .СостояниеСнизу. Тумблер стоит посередине обеих строк. */
+.switch--state-below .choice__row:has(> .choice__label + .switch__state) {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0 var(--_gap);
+}
+.switch--state-below.switch--label-start .choice__row:has(> .choice__label + .switch__state) {
+	grid-template-columns: minmax(0, 1fr) auto;
+	column-gap: 16px;
+}
+.switch--state-below .choice__label:has(+ .switch__state) {
+	min-width: 0;
+	padding-bottom: 0;
+	overflow-wrap: anywhere;
+}
+.switch--state-below .choice__label + .switch__state {
+	grid-area: 2 / 2;
+	max-width: none;
+	min-width: 0;
+	margin: 0;
+	padding: 0 0 var(--_label);
+	overflow-wrap: anywhere;
+	text-align: start;
+}
+.switch--state-below .switch__track:has(~ .switch__state) { grid-area: 1 / 1 / 3; align-self: center; }
+.switch--state-below.switch--label-start .switch__track:has(~ .switch__state) { grid-area: 1 / 2 / 3; }
+.switch--state-below.switch--label-start .choice__label:has(+ .switch__state) { grid-area: 1 / 1; }
+.switch--state-below.switch--label-start .choice__label + .switch__state { grid-area: 2 / 1; }
+.switch--state-below.switch--label-start .choice__line .choice__label:has(+ .switch__state) { padding-right: 48px; }
+
 .switch:has(.switch__input:disabled) {
 	--_track: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 12%, transparent);
 	--_line: var(--kit-color-disabled-container);
@@ -152,4 +187,4 @@
 	--_knob: var(--md-sys-color-surface);
 	--_icon: var(--kit-color-disabled-content);
 }
-.switch:has(.switch__input:disabled) .switch__state { color: var(--kit-color-disabled-content); }
+.switch:has(.switch__input:disabled) { --switch-state-color: var(--kit-color-disabled-content); }

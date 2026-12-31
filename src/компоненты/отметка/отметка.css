@@ -1,10 +1,23 @@
 /* Отметка — общее у флажка, радио и тумблера: кружок состояния 40, цель нажатия 48,
  * подпись body-large, пояснение под ней. Настоящий input лежит прозрачным поверх кружка,
- * а видимое рисуют его ::before и ::after — в листе каждого из трёх. */
+ * а видимое рисуют его ::before и ::after — в листе каждого из трёх.
+ *   .choice { --choice-height: 40px; --choice-note-font: var(--md-sys-typescale-body-small); }  — плотнее
+ *   .checkbox { --choice-height: 26px; --choice-control-margin: -11px -7px;
+ *               --choice-note-padding: 0 0 0 26px; }  — квадрат флажка ровно по левому краю
+ *   .choice { --choice-label-color: var(--md-sys-color-on-surface); }  — отключённая не бледнеет */
 
 .choice {
+	--choice-height: 48px;          /* строка с подписью в одну строку, она же цель нажатия */
+	--choice-control-margin: 0px;   /* у флажка и радио: слева и справа от кружка состояния */
+	--choice-label-color: var(--md-sys-color-on-surface);
+	--choice-note-padding: 0 0 8px calc(var(--_control) + var(--_gap));
+	--choice-note-font: var(--md-sys-typescale-body-medium);
+	--choice-note-tracking: var(--md-sys-typescale-body-medium-tracking);
 	--_control: 40px;
 	--_gap: 4px;
+	/* высота строки складывается из её полей и полей подписи; ниже 40 кружок выступает за строку */
+	--_row: max(0px, (var(--choice-height) - 40px) / 2);
+	--_label: min(8px, (var(--choice-height) - 24px) / 2);
 
 	display: inline-flex;
 	flex-direction: column;
@@ -18,8 +31,12 @@
 	display: flex;
 	gap: var(--_gap);
 	max-width: 100%;
-	padding: 4px 0;
+	padding: var(--_row) 0;
 	cursor: pointer;
+}
+.choice__row > .choice__control {
+	margin: min(0px, (var(--choice-height) - 40px) / 2) 0;
+	margin-inline: var(--choice-control-margin);
 }
 
 /* Строка с «?»: справка стоит рядом с подписью и отметку не переключает. */
@@ -64,23 +81,23 @@
 
 .choice__label {
 	min-width: 0;
-	padding: 8px 0;
+	padding: min(8px, (var(--choice-height) - 1lh) / 2) 0;
 	font: var(--md-sys-typescale-body-large);
 	letter-spacing: var(--md-sys-typescale-body-large-tracking);
-	color: var(--md-sys-color-on-surface);
+	color: var(--choice-label-color);
 	overflow-wrap: anywhere;
 }
 
 /* Пояснение стоит под подписью вплотную: поля строки — для цели нажатия, не для глаза. */
 .choice__note {
-	margin-top: -12px;
-	padding: 0 0 8px calc(var(--_control) + var(--_gap));
-	font: var(--md-sys-typescale-body-medium);
-	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	margin-top: calc(-1 * (var(--_row) + var(--_label)));
+	padding: var(--choice-note-padding);
+	font: var(--choice-note-font);
+	letter-spacing: var(--choice-note-tracking);
 	color: var(--md-sys-color-on-surface-variant);
 	overflow-wrap: anywhere;
 }
 
 .choice:has(.choice__input:disabled) .choice__row { cursor: default; }
 /* Пояснение не гаснет: оно и говорит, почему отметка недоступна. */
-.choice:has(.choice__input:disabled) .choice__label { color: var(--kit-color-disabled-content); }
+.choice:has(.choice__input:disabled) { --choice-label-color: var(--kit-color-disabled-content); }

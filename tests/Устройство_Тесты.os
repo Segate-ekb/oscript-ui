@@ -208,6 +208,13 @@
 		+ "|panel-icon-size: var(--icon-size, 24px)"
 		+ "|panel-text-font: var(--md-sys-typescale-body-medium)"
 		+ "|panel-actions-width: auto"
+		+ "|choice-height: 48px"
+		+ "|choice-control-margin: 0px"
+		+ "|choice-label-color: var(--md-sys-color-on-surface)"
+		+ "|choice-note-padding: 0 0 8px calc(var(--_control) + var(--_gap))"
+		+ "|choice-note-font: var(--md-sys-typescale-body-medium)"
+		+ "|switch-state-color: var(--md-sys-color-on-surface-variant)"
+		+ "|switch-state-font: var(--md-sys-typescale-body-medium)"
 		+ "";
 	ПеременныеЗаданы(Кит.Статика().Css(), Переменные);
 
