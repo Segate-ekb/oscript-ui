@@ -1,10 +1,12 @@
 /* Подвал: цвет surface-container, колонки сами переносятся по ширине.
  *   .footer { --footer-color: var(--md-sys-color-inverse-surface);
- *             --footer-text-color: var(--md-sys-color-inverse-on-surface); } */
+ *             --footer-text-color: var(--md-sys-color-inverse-on-surface);
+ *             --footer-padding: 20px; } */
 
 .footer {
 	--footer-color: var(--md-sys-color-surface-container);
 	--footer-text-color: var(--md-sys-color-on-surface-variant);
+	--footer-padding: var(--kit-space-6);   /* сверху и снизу; по бокам — поля колонки страницы */
 
 	font: var(--md-sys-typescale-body-medium);
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
@@ -12,7 +14,7 @@
 	background: var(--footer-color);
 }
 
-.footer__inner { display: flex; flex-direction: column; gap: var(--kit-space-6); padding-block: var(--kit-space-6); }
+.footer__inner { display: flex; flex-direction: column; gap: var(--kit-space-6); padding-block: var(--footer-padding); }
 
 .footer__columns { display: flex; flex-wrap: wrap; gap: var(--kit-space-6) var(--kit-space-7); }
 .footer__brand { flex: 2 1 280px; }
