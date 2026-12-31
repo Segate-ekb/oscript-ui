@@ -1,14 +1,19 @@
 /* Чип. Material 3: высота 32, форма small, подпись label-large, значок 18, аватар 24.
  *   .chip { --chip-height: 28px; --chip-shape: var(--md-sys-shape-corner-full); }
+ *   .field .chip { --chip-color: var(--md-sys-color-secondary-container); --chip-border-color: transparent;
+ *                  --chip-text-color: var(--md-sys-color-on-secondary-container); }   — залитый
  *   .chips { --chips-gap: 4px; } */
 
 .chip {
 	--chip-height: 32px;
 	--chip-shape: var(--md-sys-shape-corner-small);
-	--_bg: transparent;
-	--_fg: var(--md-sys-color-on-surface-variant);
+	--chip-color: transparent;
+	--chip-text-color: var(--md-sys-color-on-surface-variant);
+	--chip-border-color: var(--md-sys-color-outline-variant);
+	--_bg: var(--chip-color);
+	--_fg: var(--chip-text-color);
 	--_icon: var(--md-sys-color-primary);
-	--_line: var(--md-sys-color-outline-variant);
+	--_line: var(--chip-border-color);
 
 	position: relative;
 	display: inline-flex;
@@ -55,7 +60,7 @@
 }
 .chip__start > * { max-width: 100%; max-height: 100%; }
 
-.chip--assist { --_fg: var(--md-sys-color-on-surface); }
+.chip--assist { --chip-text-color: var(--md-sys-color-on-surface); }
 .chip--suggestion { --_icon: currentColor; }
 
 /* --- filter: выбранный залит, контур уходит, впереди галочка вместо значка --- */
@@ -103,7 +108,7 @@
 /* --- elevated: тень вместо контура --- */
 
 .chip--elevated {
-	--_bg: var(--md-sys-color-surface-container-low);
+	--chip-color: var(--md-sys-color-surface-container-low);
 	--_bg-disabled: var(--kit-color-disabled-container);
 	border-color: transparent;
 	box-shadow: var(--md-sys-elevation-level1);

@@ -202,6 +202,9 @@
 		+ "|dialog-text-font: var(--md-sys-typescale-body-medium)"
 		+ "|table-cell-padding: 4px"
 		+ "|table-card-border-width: 1px"
+		+ "|chip-color: transparent"
+		+ "|chip-text-color: var(--md-sys-color-on-surface-variant)"
+		+ "|chip-border-color: var(--md-sys-color-outline-variant)"
 		+ "";
 	ПеременныеЗаданы(Кит.Статика().Css(), Переменные);
 
