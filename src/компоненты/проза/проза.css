@@ -1,6 +1,7 @@
 /* Проза: оформление готового HTML по тегам. Единственное место кита, где у элементов есть
  * внешние отступы, — ритм текста.
  *   .prose { --prose-width: 80ch; --prose-gap: 20px; --prose-scroll-offset: 24px; }
+ *   .prose { --prose-h1-font: var(--md-sys-typescale-headline-medium); }   — так же h2 и h3
  *
  * :where(.prose) веса селектору не добавляет: узел кита внутри прозы (карточка, список)
  * оформлен своими классами, а не тегом. Чего его класс не задаёт, прозе тоже трогать нельзя,
@@ -10,6 +11,9 @@
 	--prose-width: 72ch;
 	--prose-gap: 16px;
 	--prose-scroll-offset: 88px; /* сколько оставить над заголовком, к которому перешли по ссылке */
+	--prose-h1-font: var(--md-sys-typescale-headline-large);
+	--prose-h2-font: var(--md-sys-typescale-headline-small);
+	--prose-h3-font: var(--md-sys-typescale-title-large);
 
 	max-width: var(--prose-width);
 	min-width: 0;
@@ -35,9 +39,9 @@
 	scroll-margin-top: var(--prose-scroll-offset);
 	text-wrap: balance;
 }
-:where(.prose) h1 { margin: 40px 0 16px; font: var(--md-sys-typescale-headline-large); letter-spacing: 0; }
-:where(.prose) h2 { margin: 40px 0 12px; font: var(--md-sys-typescale-headline-small); letter-spacing: 0; }
-:where(.prose) h3 { margin: 32px 0 8px; font: var(--md-sys-typescale-title-large); letter-spacing: 0; }
+:where(.prose) h1 { margin: 40px 0 16px; font: var(--prose-h1-font); letter-spacing: 0; }
+:where(.prose) h2 { margin: 40px 0 12px; font: var(--prose-h2-font); letter-spacing: 0; }
+:where(.prose) h3 { margin: 32px 0 8px; font: var(--prose-h3-font); letter-spacing: 0; }
 :where(.prose) :is(h5, h6) { font: var(--md-sys-typescale-title-small); }
 :where(.prose) h6 { color: var(--md-sys-color-on-surface-variant); }
 :where(.prose) > :first-child { margin-top: 0; }
@@ -70,6 +74,8 @@
 	background: var(--code-bg);
 }
 :where(.prose pre[class]:not(.code-block__pre) > code) { font: inherit; }
+/* .СвойФонКода: фон, который подсветка вписала в атрибут style, перебивает только !important */
+.prose--own-code-bg pre[style] { background-color: var(--code-bg) !important; }
 
 /* --- строчное --- */
 :where(.prose) a:not([class]) {

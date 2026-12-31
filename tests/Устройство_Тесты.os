@@ -142,7 +142,7 @@
 
 	Для Каждого Путь Из ФайлыКита("docs/компоненты", "*.md") Цикл
 		Для Каждого Раздел Из Совпадения(ТекстФайла(Путь), "\n## Свой облик\n([\s\S]*)") Цикл
-			Для Каждого Совпадение Из Совпадения(Раздел.Группы[1].Значение, "(?<![\w-])--(?!md-|_)[a-z][a-z-]*[a-z]") Цикл
+			Для Каждого Совпадение Из Совпадения(Раздел.Группы[1].Значение, "(?<![\w-])--(?!md-|_)[a-z][a-z0-9-]*[a-z0-9]") Цикл
 				Имя = Совпадение.Значение;
 				Если Проверенные[Имя] = Истина Тогда
 					Продолжить;
@@ -221,6 +221,11 @@
 		+ "|nav-links-height: 40px"
 		+ "|props-name-font: var(--md-sys-typescale-body-small)"
 		+ "|props-value-color: currentColor"
+		+ "|code-padding: .125em .375em"
+		+ "|code-bg: color-mix(in srgb, currentColor 8%, transparent)"
+		+ "|prose-h1-font: var(--md-sys-typescale-headline-large)"
+		+ "|prose-h2-font: var(--md-sys-typescale-headline-small)"
+		+ "|prose-h3-font: var(--md-sys-typescale-title-large)"
 		+ "";
 	ПеременныеЗаданы(Кит.Статика().Css(), Переменные);
 

@@ -1,20 +1,23 @@
 /* Код в тексте, блок кода, копируемое значение и цвета подсветки. Так же выглядят code и pre внутри прозы.
  *   .code-block { --code-bg: #1e1e1e; --code-shape: 0; --code-size: .875rem; }
+ *   .code { --code-size: 1em; --code-padding: 0; --code-bg: transparent; }   — код в тексте без подложки
  *   .copyable { --copyable-size: .875rem; --copyable-color: transparent; --copyable-shape: 0; --copyable-button-size: 28px; }
  *   .tok-keyword { color: #c586c0; } */
 
 .code,
 :where(.prose) :not(pre) > code {
 	--code-size: .875em;
+	--code-padding: .125em .375em;
+	--code-bg: color-mix(in srgb, currentColor 8%, transparent);
 
-	padding: .125em .375em;
+	padding: var(--code-padding);
 	border-radius: var(--md-sys-shape-corner-extra-small);
 	font: var(--code-size)/1.4 var(--md-ref-typeface-mono);
 	letter-spacing: 0;
 	overflow-wrap: anywhere;
 	-webkit-box-decoration-break: clone;
 	box-decoration-break: clone;
-	background: color-mix(in srgb, currentColor 8%, transparent);
+	background: var(--code-bg);
 }
 .code--text { padding: 0; background: none; }
 
