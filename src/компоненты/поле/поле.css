@@ -1,6 +1,7 @@
 /* Поле ввода. Material 3: высота 56, подпись body-large опускается на место значения
  * в пустом поле и поднимается (body-small) при фокусе и при значении — правилом
  * :placeholder-shown, без скрипта. Этими же классами рисуется список выбора (Кит.Выбор).
+ * Вид boxed — не из Material 3: контур, заливка и подпись внутри; хорош и при высоте 44.
  * Фокус в поле-списке (поле-список.css) — внутри .field__chips.
  *   .field { --field-height: 48px; --field-shape: var(--md-sys-shape-corner-small);
  *            --field-example-color: color-mix(in srgb, currentColor 65%, transparent); }  — пример бледнее */
@@ -206,6 +207,37 @@ select.field__input { appearance: none; cursor: pointer; }
 .field--filled .field__input:autofill ~ .field__label,
 .field--filled.field--floated .field__label { top: 16px; }
 
+/* --- boxed: контур кругом, заливка, подпись внутри. Отступы считаются от --field-height: при 56 они те же,
+   что у filled, при 44 — 18 и 4 --- */
+
+.field--boxed .field__box { background-color: var(--md-sys-color-surface-container-highest); }
+.field--boxed .field__box:hover {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--kit-state-hover),
+		var(--md-sys-color-surface-container-highest));
+}
+.field--boxed .field__box::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 1px solid var(--_line);
+	border-radius: inherit;
+	pointer-events: none;
+}
+.field--boxed .field__box:hover::after { border-color: var(--md-sys-color-on-surface); }
+.field--boxed .field__box:focus-within::after { border: 2px solid var(--_accent); }
+.field--boxed .field__box:has(.field__label) .field__input {
+	padding: calc(var(--field-height) / 2 - 4px) 0 max(0px, var(--field-height) / 2 + 4px - 1lh);
+}
+/* префикс и суффикс — на строке значения, а не посередине поля */
+.field--boxed .field__box:has(.field__label) .field__affix {
+	align-self: flex-start;
+	margin-top: calc(var(--field-height) / 2 - 4px);
+}
+.field--boxed :is(.field__input:focus, .field__chips:focus-within) ~ .field__label,
+.field--boxed .field__input:not(:placeholder-shown) ~ .field__label,
+.field--boxed .field__input:autofill ~ .field__label,
+.field--boxed.field--floated .field__label { top: calc((var(--field-height) - 8px) / 3); }
+
 /* --- многострочное --- */
 
 .field--textarea .field__box { align-items: flex-start; }
@@ -242,6 +274,7 @@ select.field__input { appearance: none; cursor: pointer; }
 .field--error .field__icon--trailing { color: var(--md-sys-color-error); }
 .field--error.field--outlined .field__box:hover .field__outline { border-color: var(--md-sys-color-on-error-container); }
 .field--error.field--filled .field__box::after { border-bottom-color: var(--md-sys-color-error); }
+.field--error.field--boxed .field__box:hover::after { border-color: var(--md-sys-color-on-error-container); }
 
 /* --- отключено --- */
 
@@ -254,7 +287,7 @@ select.field__input { appearance: none; cursor: pointer; }
 .field:has(.field__input:disabled) .field__icon,
 .field:has(.field__input:disabled) .field__affix,
 .field:has(.field__input:disabled) .field__notes { color: var(--kit-color-disabled-content); }
-.field--filled:has(.field__input:disabled) .field__box {
+.field:is(.field--filled, .field--boxed):has(.field__input:disabled) .field__box {
 	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
 }
 .field--filled:has(.field__input:disabled) .field__box::after { border-bottom-color: var(--kit-color-disabled-content); }

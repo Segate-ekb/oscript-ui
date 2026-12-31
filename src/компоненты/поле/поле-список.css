@@ -23,3 +23,8 @@
 /* У заливки подпись стоит над плашками; пустое поле — обычной высоты. */
 .field--filled .field__box:has(.field__label) .field__chips { padding: 24px 0 8px; }
 .field--filled .field__box:has(.field__label) .field__chips .field__input { padding: 0; }
+
+.field--boxed .field__box:has(.field__label) .field__chips {
+	padding: calc((var(--field-height) + 16px) / 3) 0 max(0px, (var(--field-height) - 32px) / 3);
+}
+.field--boxed .field__box:has(.field__label) .field__chips .field__input { padding: 0; }
