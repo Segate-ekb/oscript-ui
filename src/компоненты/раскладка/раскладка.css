@@ -75,16 +75,17 @@
 /* Контейнер прямо в странице — это её содержимое: ему нужны поля сверху и снизу. */
 body > .container { padding-block: var(--kit-space-6); }
 
-/* Зазор между детьми ряда, столбца и сетки: шаг сетки отступов. */
-.gap-0 { gap: 0; }
-.gap-1 { gap: var(--kit-space-1); }
-.gap-2 { gap: var(--kit-space-2); }
-.gap-3 { gap: var(--kit-space-3); }
-.gap-4 { gap: var(--kit-space-4); }
-.gap-5 { gap: var(--kit-space-5); }
-.gap-6 { gap: var(--kit-space-6); }
-.gap-7 { gap: var(--kit-space-7); }
-.gap-8 { gap: var(--kit-space-8); }
+/* Зазор между детьми ряда, столбца и сетки: шаг сетки отступов. --_step — тот же шаг для узла, у которого
+   есть и своя переменная зазора (группа полей). */
+.gap-0 { --_step: 0px; gap: 0; }
+.gap-1 { --_step: var(--kit-space-1); gap: var(--kit-space-1); }
+.gap-2 { --_step: var(--kit-space-2); gap: var(--kit-space-2); }
+.gap-3 { --_step: var(--kit-space-3); gap: var(--kit-space-3); }
+.gap-4 { --_step: var(--kit-space-4); gap: var(--kit-space-4); }
+.gap-5 { --_step: var(--kit-space-5); gap: var(--kit-space-5); }
+.gap-6 { --_step: var(--kit-space-6); gap: var(--kit-space-6); }
+.gap-7 { --_step: var(--kit-space-7); gap: var(--kit-space-7); }
+.gap-8 { --_step: var(--kit-space-8); gap: var(--kit-space-8); }
 
 .align-start { align-items: flex-start; }
 .align-center { align-items: center; }

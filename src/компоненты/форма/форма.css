@@ -4,6 +4,7 @@
  *                    --form-actions-justify: flex-start; }
  *   .panel .form__actions { --form-actions-padding: 16px; --form-actions-border-color: transparent;
  *                           --form-actions-shape: var(--md-sys-shape-corner-large); }
+ *   .fieldset { --fieldset-gap: 8px; }   — у всех групп один зазор, каким бы его ни назвал экран
  *   .fieldset__legend { font: var(--md-sys-typescale-title-small); } */
 
 .form {
@@ -77,11 +78,15 @@
 .fieldset__body {
 	display: flex;
 	flex-direction: column;
-	padding-top: 16px;
+	gap: var(--fieldset-gap, var(--_step));
+	padding-top: var(--fieldset-gap, 16px);
 }
 /* Группа из одних отметок (радио, флажки, тумблеры) стоит плотно: у каждой отметки
    и так цель нажатия 48 px. */
-.fieldset__body:has(> .choice):not(:has(> .field)) { gap: 0; padding-top: var(--kit-space-1); }
+.fieldset__body:has(> .choice):not(:has(> .field)) {
+	gap: var(--fieldset-gap, 0px);
+	padding-top: var(--fieldset-gap, var(--kit-space-1));
+}
 .fieldset__body--row { flex-flow: row wrap; align-items: flex-start; }
 .fieldset__body--row > .field { flex: 1 1 200px; }
 
