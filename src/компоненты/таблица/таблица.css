@@ -4,13 +4,17 @@
  *   .table { --table-border-width: 1px; --table-shape: var(--md-sys-shape-corner-medium);
  *            --table-color: var(--md-sys-color-surface-container-low);
  *            --table-head-color: var(--md-sys-color-surface-container); }  — рамка и заливка
+ *   .table { --table-cell-padding: 10px; }   — строка в высоту содержимого и по 10 сверху и снизу
  *   .table { --table-cards: medium; --table-card-gap: 12px; --table-card-padding: 12px;
- *            --table-card-shape: 0px; --table-label-width: 100%; }  — строки карточками */
+ *            --table-card-shape: 0px; --table-label-width: 100%; }  — строки карточками
+ *   .table { --table-card-gap: 0px; --table-card-border-width: 0px; --table-card-shape: 0px;
+ *            --table-card-padding: 12px 16px; }  — вместо карточек записи через линию */
 
 .table {
 	--table-head-height: 56px;
 	--table-row-height: 52px;
 	--table-padding: 16px;
+	--table-cell-padding: 4px;   /* сверху и снизу; по бокам — --table-padding */
 	--table-max-height: 480px;
 	--table-border-width: 0px;   /* с единицей: ноль участвует в calc() */
 	--table-border-color: var(--md-sys-color-outline-variant);
@@ -18,7 +22,8 @@
 	--table-color: transparent;
 	--table-head-color: transparent;
 	--table-cards: compact;      /* с какой ширины таблицы строки — карточки: compact < 600, medium < 840 */
-	--table-card-gap: 8px;
+	--table-card-gap: 8px;       /* с единицей: 0px и рамка 0px — записи разделяет линия */
+	--table-card-border-width: 1px;
 	--table-card-padding: 16px;
 	--table-card-shape: var(--md-sys-shape-corner-medium);
 	--table-label-width: 40%;    /* 100% — подпись над значением */
@@ -68,7 +73,7 @@
 	white-space: nowrap;
 	background-color: var(--table-head-color);
 }
-.table__cell { height: var(--table-row-height); }
+.table__cell { height: var(--table-row-height); padding-block: var(--table-cell-padding); }
 /* Подробности — вторая строка той же записи: линии между ними нет. */
 .table__row--detailed .table__cell { border-bottom: 0; }
 .table__more {
@@ -149,11 +154,15 @@
 		align-items: center;
 		column-gap: 8px;
 		padding: var(--table-card-padding);
-		border: 1px solid var(--table-border-color);
+		border: var(--table-card-border-width) solid var(--table-border-color);
 		border-radius: var(--table-card-shape);
 		background-color: var(--table-color);
 	}
-	.table__row:not(:first-child) { margin-top: var(--table-card-gap); }
+	/* карточки вплотную и без рамки — записи, между ними линия */
+	.table__row:not(:first-child) {
+		margin-top: var(--table-card-gap);
+		border-top-width: max(var(--table-card-border-width), 1px - var(--table-card-gap));
+	}
 
 	.table__cell {
 		display: flex;
@@ -193,8 +202,9 @@
 	/* подробности продолжают карточку своей строки */
 	.table__row--detailed { padding-bottom: 4px; border-bottom: 0; border-end-start-radius: 0; border-end-end-radius: 0; }
 	.table__details {
-		padding: 0 var(--table-card-padding) var(--table-card-padding);
-		border: 1px solid var(--table-border-color);
+		padding: var(--table-card-padding);
+		padding-top: 0;
+		border: var(--table-card-border-width) solid var(--table-border-color);
 		border-top: 0;
 		border-end-start-radius: var(--table-card-shape);
 		border-end-end-radius: var(--table-card-shape);
